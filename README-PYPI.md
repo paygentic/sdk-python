@@ -362,6 +362,15 @@ with Paygentic(
 * [list_schedule_invoices](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/billingschedules/README.md#list_schedule_invoices) - List staged invoices
 * [generate_schedule_invoices](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/billingschedules/README.md#generate_schedule_invoices) - Generate staged invoices
 
+### [Contracts](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/contracts/README.md)
+
+* [create_contract](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/contracts/README.md#create_contract) - Create
+* [list_contracts](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/contracts/README.md#list_contracts) - List
+* [get_contract](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/contracts/README.md#get_contract) - Get
+* [update_contract](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/contracts/README.md#update_contract) - Update
+* [decide_contract](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/contracts/README.md#decide_contract) - Approve or reject
+* [get_contract_projected](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/contracts/README.md#get_contract_projected) - Projected invoices
+
 ### [Costs](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/costs/README.md)
 
 * [create_cost](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/costs/README.md#create_cost) - Create
@@ -562,15 +571,6 @@ with Paygentic(
 * [update](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/rules/README.md#update) - Update Rule
 * [delete](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/rules/README.md#delete) - Delete Rule
 
-### [SubscriptionProposals](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptionproposals/README.md)
-
-* [list_subscription_proposals](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptionproposals/README.md#list_subscription_proposals) - List
-* [create_subscription_proposal](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptionproposals/README.md#create_subscription_proposal) - Create
-* [get_subscription_proposal](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptionproposals/README.md#get_subscription_proposal) - Get
-* [update_subscription_proposal](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptionproposals/README.md#update_subscription_proposal) - Amend
-* [decide_subscription_proposal](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptionproposals/README.md#decide_subscription_proposal) - Approve or reject
-* [list_subscription_proposal_projected_invoices](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptionproposals/README.md#list_subscription_proposal_projected_invoices) - List projected
-
 ### [Subscriptions](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptions/README.md)
 
 * [list](https://github.com/paygentic/sdk-python/blob/master/docs/sdks/subscriptions/README.md#list) - List
@@ -723,12 +723,12 @@ with Paygentic(
 
 **Inherit from [`PaygenticError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/paygenticerror.py)**:
 * [`ValidationError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/validationerror.py): Bad Request - The request could not be understood or was missing required parameters. Status code `400`. Applicable to 114 of 171 methods.*
-* [`SubscriptionProposalConflictError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/subscriptionproposalconflicterror.py): A 409 of a proposal route. Branch on `code`, never on `message`. Status code `409`. Applicable to 4 of 171 methods.*
 * [`RetryPaymentResponseError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/retrypaymentresponseerror.py): The result of a payment retry. Every response status of the retry operation that is not an error envelope uses this shape. Applicable to 1 of 171 methods.*
 * [`DeleteCustomerConflictError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/deletecustomerconflicterror.py): Customer cannot be deleted due to active dependencies. Status code `409`. Applicable to 1 of 171 methods.*
 * [`DeleteFeeConflictError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/deletefeeconflicterror.py): Fee cannot be deleted because it has associated prices. Status code `409`. Applicable to 1 of 171 methods.*
 * [`UpdatePriceConflictError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/updatepriceconflicterror.py): Price cannot be changed: a subscription still bills it directly, or a pending subscription proposal names it. Status code `409`. Applicable to 1 of 171 methods.*
 * [`DeletePriceConflictError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/deletepriceconflicterror.py): Price cannot be deleted: a live plan or subscription still references it, or a pending subscription proposal names it. Status code `409`. Applicable to 1 of 171 methods.*
+* [`UpdateItemConflictError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/updateitemconflicterror.py): The item cannot be archived because a live contract uses it. Status code `409`. Applicable to 1 of 171 methods.*
 * [`UnprocessableEntityError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/unprocessableentityerror.py): `hosted_link` only: Paygentic cannot create a payment link. The `code` field gives the cause: `INVOICE_NOT_LINKABLE_STATUS` (the invoice is not `ISSUED` or `PAYMENT_FAILED`; do not retry), `INVOICE_NO_BALANCE` (no amount is unpaid; treat the invoice as paid), or `MERCHANT_NO_PAYMENT_ACCOUNT` (the merchant has no connected payment account; retry after onboarding is complete). Status code `422`. Applicable to 1 of 171 methods.*
 * [`ResponseValidationError`](https://github.com/paygentic/sdk-python/blob/master/./src/paygentic_sdk/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 

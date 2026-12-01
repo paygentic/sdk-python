@@ -25,10 +25,7 @@ if TYPE_CHECKING:
         RetryPaymentResponseError,
         RetryPaymentResponseErrorData,
     )
-    from .subscriptionproposalconflict_error import (
-        SubscriptionProposalConflictError,
-        SubscriptionProposalConflictErrorData,
-    )
+    from .updateitemop import UpdateItemConflictError, UpdateItemConflictErrorData
     from .updatepriceop import UpdatePriceConflictError, UpdatePriceConflictErrorData
     from .validationerror import ValidationError, ValidationErrorData
 
@@ -49,10 +46,10 @@ __all__ = [
     "ResponseValidationError",
     "RetryPaymentResponseError",
     "RetryPaymentResponseErrorData",
-    "SubscriptionProposalConflictError",
-    "SubscriptionProposalConflictErrorData",
     "UnprocessableEntityError",
     "UnprocessableEntityErrorData",
+    "UpdateItemConflictError",
+    "UpdateItemConflictErrorData",
     "UpdatePriceConflictError",
     "UpdatePriceConflictErrorData",
     "ValidationError",
@@ -77,8 +74,8 @@ _dynamic_imports: dict[str, str] = {
     "ResponseValidationError": ".responsevalidationerror",
     "RetryPaymentResponseError": ".retrypaymentresponse_error",
     "RetryPaymentResponseErrorData": ".retrypaymentresponse_error",
-    "SubscriptionProposalConflictError": ".subscriptionproposalconflict_error",
-    "SubscriptionProposalConflictErrorData": ".subscriptionproposalconflict_error",
+    "UpdateItemConflictError": ".updateitemop",
+    "UpdateItemConflictErrorData": ".updateitemop",
     "UpdatePriceConflictError": ".updatepriceop",
     "UpdatePriceConflictErrorData": ".updatepriceop",
     "ValidationError": ".validationerror",

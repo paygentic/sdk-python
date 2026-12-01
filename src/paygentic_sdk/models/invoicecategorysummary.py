@@ -9,7 +9,7 @@ class InvoiceCategorySummaryTypedDict(TypedDict):
     count: int
     r"""Number of invoices in this category"""
     amount: str
-    r"""Total amount of invoices in this category in dollars, including tax"""
+    r"""Total amount of invoices in this category in dollars, including tax. An invoice with status `ISSUED` or `PAYMENT_FAILED` that the connected accounting system shows part-paid splits between two categories: its paid part in `paid`, the rest in `outstanding`. Counts follow status, so it is counted once, in `outstanding`."""
 
 
 class InvoiceCategorySummary(BaseModel):
@@ -17,4 +17,4 @@ class InvoiceCategorySummary(BaseModel):
     r"""Number of invoices in this category"""
 
     amount: str
-    r"""Total amount of invoices in this category in dollars, including tax"""
+    r"""Total amount of invoices in this category in dollars, including tax. An invoice with status `ISSUED` or `PAYMENT_FAILED` that the connected accounting system shows part-paid splits between two categories: its paid part in `paid`, the rest in `outstanding`. Counts follow status, so it is counted once, in `outstanding`."""

@@ -7,11 +7,12 @@ from paygentic_sdk.types import (
     OptionalNullable,
     UNSET,
     UNSET_SENTINEL,
+    UnrecognizedStr,
 )
 from paygentic_sdk.utils import FieldMetadata, PathParamMetadata, RequestMetadata
 import pydantic
 from pydantic import model_serializer
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -81,7 +82,86 @@ class UpdateItemRequest(BaseModel):
     ]
 
 
+UpdateItemStatus = Union[
+    Literal[
+        "scheduled",
+        "active",
+    ],
+    UnrecognizedStr,
+]
+
+
+class UpdateItemContractTypedDict(TypedDict):
+    id: NotRequired[str]
+    status: NotRequired[UpdateItemStatus]
+
+
+class UpdateItemContract(BaseModel):
+    id: Optional[str] = None
+
+    status: Optional[UpdateItemStatus] = None
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = set(["id", "status"])
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+class UpdateItemDetailsTypedDict(TypedDict):
+    code: NotRequired[str]
+    r"""ITEM_IN_LIVE_CONTRACT when a live contract's line uses the item."""
+    item_id: NotRequired[str]
+    count: NotRequired[int]
+    r"""How many live contracts use the item."""
+    contracts: NotRequired[List[UpdateItemContractTypedDict]]
+    r"""Up to five of the live contracts that use the item."""
+
+
+class UpdateItemDetails(BaseModel):
+    code: Optional[str] = None
+    r"""ITEM_IN_LIVE_CONTRACT when a live contract's line uses the item."""
+
+    item_id: Annotated[Optional[str], pydantic.Field(alias="itemId")] = None
+
+    count: Optional[int] = None
+    r"""How many live contracts use the item."""
+
+    contracts: Optional[List[UpdateItemContract]] = None
+    r"""Up to five of the live contracts that use the item."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = set(["code", "itemId", "count", "contracts"])
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
 try:
     UpdateItemRequestBody.model_rebuild()
+except NameError:
+    pass
+try:
+    UpdateItemDetails.model_rebuild()
 except NameError:
     pass

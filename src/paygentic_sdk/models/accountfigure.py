@@ -9,16 +9,16 @@ class AccountFigureTypedDict(TypedDict):
     r"""A number of invoices and their total amount due, gross of tax."""
 
     count: int
-    r"""Number of invoices with an amount due above zero. A credit invoice, or one whose amount due rounds to zero, is not counted."""
+    r"""Number of invoices whose printed amount due is above zero, whatever the accounting system shows paid. A credit invoice, or one whose amount due rounds to zero, is not counted."""
     amount: str
-    r"""Total amount due in major units of the currency, in its decimal places"""
+    r"""Total amount due in major units of the currency, in its decimal places, less what the connected accounting system shows paid"""
 
 
 class AccountFigure(BaseModel):
     r"""A number of invoices and their total amount due, gross of tax."""
 
     count: int
-    r"""Number of invoices with an amount due above zero. A credit invoice, or one whose amount due rounds to zero, is not counted."""
+    r"""Number of invoices whose printed amount due is above zero, whatever the accounting system shows paid. A credit invoice, or one whose amount due rounds to zero, is not counted."""
 
     amount: str
-    r"""Total amount due in major units of the currency, in its decimal places"""
+    r"""Total amount due in major units of the currency, in its decimal places, less what the connected accounting system shows paid"""

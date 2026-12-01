@@ -30,6 +30,7 @@ DeleteCustomerType = Union[
         "disputes",
         "entitlements",
         "subscriptionProposals",
+        "contracts",
     ],
     UnrecognizedStr,
 ]

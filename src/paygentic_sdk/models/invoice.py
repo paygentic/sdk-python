@@ -227,6 +227,8 @@ class InvoiceTypedDict(TypedDict):
     r"""The merchant organization ID"""
     paid_amount: str
     r"""Amount already paid via wallet (account_type='main') in decimal dollars"""
+    payment_term_days: Nullable[int]
+    r"""Payment term in days (\"Net X\"). On a DRAFT that belongs to a customer, the term set on it with `PATCH /v2/invoices/{id}`, or null when none is set and the invoice follows its customer's or merchant's term. Once issued, the term recorded on it at issue, or null where none was recorded. `dueAt` is the authoritative due date."""
     period_end: datetime
     r"""The end of the billing period"""
     period_start: datetime
@@ -235,8 +237,6 @@ class InvoiceTypedDict(TypedDict):
     r"""The sequence number of this invoice period"""
     status: InvoiceStatus
     r"""The current status of the invoice. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice."""
-    subscription_id: str
-    r"""The subscription ID this invoice belongs to"""
     customer_id: str
     r"""The customer ID that owns this invoice"""
     subtotal: str
@@ -262,9 +262,9 @@ class InvoiceTypedDict(TypedDict):
     paid_at: NotRequired[Nullable[datetime]]
     r"""When the invoice was paid (null if not yet paid)"""
     issued_at: NotRequired[Nullable[datetime]]
-    r"""When the invoice was issued, in the subscription's effective time (test-clock time on a test clock). Revenue and profitability windows count the invoice by this instant. Null until the invoice is issued."""
+    r"""When the invoice was issued, in its owner's effective time (test-clock time on the subscription's test clock, or for an invoice without one its customer's). Revenue and profitability windows count the invoice by this instant. Null until the invoice is issued."""
     due_at: NotRequired[Nullable[datetime]]
-    r"""Payment due date snapshotted at invoice-create time as the issue date + subscription.paymentTermDays, anchored to midnight UTC. Null only for invoices created before this feature shipped (no backfill)."""
+    r"""Payment due date: the issue date plus the invoice's payment term, at midnight UTC. Until the invoice is issued it is provisional and can still move; from issue it is fixed. Null only for invoices created before this field existed (no backfill)."""
     payment_url: NotRequired[Nullable[str]]
     r"""Payment URL for completing payment (only present when status is ISSUED and unpaidAmount > 0)"""
     pdf_url: NotRequired[Nullable[str]]
@@ -275,6 +275,8 @@ class InvoiceTypedDict(TypedDict):
     r"""Why no Paygentic-rendered document exists for this invoice, or null when none was withheld. A tax-registered merchant's document is a compliance artefact, so it is withheld unless the recorded tax reconciles with the provider exactly and the registered issuer identity is complete. Non-null therefore always accompanies pdfSource `null`, and never `paygentic`: an invoice whose document is withheld is not served the provider's in its place, because recording that link would mark the invoice as already served and stop a later repair rendering ours. Use it to tell a withheld invoice apart from one that simply has no document yet — both report pdfSource `null`, and only a withheld one names why. An invoice issued before Paygentic rendered every document can report pdfSource `tax_provider` with no reason, and needs no repair. Both an invoice with no document and a withheld one can be repaired by POST /v2/invoices/{id}/generate-pdf. `tax_unreconciled`: the provider's tax figure was never recorded against this invoice. `issuer_identity_incomplete`: the registered legal name, tax ID or address could not be read. `tax_component_unpriceable`: a recorded tax component carried no presentable amount. `ledger_mismatch`: the recorded tax figures and the invoice's own totals disagree. `tax_provider_disagrees`: the provider re-read its filing and reported a different tax to the one this invoice was charged — terminal, because correcting an issued invoice is a credit note's job, so retrying the repair cannot clear it. New values may be added, so treat an unrecognised one as withheld rather than failing."""
     permalink: NotRequired[Nullable[str]]
     r"""Public URL to view tax invoice"""
+    subscription_id: NotRequired[str]
+    r"""The subscription ID this invoice belongs to. Absent on an invoice that belongs to a customer rather than a subscription."""
     tax: NotRequired[Nullable[TaxTypedDict]]
     r"""Tax reconciliation metadata (only present when plan has taxEnabled)"""
 
@@ -316,6 +318,9 @@ class Invoice(BaseModel):
     paid_amount: Annotated[str, pydantic.Field(alias="paidAmount")]
     r"""Amount already paid via wallet (account_type='main') in decimal dollars"""
 
+    payment_term_days: Annotated[Nullable[int], pydantic.Field(alias="paymentTermDays")]
+    r"""Payment term in days (\"Net X\"). On a DRAFT that belongs to a customer, the term set on it with `PATCH /v2/invoices/{id}`, or null when none is set and the invoice follows its customer's or merchant's term. Once issued, the term recorded on it at issue, or null where none was recorded. `dueAt` is the authoritative due date."""
+
     period_end: Annotated[datetime, pydantic.Field(alias="periodEnd")]
     r"""The end of the billing period"""
 
@@ -327,9 +332,6 @@ class Invoice(BaseModel):
 
     status: InvoiceStatus
     r"""The current status of the invoice. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice."""
-
-    subscription_id: Annotated[str, pydantic.Field(alias="subscriptionId")]
-    r"""The subscription ID this invoice belongs to"""
 
     customer_id: Annotated[str, pydantic.Field(alias="customerId")]
     r"""The customer ID that owns this invoice"""
@@ -382,10 +384,10 @@ class Invoice(BaseModel):
     issued_at: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="issuedAt")
     ] = UNSET
-    r"""When the invoice was issued, in the subscription's effective time (test-clock time on a test clock). Revenue and profitability windows count the invoice by this instant. Null until the invoice is issued."""
+    r"""When the invoice was issued, in its owner's effective time (test-clock time on the subscription's test clock, or for an invoice without one its customer's). Revenue and profitability windows count the invoice by this instant. Null until the invoice is issued."""
 
     due_at: Annotated[OptionalNullable[datetime], pydantic.Field(alias="dueAt")] = UNSET
-    r"""Payment due date snapshotted at invoice-create time as the issue date + subscription.paymentTermDays, anchored to midnight UTC. Null only for invoices created before this feature shipped (no backfill)."""
+    r"""Payment due date: the issue date plus the invoice's payment term, at midnight UTC. Until the invoice is issued it is provisional and can still move; from issue it is fixed. Null only for invoices created before this field existed (no backfill)."""
 
     payment_url: Annotated[
         OptionalNullable[str], pydantic.Field(alias="paymentUrl")
@@ -409,6 +411,11 @@ class Invoice(BaseModel):
     permalink: OptionalNullable[str] = UNSET
     r"""Public URL to view tax invoice"""
 
+    subscription_id: Annotated[
+        Optional[str], pydantic.Field(alias="subscriptionId")
+    ] = None
+    r"""The subscription ID this invoice belongs to. Absent on an invoice that belongs to a customer rather than a subscription."""
+
     tax: OptionalNullable[Tax] = UNSET
     r"""Tax reconciliation metadata (only present when plan has taxEnabled)"""
 
@@ -430,6 +437,7 @@ class Invoice(BaseModel):
                 "pdfSource",
                 "documentWithheldReason",
                 "permalink",
+                "subscriptionId",
                 "tax",
             ]
         )
@@ -441,6 +449,7 @@ class Invoice(BaseModel):
                 "paidAt",
                 "issuedAt",
                 "dueAt",
+                "paymentTermDays",
                 "paymentUrl",
                 "pdfUrl",
                 "pdfSource",

@@ -34,6 +34,7 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"subscriptions:read"`
 - `"subscriptionAdjustments:read"`
 - `"subscriptionProposals:read"`
+- `"contracts:read"`
 - `"discounts:read"`
 - `"grants:read"`
 - `"entitlements:read"`
@@ -81,6 +82,7 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"subscriptions:write"`
 - `"subscriptionAdjustments:write"`
 - `"subscriptionProposals:write"`
+- `"contracts:write"`
 - `"discounts:write"`
 - `"grants:write"`
 - `"entitlements:write"`
@@ -125,3 +127,4 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"subscriptions:autoApprove"`
 - `"organization:resetData"`
 - `"subscriptionProposals:approve"`
+- `"contracts:approve"`

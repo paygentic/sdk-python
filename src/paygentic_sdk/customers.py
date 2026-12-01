@@ -246,6 +246,8 @@ class Customers(BaseSDK):
         tax_id: Optional[str] = None,
         external_id: Optional[str] = None,
         tax_rates: Optional[Dict[str, float]] = None,
+        payment_term_days: Optional[int] = None,
+        test_clock_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -261,6 +263,8 @@ class Customers(BaseSDK):
         :param tax_id: Optional business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Supplying this value enables inter-company tax handling and exemption from standard tax collection.
         :param external_id: Merchant-defined identifier for this customer in their own system.
         :param tax_rates: An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
+        :param payment_term_days: Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`.
+        :param test_clock_id: A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -285,6 +289,8 @@ class Customers(BaseSDK):
             tax_id=tax_id,
             external_id=external_id,
             tax_rates=tax_rates,
+            payment_term_days=payment_term_days,
+            test_clock_id=test_clock_id,
         )
 
         req = self._build_request(
@@ -368,6 +374,8 @@ class Customers(BaseSDK):
         tax_id: Optional[str] = None,
         external_id: Optional[str] = None,
         tax_rates: Optional[Dict[str, float]] = None,
+        payment_term_days: Optional[int] = None,
+        test_clock_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -383,6 +391,8 @@ class Customers(BaseSDK):
         :param tax_id: Optional business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Supplying this value enables inter-company tax handling and exemption from standard tax collection.
         :param external_id: Merchant-defined identifier for this customer in their own system.
         :param tax_rates: An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
+        :param payment_term_days: Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`.
+        :param test_clock_id: A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -407,6 +417,8 @@ class Customers(BaseSDK):
             tax_id=tax_id,
             external_id=external_id,
             tax_rates=tax_rates,
+            payment_term_days=payment_term_days,
+            test_clock_id=test_clock_id,
         )
 
         req = self._build_request_async(
@@ -867,6 +879,8 @@ class Customers(BaseSDK):
         id: str,
         tax_id: OptionalNullable[str] = UNSET,
         external_id: OptionalNullable[str] = UNSET,
+        payment_term_days: OptionalNullable[int] = UNSET,
+        test_clock_id: OptionalNullable[str] = UNSET,
         tax_rates: Optional[Union[models.TaxRates, models.TaxRatesTypedDict]] = None,
         notification_settings: Optional[
             Union[
@@ -884,6 +898,8 @@ class Customers(BaseSDK):
         :param id: The unique identifier of the customer.
         :param tax_id: Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier.
         :param external_id: Merchant-defined identifier for this customer in their own system. Set to null to clear.
+        :param payment_term_days: Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with.
+        :param test_clock_id: A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock.
         :param tax_rates:
         :param notification_settings: Notification preferences for this customer. Only provided fields are updated.
         :param retries: Override the default retry configuration for this method
@@ -906,6 +922,8 @@ class Customers(BaseSDK):
             request_body=models.UpdateCustomerRequestBody(
                 tax_id=tax_id,
                 external_id=external_id,
+                payment_term_days=payment_term_days,
+                test_clock_id=test_clock_id,
                 tax_rates=tax_rates,
                 notification_settings=utils.get_pydantic_model(
                     notification_settings,
@@ -994,6 +1012,8 @@ class Customers(BaseSDK):
         id: str,
         tax_id: OptionalNullable[str] = UNSET,
         external_id: OptionalNullable[str] = UNSET,
+        payment_term_days: OptionalNullable[int] = UNSET,
+        test_clock_id: OptionalNullable[str] = UNSET,
         tax_rates: Optional[Union[models.TaxRates, models.TaxRatesTypedDict]] = None,
         notification_settings: Optional[
             Union[
@@ -1011,6 +1031,8 @@ class Customers(BaseSDK):
         :param id: The unique identifier of the customer.
         :param tax_id: Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier.
         :param external_id: Merchant-defined identifier for this customer in their own system. Set to null to clear.
+        :param payment_term_days: Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with.
+        :param test_clock_id: A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock.
         :param tax_rates:
         :param notification_settings: Notification preferences for this customer. Only provided fields are updated.
         :param retries: Override the default retry configuration for this method
@@ -1033,6 +1055,8 @@ class Customers(BaseSDK):
             request_body=models.UpdateCustomerRequestBody(
                 tax_id=tax_id,
                 external_id=external_id,
+                payment_term_days=payment_term_days,
+                test_clock_id=test_clock_id,
                 tax_rates=tax_rates,
                 notification_settings=utils.get_pydantic_model(
                     notification_settings,

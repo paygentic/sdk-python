@@ -12,9 +12,9 @@ from typing_extensions import Annotated, TypedDict
 
 class GroupInvoiceSummaryTypedDict(TypedDict):
     group_key: str
-    r"""Unique identifier for the group (e.g. plan ID, or 'other')"""
+    r"""Unique identifier for the group: a plan ID, 'none' for invoices with no plan, or 'other'"""
     group_label: str
-    r"""Human-readable label for the group (e.g. plan name)"""
+    r"""Human-readable label for the group: a plan name, 'No plan', or 'Other'"""
     outstanding: InvoiceCategorySummaryTypedDict
     paid: InvoiceCategorySummaryTypedDict
     written_off: InvoiceCategorySummaryTypedDict
@@ -22,10 +22,10 @@ class GroupInvoiceSummaryTypedDict(TypedDict):
 
 class GroupInvoiceSummary(BaseModel):
     group_key: Annotated[str, pydantic.Field(alias="groupKey")]
-    r"""Unique identifier for the group (e.g. plan ID, or 'other')"""
+    r"""Unique identifier for the group: a plan ID, 'none' for invoices with no plan, or 'other'"""
 
     group_label: Annotated[str, pydantic.Field(alias="groupLabel")]
-    r"""Human-readable label for the group (e.g. plan name)"""
+    r"""Human-readable label for the group: a plan name, 'No plan', or 'Other'"""
 
     outstanding: InvoiceCategorySummary
 

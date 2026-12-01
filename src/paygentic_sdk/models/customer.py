@@ -89,6 +89,10 @@ class CustomerTypedDict(TypedDict):
     r"""Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection."""
     external_id: NotRequired[str]
     r"""Merchant-defined identifier for this customer in their own system."""
+    payment_term_days: NotRequired[int]
+    r"""Payment term in days of this customer's invoices that belong to the customer rather than to a subscription, and of subscriptions started for it without their own term. Absent when the customer takes the merchant's `defaultPaymentTermDays`."""
+    test_clock_id: NotRequired[str]
+    r"""The test clock of this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock."""
     tax_rates: NotRequired[Dict[str, float]]
     r"""An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)"""
     notification_settings: NotRequired[NotificationSettingsTypedDict]
@@ -123,6 +127,14 @@ class Customer(BaseModel):
     external_id: Annotated[Optional[str], pydantic.Field(alias="externalId")] = None
     r"""Merchant-defined identifier for this customer in their own system."""
 
+    payment_term_days: Annotated[
+        Optional[int], pydantic.Field(alias="paymentTermDays")
+    ] = None
+    r"""Payment term in days of this customer's invoices that belong to the customer rather than to a subscription, and of subscriptions started for it without their own term. Absent when the customer takes the merchant's `defaultPaymentTermDays`."""
+
+    test_clock_id: Annotated[Optional[str], pydantic.Field(alias="testClockId")] = None
+    r"""The test clock of this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock."""
+
     tax_rates: Annotated[
         Optional[Dict[str, float]], pydantic.Field(alias="taxRates")
     ] = None
@@ -140,6 +152,8 @@ class Customer(BaseModel):
                 "organization",
                 "taxId",
                 "externalId",
+                "paymentTermDays",
+                "testClockId",
                 "taxRates",
                 "notificationSettings",
             ]

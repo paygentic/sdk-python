@@ -70,6 +70,10 @@ class UpdateCustomerRequestBodyTypedDict(TypedDict):
     r"""Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier."""
     external_id: NotRequired[Nullable[str]]
     r"""Merchant-defined identifier for this customer in their own system. Set to null to clear."""
+    payment_term_days: NotRequired[Nullable[int]]
+    r"""Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with."""
+    test_clock_id: NotRequired[Nullable[str]]
+    r"""A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock."""
     tax_rates: NotRequired[TaxRatesTypedDict]
     notification_settings: NotRequired[UpdateCustomerNotificationSettingsTypedDict]
     r"""Notification preferences for this customer. Only provided fields are updated."""
@@ -84,6 +88,16 @@ class UpdateCustomerRequestBody(BaseModel):
     ] = UNSET
     r"""Merchant-defined identifier for this customer in their own system. Set to null to clear."""
 
+    payment_term_days: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="paymentTermDays")
+    ] = UNSET
+    r"""Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with."""
+
+    test_clock_id: Annotated[
+        OptionalNullable[str], pydantic.Field(alias="testClockId")
+    ] = UNSET
+    r"""A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock."""
+
     tax_rates: Annotated[Optional[TaxRates], pydantic.Field(alias="taxRates")] = None
 
     notification_settings: Annotated[
@@ -95,9 +109,16 @@ class UpdateCustomerRequestBody(BaseModel):
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["taxId", "externalId", "taxRates", "notificationSettings"]
+            [
+                "taxId",
+                "externalId",
+                "paymentTermDays",
+                "testClockId",
+                "taxRates",
+                "notificationSettings",
+            ]
         )
-        nullable_fields = set(["taxId", "externalId"])
+        nullable_fields = set(["taxId", "externalId", "paymentTermDays", "testClockId"])
         serialized = handler(self)
         m = {}
 

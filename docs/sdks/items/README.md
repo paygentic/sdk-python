@@ -184,10 +184,11 @@ with Paygentic(
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| errors.Error                 | 400                          | application/json             |
-| errors.ValidationError       | 400                          | application/json             |
-| errors.Error                 | 401, 403, 404                | application/json             |
-| errors.Error                 | 500                          | application/json             |
-| errors.PaygenticDefaultError | 4XX, 5XX                     | \*/\*                        |
+| Error Type                     | Status Code                    | Content Type                   |
+| ------------------------------ | ------------------------------ | ------------------------------ |
+| errors.Error                   | 400                            | application/json               |
+| errors.ValidationError         | 400                            | application/json               |
+| errors.Error                   | 401, 403, 404                  | application/json               |
+| errors.UpdateItemConflictError | 409                            | application/json               |
+| errors.Error                   | 500                            | application/json               |
+| errors.PaygenticDefaultError   | 4XX, 5XX                       | \*/\*                          |

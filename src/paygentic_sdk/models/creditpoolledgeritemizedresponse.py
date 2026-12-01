@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 from .creditpoolledgerentry import CreditPoolLedgerEntry, CreditPoolLedgerEntryTypedDict
+from .creditpoolledgerpending import (
+    CreditPoolLedgerPending,
+    CreditPoolLedgerPendingTypedDict,
+)
 from .offsetpagination import OffsetPagination, OffsetPaginationTypedDict
-from paygentic_sdk.types import BaseModel
+from paygentic_sdk.types import BaseModel, UNSET_SENTINEL
 import pydantic
-from typing import List
-from typing_extensions import Annotated, TypedDict
+from pydantic import model_serializer
+from typing import List, Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CreditPoolLedgerItemizedResponseTypedDict(TypedDict):
@@ -15,9 +20,11 @@ class CreditPoolLedgerItemizedResponseTypedDict(TypedDict):
     ending_balance: float
     r"""Pool's total balance at the requested window's `to`."""
     entries: List[CreditPoolLedgerEntryTypedDict]
-    r"""Ledger entries within the requested window, ordered oldest first."""
+    r"""Committed ledger entries within the requested window, ordered oldest first."""
     pagination: OffsetPaginationTypedDict
     r"""Offset-based pagination response."""
+    pending: NotRequired[CreditPoolLedgerPendingTypedDict]
+    r"""An estimate of what no invoice has settled yet, as of `asOf`. It never changes `startingBalance` or `endingBalance`, and the `entryType` filter does not narrow it."""
 
 
 class CreditPoolLedgerItemizedResponse(BaseModel):
@@ -28,10 +35,29 @@ class CreditPoolLedgerItemizedResponse(BaseModel):
     r"""Pool's total balance at the requested window's `to`."""
 
     entries: List[CreditPoolLedgerEntry]
-    r"""Ledger entries within the requested window, ordered oldest first."""
+    r"""Committed ledger entries within the requested window, ordered oldest first."""
 
     pagination: OffsetPagination
     r"""Offset-based pagination response."""
+
+    pending: Optional[CreditPoolLedgerPending] = None
+    r"""An estimate of what no invoice has settled yet, as of `asOf`. It never changes `startingBalance` or `endingBalance`, and the `entryType` filter does not narrow it."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = set(["pending"])
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
 
 
 try:

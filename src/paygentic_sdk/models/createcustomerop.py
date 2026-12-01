@@ -66,6 +66,10 @@ class CreateCustomerRequestTypedDict(TypedDict):
     r"""Merchant-defined identifier for this customer in their own system."""
     tax_rates: NotRequired[Dict[str, float]]
     r"""An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)"""
+    payment_term_days: NotRequired[int]
+    r"""Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`."""
+    test_clock_id: NotRequired[str]
+    r"""A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production."""
 
 
 class CreateCustomerRequest(BaseModel):
@@ -89,10 +93,26 @@ class CreateCustomerRequest(BaseModel):
     ] = None
     r"""An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)"""
 
+    payment_term_days: Annotated[
+        Optional[int], pydantic.Field(alias="paymentTermDays")
+    ] = None
+    r"""Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`."""
+
+    test_clock_id: Annotated[Optional[str], pydantic.Field(alias="testClockId")] = None
+    r"""A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["consumer", "consumerId", "taxId", "externalId", "taxRates"]
+            [
+                "consumer",
+                "consumerId",
+                "taxId",
+                "externalId",
+                "taxRates",
+                "paymentTermDays",
+                "testClockId",
+            ]
         )
         serialized = handler(self)
         m = {}

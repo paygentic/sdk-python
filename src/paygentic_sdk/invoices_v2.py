@@ -417,6 +417,8 @@ class InvoicesV2(BaseSDK):
         unit_price: float,
         idempotency_key_param: Optional[str] = None,
         subscription_id: Optional[str] = None,
+        contract_line_id: Optional[str] = None,
+        customer_id: Optional[str] = None,
         invoice_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         invoice_at: OptionalNullable[datetime] = UNSET,
@@ -431,15 +433,17 @@ class InvoicesV2(BaseSDK):
     ) -> models.LineItem:
         r"""Create Manual Line Item
 
-        Create a manual line item for a billing v1 subscription. Manual line items are ad-hoc charges or credits that flow through the same collection pipeline as auto-generated items. Exactly one of subscriptionId or invoiceId must be provided.
+        Create a manual line item: an ad-hoc charge or credit that flows through the same collection pipeline as generated items. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. A line with contractLineId belongs to that line of an approved contract, at the version in force, and is in the contract's currency; it is refused with 404 when no contract of yours holds the line, and with 409 when the contract was never approved or the version in force no longer has the line. Two lines may share one contract line and periodStart. A line with customerId alone belongs to the customer only: it is collected at its invoiceAt onto an invoice of the customer, one per currency, which stops at DRAFT for approval and is not charged automatically.
 
         :param display_name: Human-readable label shown on the invoice.
-        :param currency: ISO 4217 currency code (e.g., USD). Must match the subscription or invoice currency.
+        :param currency: ISO 4217 currency code (e.g., USD). Must match the subscription, contract or invoice currency. A line with customerId is invoiced in this currency.
         :param quantity: Number of units.
         :param unit_price: Price per unit as a decimal amount (e.g., 29.99 for $29.99). Can be negative for credits or adjustments.
         :param idempotency_key_param: Optional idempotency key. If provided, duplicate requests with the same key return the previously created item.
-        :param subscription_id: The subscription ID. Exactly one of subscriptionId or invoiceId must be provided.
-        :param invoice_id: The invoice ID to attach this item directly to. Exactly one of subscriptionId or invoiceId must be provided. The invoice must be in ACTIVE or CLOSING state.
+        :param subscription_id: The subscription ID. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
+        :param contract_line_id: A line of one of your contracts, for a correction or a back-bill on that line. The contract and its version in force are read from it, and the line is in the contract's currency. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
+        :param customer_id: A customer of your merchant, for a line that belongs to the customer only, with no subscription. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
+        :param invoice_id: The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409.
         :param description: Optional longer description shown on the invoice.
         :param invoice_at: When to collect this item into an invoice. Defaults to now. Ignored when invoiceId is provided.
         :param period_start: Start of the billing period for display purposes. Defaults to now.
@@ -465,6 +469,8 @@ class InvoicesV2(BaseSDK):
             idempotency_key_param=idempotency_key_param,
             create_manual_line_item_request=models.CreateManualLineItemRequest(
                 subscription_id=subscription_id,
+                contract_line_id=contract_line_id,
+                customer_id=customer_id,
                 invoice_id=invoice_id,
                 display_name=display_name,
                 description=description,
@@ -572,6 +578,8 @@ class InvoicesV2(BaseSDK):
         unit_price: float,
         idempotency_key_param: Optional[str] = None,
         subscription_id: Optional[str] = None,
+        contract_line_id: Optional[str] = None,
+        customer_id: Optional[str] = None,
         invoice_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         invoice_at: OptionalNullable[datetime] = UNSET,
@@ -586,15 +594,17 @@ class InvoicesV2(BaseSDK):
     ) -> models.LineItem:
         r"""Create Manual Line Item
 
-        Create a manual line item for a billing v1 subscription. Manual line items are ad-hoc charges or credits that flow through the same collection pipeline as auto-generated items. Exactly one of subscriptionId or invoiceId must be provided.
+        Create a manual line item: an ad-hoc charge or credit that flows through the same collection pipeline as generated items. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. A line with contractLineId belongs to that line of an approved contract, at the version in force, and is in the contract's currency; it is refused with 404 when no contract of yours holds the line, and with 409 when the contract was never approved or the version in force no longer has the line. Two lines may share one contract line and periodStart. A line with customerId alone belongs to the customer only: it is collected at its invoiceAt onto an invoice of the customer, one per currency, which stops at DRAFT for approval and is not charged automatically.
 
         :param display_name: Human-readable label shown on the invoice.
-        :param currency: ISO 4217 currency code (e.g., USD). Must match the subscription or invoice currency.
+        :param currency: ISO 4217 currency code (e.g., USD). Must match the subscription, contract or invoice currency. A line with customerId is invoiced in this currency.
         :param quantity: Number of units.
         :param unit_price: Price per unit as a decimal amount (e.g., 29.99 for $29.99). Can be negative for credits or adjustments.
         :param idempotency_key_param: Optional idempotency key. If provided, duplicate requests with the same key return the previously created item.
-        :param subscription_id: The subscription ID. Exactly one of subscriptionId or invoiceId must be provided.
-        :param invoice_id: The invoice ID to attach this item directly to. Exactly one of subscriptionId or invoiceId must be provided. The invoice must be in ACTIVE or CLOSING state.
+        :param subscription_id: The subscription ID. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
+        :param contract_line_id: A line of one of your contracts, for a correction or a back-bill on that line. The contract and its version in force are read from it, and the line is in the contract's currency. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
+        :param customer_id: A customer of your merchant, for a line that belongs to the customer only, with no subscription. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
+        :param invoice_id: The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409.
         :param description: Optional longer description shown on the invoice.
         :param invoice_at: When to collect this item into an invoice. Defaults to now. Ignored when invoiceId is provided.
         :param period_start: Start of the billing period for display purposes. Defaults to now.
@@ -620,6 +630,8 @@ class InvoicesV2(BaseSDK):
             idempotency_key_param=idempotency_key_param,
             create_manual_line_item_request=models.CreateManualLineItemRequest(
                 subscription_id=subscription_id,
+                contract_line_id=contract_line_id,
+                customer_id=customer_id,
                 invoice_id=invoice_id,
                 display_name=display_name,
                 description=description,
@@ -2500,7 +2512,7 @@ class InvoicesV2(BaseSDK):
 
         Charge the customer's saved payment method again for an unpaid invoice.
 
-        The invoice must be in status `ISSUED` or `PAYMENT_FAILED`, auto-charge must be on for its subscription, and the invoice must have a payment session. If not, the response is 400.
+        The invoice must be in status `ISSUED` or `PAYMENT_FAILED`, auto-charge must be on for its subscription (an invoice that belongs to a customer is never auto-charged), and the invoice must have a payment session. If not, the response is 400.
 
         The response status tells you the result. Only 200 means that the charge succeeded. Every other response from this operation that has a `retry_payment_result` body has `success: false`, and `error.code` gives the reason:
 
@@ -2652,7 +2664,7 @@ class InvoicesV2(BaseSDK):
 
         Charge the customer's saved payment method again for an unpaid invoice.
 
-        The invoice must be in status `ISSUED` or `PAYMENT_FAILED`, auto-charge must be on for its subscription, and the invoice must have a payment session. If not, the response is 400.
+        The invoice must be in status `ISSUED` or `PAYMENT_FAILED`, auto-charge must be on for its subscription (an invoice that belongs to a customer is never auto-charged), and the invoice must have a payment session. If not, the response is 400.
 
         The response status tells you the result. Only 200 means that the charge succeeded. Every other response from this operation that has a `retry_payment_result` body has `success: false`, and `error.code` gives the reason:
 

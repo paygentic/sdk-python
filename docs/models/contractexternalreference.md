@@ -1,0 +1,11 @@
+# ContractExternalReference
+
+The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing.
+
+
+## Fields
+
+| Field                                                                                                                             | Type                                                                                                                              | Required                                                                                                                          | Description                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `provider`                                                                                                                        | *str*                                                                                                                             | :heavy_check_mark:                                                                                                                | Lowercase snake_case provider identifier (e.g. `salesforce`, `netsuite`)                                                          |
+| `external_id`                                                                                                                     | *str*                                                                                                                             | :heavy_check_mark:                                                                                                                | Optional external identifier for cross-referencing with external systems. Alphanumeric characters, hyphens, and underscores only. |

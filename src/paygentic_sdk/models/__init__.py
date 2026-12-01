@@ -76,6 +76,73 @@ if TYPE_CHECKING:
         BulkRejectSourceEventsResponseTypedDict,
     )
     from .changereason import ChangeReason
+    from .contract import Contract, ContractObject, ContractTypedDict
+    from .contractautoapprove import ContractAutoApprove, ContractAutoApproveTypedDict
+    from .contractconflictwarning import (
+        ContractConflictWarning,
+        ContractConflictWarningCode,
+        ContractConflictWarningTypedDict,
+    )
+    from .contractcreate import (
+        ContractCreate,
+        ContractCreateLine,
+        ContractCreateLineTypedDict,
+        ContractCreateTypedDict,
+    )
+    from .contractdecision import (
+        ContractDecision,
+        ContractDecisionDecision,
+        ContractDecisionTypedDict,
+    )
+    from .contractexistinglineentry import (
+        ContractExistingLineEntry,
+        ContractExistingLineEntryTypedDict,
+    )
+    from .contractexternalreference import (
+        ContractExternalReference,
+        ContractExternalReferenceTypedDict,
+    )
+    from .contractitemlineentry import (
+        ContractItemLineEntry,
+        ContractItemLineEntryTypedDict,
+    )
+    from .contractline import ContractLine, ContractLineTypedDict
+    from .contractlineprice import ContractLinePrice, ContractLinePriceTypedDict
+    from .contractpaymentterm import ContractPaymentTerm
+    from .contractpendingchange import (
+        ContractPendingChange,
+        ContractPendingChangeTypedDict,
+    )
+    from .contractplanversionlineentry import (
+        ContractPlanVersionLineEntry,
+        ContractPlanVersionLineEntryTypedDict,
+    )
+    from .contractprojectedinvoice import (
+        ContractProjectedInvoice,
+        ContractProjectedInvoiceTypedDict,
+    )
+    from .contractprojectedlineitem import (
+        ContractProjectedLineItem,
+        ContractProjectedLineItemPaymentTerm,
+        ContractProjectedLineItemType,
+        ContractProjectedLineItemTypedDict,
+    )
+    from .contractratetype import ContractRateType
+    from .contractstatus import ContractStatus
+    from .contractsupplyscope import ContractSupplyScope
+    from .contractupdate import (
+        AutoApprove,
+        AutoApproveTypedDict,
+        ContractUpdate,
+        ContractUpdateLine,
+        ContractUpdateLineTypedDict,
+        ContractUpdateTypedDict,
+    )
+    from .contractvalidationerror import (
+        ContractValidationError,
+        ContractValidationErrorScope,
+        ContractValidationErrorTypedDict,
+    )
     from .cost import Cost, CostAggregation, CostObject, CostType, CostTypedDict
     from .costreportgroup import (
         CostReportGroup,
@@ -270,7 +337,6 @@ if TYPE_CHECKING:
     from .createsubscriptionadjustmentrequest import (
         CreateSubscriptionAdjustmentRequest,
         CreateSubscriptionAdjustmentRequestTypedDict,
-        UnknownCreateSubscriptionAdjustmentRequest,
     )
     from .createsubscriptionop import (
         CreateSubscriptionAddress,
@@ -282,12 +348,6 @@ if TYPE_CHECKING:
         RedirectUrls,
         RedirectUrlsTypedDict,
     )
-    from .createsubscriptionproposalop import (
-        CreateSubscriptionProposalRedirectUrls,
-        CreateSubscriptionProposalRedirectUrlsTypedDict,
-        CreateSubscriptionProposalRequest,
-        CreateSubscriptionProposalRequestTypedDict,
-    )
     from .createtestclockop import (
         CreateTestClockRequest,
         CreateTestClockRequestTypedDict,
@@ -298,6 +358,7 @@ if TYPE_CHECKING:
     )
     from .createwebhooksop import CreateWebhooksRequest, CreateWebhooksRequestTypedDict
     from .creditpool import CreditPool, CreditPoolObject, CreditPoolTypedDict
+    from .creditpoolbalance import CreditPoolBalance, CreditPoolBalanceTypedDict
     from .creditpoolgrant import (
         CreditPoolGrant,
         CreditPoolGrantObject,
@@ -322,21 +383,49 @@ if TYPE_CHECKING:
         CreditPoolLedgerBucketedResponse,
         CreditPoolLedgerBucketedResponseTypedDict,
     )
+    from .creditpoolledgerdrawdown import (
+        CreditPoolLedgerDrawdown,
+        CreditPoolLedgerDrawdownPrice,
+        CreditPoolLedgerDrawdownPriceTypedDict,
+        CreditPoolLedgerDrawdownTypedDict,
+    )
     from .creditpoolledgerentry import (
         CreditPoolLedgerEntry,
-        CreditPoolLedgerEntryGrant,
-        CreditPoolLedgerEntryGrantTypedDict,
         CreditPoolLedgerEntryObject,
+        CreditPoolLedgerEntryPrice,
+        CreditPoolLedgerEntryPriceTypedDict,
         CreditPoolLedgerEntryTypedDict,
         EntryType,
+    )
+    from .creditpoolledgerfeature import (
+        CreditPoolLedgerFeature,
+        CreditPoolLedgerFeatureTypedDict,
+    )
+    from .creditpoolledgergrant import (
+        CreditPoolLedgerGrant,
+        CreditPoolLedgerGrantTypedDict,
     )
     from .creditpoolledgeritemizedresponse import (
         CreditPoolLedgerItemizedResponse,
         CreditPoolLedgerItemizedResponseTypedDict,
     )
+    from .creditpoolledgerpending import (
+        CreditPoolLedgerPending,
+        CreditPoolLedgerPendingTypedDict,
+    )
+    from .creditpoolledgerpendingexpiry import (
+        CreditPoolLedgerPendingExpiry,
+        CreditPoolLedgerPendingExpiryKind,
+        CreditPoolLedgerPendingExpiryTypedDict,
+    )
     from .creditpoolledgerperiod import (
         CreditPoolLedgerPeriod,
         CreditPoolLedgerPeriodTypedDict,
+    )
+    from .creditpoolwithbalance import (
+        CreditPoolWithBalance,
+        CreditPoolWithBalanceObject,
+        CreditPoolWithBalanceTypedDict,
     )
     from .currencybreakdownentry import (
         CurrencyBreakdownEntry,
@@ -358,10 +447,7 @@ if TYPE_CHECKING:
         CustomerPaymentSessionTypedDict,
         Mode,
     )
-    from .decidesubscriptionproposalop import (
-        DecideSubscriptionProposalRequest,
-        DecideSubscriptionProposalRequestTypedDict,
-    )
+    from .decidecontractop import DecideContractRequest, DecideContractRequestTypedDict
     from .deletebillingscheduleop import (
         DeleteBillingScheduleRequest,
         DeleteBillingScheduleRequestTypedDict,
@@ -515,6 +601,13 @@ if TYPE_CHECKING:
         GetBillingScheduleRequest,
         GetBillingScheduleRequestTypedDict,
     )
+    from .getcontractop import GetContractRequest, GetContractRequestTypedDict
+    from .getcontractprojectedop import (
+        GetContractProjectedRequest,
+        GetContractProjectedRequestTypedDict,
+        GetContractProjectedResponse,
+        GetContractProjectedResponseTypedDict,
+    )
     from .getcostop import GetCostRequest, GetCostRequestTypedDict
     from .getcostreportop import (
         GetCostReportRequest,
@@ -591,11 +684,6 @@ if TYPE_CHECKING:
         GetSubscriptionRequest,
         GetSubscriptionRequestTypedDict,
     )
-    from .getsubscriptionproposalop import (
-        Expand,
-        GetSubscriptionProposalRequest,
-        GetSubscriptionProposalRequestTypedDict,
-    )
     from .gettestclockop import GetTestClockRequest, GetTestClockRequestTypedDict
     from .getuserop import GetUserRequest, GetUserRequestTypedDict
     from .getwebhookportalop import (
@@ -643,6 +731,7 @@ if TYPE_CHECKING:
         InvoiceLineItem,
         InvoiceLineItemLineItemType,
         InvoiceLineItemPaymentTerm,
+        InvoiceLineItemType,
         InvoiceLineItemTypedDict,
     )
     from .invoicelineitemsresponse import (
@@ -721,6 +810,9 @@ if TYPE_CHECKING:
     from .lineitem import (
         LineItem,
         LineItemPaymentTerm,
+        LineItemSource,
+        LineItemSourceType,
+        LineItemSourceTypedDict,
         LineItemStatus,
         LineItemType,
         LineItemTypedDict,
@@ -766,6 +858,12 @@ if TYPE_CHECKING:
         ListBillingSchedulesRequestTypedDict,
         ListBillingSchedulesResponse,
         ListBillingSchedulesResponseTypedDict,
+    )
+    from .listcontractsop import (
+        ListContractsRequest,
+        ListContractsRequestTypedDict,
+        ListContractsResponse,
+        ListContractsResponseTypedDict,
     )
     from .listcostsop import (
         ListCostsObject,
@@ -985,19 +1083,6 @@ if TYPE_CHECKING:
     from .listsubscriptionintervalchangesop import (
         ListSubscriptionIntervalChangesRequest,
         ListSubscriptionIntervalChangesRequestTypedDict,
-    )
-    from .listsubscriptionproposalprojectedinvoicesop import (
-        ListSubscriptionProposalProjectedInvoicesObject,
-        ListSubscriptionProposalProjectedInvoicesRequest,
-        ListSubscriptionProposalProjectedInvoicesRequestTypedDict,
-        ListSubscriptionProposalProjectedInvoicesResponse,
-        ListSubscriptionProposalProjectedInvoicesResponseTypedDict,
-    )
-    from .listsubscriptionproposalsop import (
-        ListSubscriptionProposalsRequest,
-        ListSubscriptionProposalsRequestTypedDict,
-        ListSubscriptionProposalsResponse,
-        ListSubscriptionProposalsResponseTypedDict,
     )
     from .listsubscriptionsop import (
         Include,
@@ -1469,51 +1554,6 @@ if TYPE_CHECKING:
         SubscriptionPortalObject,
         SubscriptionPortalTypedDict,
     )
-    from .subscriptionproposal import (
-        SubscriptionProposal,
-        SubscriptionProposalObject,
-        SubscriptionProposalTypedDict,
-    )
-    from .subscriptionproposalconflict_error import (
-        SubscriptionProposalConflictErrorType,
-    )
-    from .subscriptionproposalconflictcode import SubscriptionProposalConflictCode
-    from .subscriptionproposalconflictdetails import (
-        SubscriptionProposalConflictDetails,
-        SubscriptionProposalConflictDetailsTypedDict,
-    )
-    from .subscriptionproposaldecider import (
-        SubscriptionProposalDecider,
-        SubscriptionProposalDeciderType,
-        SubscriptionProposalDeciderTypedDict,
-    )
-    from .subscriptionproposaldecision import (
-        SubscriptionProposalDecision,
-        SubscriptionProposalDecisionDecision,
-        SubscriptionProposalDecisionTypedDict,
-    )
-    from .subscriptionproposalexternalreference import (
-        SubscriptionProposalExternalReference,
-        SubscriptionProposalExternalReferenceTypedDict,
-    )
-    from .subscriptionproposalrefusedresync import (
-        Code,
-        SubscriptionProposalRefusedResync,
-        SubscriptionProposalRefusedResyncTypedDict,
-    )
-    from .subscriptionproposalrejectionreason import SubscriptionProposalRejectionReason
-    from .subscriptionproposalrevision import (
-        SubscriptionProposalRevision,
-        SubscriptionProposalRevisionTypedDict,
-    )
-    from .subscriptionproposalstatus import SubscriptionProposalStatus
-    from .subscriptionproposalvalues import (
-        SubscriptionProposalRedirectUrls,
-        SubscriptionProposalRedirectUrlsTypedDict,
-        SubscriptionProposalValues,
-        SubscriptionProposalValuesElapsedPeriodBilling,
-        SubscriptionProposalValuesTypedDict,
-    )
     from .subscriptionreconciliation import (
         Features,
         FeaturesTypedDict,
@@ -1566,6 +1606,7 @@ if TYPE_CHECKING:
         UpdateBillingScheduleRequestStatus,
         UpdateBillingScheduleRequestTypedDict,
     )
+    from .updatecontractop import UpdateContractRequest, UpdateContractRequestTypedDict
     from .updatecostop import (
         UpdateCostAggregation,
         UpdateCostRequest,
@@ -1603,10 +1644,15 @@ if TYPE_CHECKING:
         UpdateFeeRequestTypedDict,
     )
     from .updateitemop import (
+        UpdateItemContract,
+        UpdateItemContractTypedDict,
+        UpdateItemDetails,
+        UpdateItemDetailsTypedDict,
         UpdateItemRequest,
         UpdateItemRequestBody,
         UpdateItemRequestBodyTypedDict,
         UpdateItemRequestTypedDict,
+        UpdateItemStatus,
     )
     from .updateorderlineitemop import (
         UpdateOrderLineItemRequestRequest,
@@ -1666,15 +1712,6 @@ if TYPE_CHECKING:
         UpdateSubscriptionRequestBodyTypedDict,
         UpdateSubscriptionRequestTypedDict,
         UpdateSubscriptionStatus,
-    )
-    from .updatesubscriptionproposalop import (
-        UpdateSubscriptionProposalElapsedPeriodBilling,
-        UpdateSubscriptionProposalRedirectUrls,
-        UpdateSubscriptionProposalRedirectUrlsTypedDict,
-        UpdateSubscriptionProposalRequest,
-        UpdateSubscriptionProposalRequestBody,
-        UpdateSubscriptionProposalRequestBodyTypedDict,
-        UpdateSubscriptionProposalRequestTypedDict,
     )
     from .updateuserop import (
         UpdateUserRequest,
@@ -1762,6 +1799,8 @@ __all__ = [
     "ApproveSourceEventRequest",
     "ApproveSourceEventRequestTypedDict",
     "AuthorizationDenialReason",
+    "AutoApprove",
+    "AutoApproveTypedDict",
     "BillableMetric",
     "BillableMetricAggregation",
     "BillableMetricObject",
@@ -1797,9 +1836,54 @@ __all__ = [
     "BulkRejectSourceEventsResponse",
     "BulkRejectSourceEventsResponseTypedDict",
     "ChangeReason",
-    "Code",
     "Consumer",
     "ConsumerTypedDict",
+    "Contract",
+    "ContractAutoApprove",
+    "ContractAutoApproveTypedDict",
+    "ContractConflictWarning",
+    "ContractConflictWarningCode",
+    "ContractConflictWarningTypedDict",
+    "ContractCreate",
+    "ContractCreateLine",
+    "ContractCreateLineTypedDict",
+    "ContractCreateTypedDict",
+    "ContractDecision",
+    "ContractDecisionDecision",
+    "ContractDecisionTypedDict",
+    "ContractExistingLineEntry",
+    "ContractExistingLineEntryTypedDict",
+    "ContractExternalReference",
+    "ContractExternalReferenceTypedDict",
+    "ContractItemLineEntry",
+    "ContractItemLineEntryTypedDict",
+    "ContractLine",
+    "ContractLinePrice",
+    "ContractLinePriceTypedDict",
+    "ContractLineTypedDict",
+    "ContractObject",
+    "ContractPaymentTerm",
+    "ContractPendingChange",
+    "ContractPendingChangeTypedDict",
+    "ContractPlanVersionLineEntry",
+    "ContractPlanVersionLineEntryTypedDict",
+    "ContractProjectedInvoice",
+    "ContractProjectedInvoiceTypedDict",
+    "ContractProjectedLineItem",
+    "ContractProjectedLineItemPaymentTerm",
+    "ContractProjectedLineItemType",
+    "ContractProjectedLineItemTypedDict",
+    "ContractRateType",
+    "ContractStatus",
+    "ContractSupplyScope",
+    "ContractTypedDict",
+    "ContractUpdate",
+    "ContractUpdateLine",
+    "ContractUpdateLineTypedDict",
+    "ContractUpdateTypedDict",
+    "ContractValidationError",
+    "ContractValidationErrorScope",
+    "ContractValidationErrorTypedDict",
     "Cost",
     "CostAggregation",
     "CostData",
@@ -1927,10 +2011,6 @@ __all__ = [
     "CreateSubscriptionAdjustmentRequestTypedDict",
     "CreateSubscriptionCustomer",
     "CreateSubscriptionCustomerTypedDict",
-    "CreateSubscriptionProposalRedirectUrls",
-    "CreateSubscriptionProposalRedirectUrlsTypedDict",
-    "CreateSubscriptionProposalRequest",
-    "CreateSubscriptionProposalRequestTypedDict",
     "CreateSubscriptionRequest",
     "CreateSubscriptionRequestTypedDict",
     "CreateTestClockRequest",
@@ -1940,6 +2020,8 @@ __all__ = [
     "CreateWebhooksRequest",
     "CreateWebhooksRequestTypedDict",
     "CreditPool",
+    "CreditPoolBalance",
+    "CreditPoolBalanceTypedDict",
     "CreditPoolGrant",
     "CreditPoolGrantBalance",
     "CreditPoolGrantBalanceObject",
@@ -1954,17 +2036,33 @@ __all__ = [
     "CreditPoolLedgerBucketTypedDict",
     "CreditPoolLedgerBucketedResponse",
     "CreditPoolLedgerBucketedResponseTypedDict",
+    "CreditPoolLedgerDrawdown",
+    "CreditPoolLedgerDrawdownPrice",
+    "CreditPoolLedgerDrawdownPriceTypedDict",
+    "CreditPoolLedgerDrawdownTypedDict",
     "CreditPoolLedgerEntry",
-    "CreditPoolLedgerEntryGrant",
-    "CreditPoolLedgerEntryGrantTypedDict",
     "CreditPoolLedgerEntryObject",
+    "CreditPoolLedgerEntryPrice",
+    "CreditPoolLedgerEntryPriceTypedDict",
     "CreditPoolLedgerEntryTypedDict",
+    "CreditPoolLedgerFeature",
+    "CreditPoolLedgerFeatureTypedDict",
+    "CreditPoolLedgerGrant",
+    "CreditPoolLedgerGrantTypedDict",
     "CreditPoolLedgerItemizedResponse",
     "CreditPoolLedgerItemizedResponseTypedDict",
+    "CreditPoolLedgerPending",
+    "CreditPoolLedgerPendingExpiry",
+    "CreditPoolLedgerPendingExpiryKind",
+    "CreditPoolLedgerPendingExpiryTypedDict",
+    "CreditPoolLedgerPendingTypedDict",
     "CreditPoolLedgerPeriod",
     "CreditPoolLedgerPeriodTypedDict",
     "CreditPoolObject",
     "CreditPoolTypedDict",
+    "CreditPoolWithBalance",
+    "CreditPoolWithBalanceObject",
+    "CreditPoolWithBalanceTypedDict",
     "Currency",
     "CurrencyBreakdownEntry",
     "CurrencyBreakdownEntryTypedDict",
@@ -1979,8 +2077,8 @@ __all__ = [
     "CustomerScope",
     "CustomerScopeTypedDict",
     "CustomerTypedDict",
-    "DecideSubscriptionProposalRequest",
-    "DecideSubscriptionProposalRequestTypedDict",
+    "DecideContractRequest",
+    "DecideContractRequestTypedDict",
     "DeleteBillingScheduleRequest",
     "DeleteBillingScheduleRequestTypedDict",
     "DeleteCostRequest",
@@ -2073,7 +2171,6 @@ __all__ = [
     "EventResponseObject",
     "EventResponseTypedDict",
     "EventType",
-    "Expand",
     "ExternalReference",
     "ExternalReferenceObject",
     "ExternalReferenceTypedDict",
@@ -2108,6 +2205,12 @@ __all__ = [
     "GetBillableMetricRequestTypedDict",
     "GetBillingScheduleRequest",
     "GetBillingScheduleRequestTypedDict",
+    "GetContractProjectedRequest",
+    "GetContractProjectedRequestTypedDict",
+    "GetContractProjectedResponse",
+    "GetContractProjectedResponseTypedDict",
+    "GetContractRequest",
+    "GetContractRequestTypedDict",
     "GetCostReportRequest",
     "GetCostReportRequestTypedDict",
     "GetCostReportWindowSize",
@@ -2169,8 +2272,6 @@ __all__ = [
     "GetSourceRuleRequestTypedDict",
     "GetSubscriptionIntervalsRequest",
     "GetSubscriptionIntervalsRequestTypedDict",
-    "GetSubscriptionProposalRequest",
-    "GetSubscriptionProposalRequestTypedDict",
     "GetSubscriptionRequest",
     "GetSubscriptionRequestTypedDict",
     "GetTestClockRequest",
@@ -2213,6 +2314,7 @@ __all__ = [
     "InvoiceLineItem",
     "InvoiceLineItemLineItemType",
     "InvoiceLineItemPaymentTerm",
+    "InvoiceLineItemType",
     "InvoiceLineItemTypedDict",
     "InvoiceLineItems",
     "InvoiceLineItemsResponse",
@@ -2266,6 +2368,9 @@ __all__ = [
     "LineCalculationValueTypedDict",
     "LineItem",
     "LineItemPaymentTerm",
+    "LineItemSource",
+    "LineItemSourceType",
+    "LineItemSourceTypedDict",
     "LineItemStatus",
     "LineItemType",
     "LineItemTypedDict",
@@ -2301,6 +2406,10 @@ __all__ = [
     "ListBillingSchedulesRequestTypedDict",
     "ListBillingSchedulesResponse",
     "ListBillingSchedulesResponseTypedDict",
+    "ListContractsRequest",
+    "ListContractsRequestTypedDict",
+    "ListContractsResponse",
+    "ListContractsResponseTypedDict",
     "ListCostsObject",
     "ListCostsPagination",
     "ListCostsPaginationTypedDict",
@@ -2451,15 +2560,6 @@ __all__ = [
     "ListSubscriptionAdjustmentsRequestTypedDict",
     "ListSubscriptionIntervalChangesRequest",
     "ListSubscriptionIntervalChangesRequestTypedDict",
-    "ListSubscriptionProposalProjectedInvoicesObject",
-    "ListSubscriptionProposalProjectedInvoicesRequest",
-    "ListSubscriptionProposalProjectedInvoicesRequestTypedDict",
-    "ListSubscriptionProposalProjectedInvoicesResponse",
-    "ListSubscriptionProposalProjectedInvoicesResponseTypedDict",
-    "ListSubscriptionProposalsRequest",
-    "ListSubscriptionProposalsRequestTypedDict",
-    "ListSubscriptionProposalsResponse",
-    "ListSubscriptionProposalsResponseTypedDict",
     "ListSubscriptionsRequest",
     "ListSubscriptionsRequestTypedDict",
     "ListSubscriptionsResponse",
@@ -2821,32 +2921,6 @@ __all__ = [
     "SubscriptionPortal",
     "SubscriptionPortalObject",
     "SubscriptionPortalTypedDict",
-    "SubscriptionProposal",
-    "SubscriptionProposalConflictCode",
-    "SubscriptionProposalConflictDetails",
-    "SubscriptionProposalConflictDetailsTypedDict",
-    "SubscriptionProposalConflictErrorType",
-    "SubscriptionProposalDecider",
-    "SubscriptionProposalDeciderType",
-    "SubscriptionProposalDeciderTypedDict",
-    "SubscriptionProposalDecision",
-    "SubscriptionProposalDecisionDecision",
-    "SubscriptionProposalDecisionTypedDict",
-    "SubscriptionProposalExternalReference",
-    "SubscriptionProposalExternalReferenceTypedDict",
-    "SubscriptionProposalObject",
-    "SubscriptionProposalRedirectUrls",
-    "SubscriptionProposalRedirectUrlsTypedDict",
-    "SubscriptionProposalRefusedResync",
-    "SubscriptionProposalRefusedResyncTypedDict",
-    "SubscriptionProposalRejectionReason",
-    "SubscriptionProposalRevision",
-    "SubscriptionProposalRevisionTypedDict",
-    "SubscriptionProposalStatus",
-    "SubscriptionProposalTypedDict",
-    "SubscriptionProposalValues",
-    "SubscriptionProposalValuesElapsedPeriodBilling",
-    "SubscriptionProposalValuesTypedDict",
     "SubscriptionReconciliation",
     "SubscriptionReconciliationLineItems",
     "SubscriptionReconciliationLineItemsTypedDict",
@@ -2877,7 +2951,6 @@ __all__ = [
     "TransitionPlanVersionRequestRequest",
     "TransitionPlanVersionRequestRequestTypedDict",
     "TransitionPlanVersionRequestTypedDict",
-    "UnknownCreateSubscriptionAdjustmentRequest",
     "UnknownEntitlementDetail",
     "UnknownEntitlementListItem",
     "UnknownPaymentUnion",
@@ -2899,6 +2972,8 @@ __all__ = [
     "UpdateBillingScheduleRequestRequestTypedDict",
     "UpdateBillingScheduleRequestStatus",
     "UpdateBillingScheduleRequestTypedDict",
+    "UpdateContractRequest",
+    "UpdateContractRequestTypedDict",
     "UpdateCostAggregation",
     "UpdateCostRequest",
     "UpdateCostRequestBody",
@@ -2923,10 +2998,15 @@ __all__ = [
     "UpdateFeeRequestBody",
     "UpdateFeeRequestBodyTypedDict",
     "UpdateFeeRequestTypedDict",
+    "UpdateItemContract",
+    "UpdateItemContractTypedDict",
+    "UpdateItemDetails",
+    "UpdateItemDetailsTypedDict",
     "UpdateItemRequest",
     "UpdateItemRequestBody",
     "UpdateItemRequestBodyTypedDict",
     "UpdateItemRequestTypedDict",
+    "UpdateItemStatus",
     "UpdateOrderLineItemRequest",
     "UpdateOrderLineItemRequestRequest",
     "UpdateOrderLineItemRequestRequestTypedDict",
@@ -2962,13 +3042,6 @@ __all__ = [
     "UpdateSourceRequestTypedDict",
     "UpdateSourceRuleRequest",
     "UpdateSourceRuleRequestTypedDict",
-    "UpdateSubscriptionProposalElapsedPeriodBilling",
-    "UpdateSubscriptionProposalRedirectUrls",
-    "UpdateSubscriptionProposalRedirectUrlsTypedDict",
-    "UpdateSubscriptionProposalRequest",
-    "UpdateSubscriptionProposalRequestBody",
-    "UpdateSubscriptionProposalRequestBodyTypedDict",
-    "UpdateSubscriptionProposalRequestTypedDict",
     "UpdateSubscriptionRequest",
     "UpdateSubscriptionRequestBody",
     "UpdateSubscriptionRequestBodyTypedDict",
@@ -3083,6 +3156,54 @@ _dynamic_imports: dict[str, str] = {
     "BulkRejectSourceEventsResponse": ".bulkrejectsourceeventsop",
     "BulkRejectSourceEventsResponseTypedDict": ".bulkrejectsourceeventsop",
     "ChangeReason": ".changereason",
+    "Contract": ".contract",
+    "ContractObject": ".contract",
+    "ContractTypedDict": ".contract",
+    "ContractAutoApprove": ".contractautoapprove",
+    "ContractAutoApproveTypedDict": ".contractautoapprove",
+    "ContractConflictWarning": ".contractconflictwarning",
+    "ContractConflictWarningCode": ".contractconflictwarning",
+    "ContractConflictWarningTypedDict": ".contractconflictwarning",
+    "ContractCreate": ".contractcreate",
+    "ContractCreateLine": ".contractcreate",
+    "ContractCreateLineTypedDict": ".contractcreate",
+    "ContractCreateTypedDict": ".contractcreate",
+    "ContractDecision": ".contractdecision",
+    "ContractDecisionDecision": ".contractdecision",
+    "ContractDecisionTypedDict": ".contractdecision",
+    "ContractExistingLineEntry": ".contractexistinglineentry",
+    "ContractExistingLineEntryTypedDict": ".contractexistinglineentry",
+    "ContractExternalReference": ".contractexternalreference",
+    "ContractExternalReferenceTypedDict": ".contractexternalreference",
+    "ContractItemLineEntry": ".contractitemlineentry",
+    "ContractItemLineEntryTypedDict": ".contractitemlineentry",
+    "ContractLine": ".contractline",
+    "ContractLineTypedDict": ".contractline",
+    "ContractLinePrice": ".contractlineprice",
+    "ContractLinePriceTypedDict": ".contractlineprice",
+    "ContractPaymentTerm": ".contractpaymentterm",
+    "ContractPendingChange": ".contractpendingchange",
+    "ContractPendingChangeTypedDict": ".contractpendingchange",
+    "ContractPlanVersionLineEntry": ".contractplanversionlineentry",
+    "ContractPlanVersionLineEntryTypedDict": ".contractplanversionlineentry",
+    "ContractProjectedInvoice": ".contractprojectedinvoice",
+    "ContractProjectedInvoiceTypedDict": ".contractprojectedinvoice",
+    "ContractProjectedLineItem": ".contractprojectedlineitem",
+    "ContractProjectedLineItemPaymentTerm": ".contractprojectedlineitem",
+    "ContractProjectedLineItemType": ".contractprojectedlineitem",
+    "ContractProjectedLineItemTypedDict": ".contractprojectedlineitem",
+    "ContractRateType": ".contractratetype",
+    "ContractStatus": ".contractstatus",
+    "ContractSupplyScope": ".contractsupplyscope",
+    "AutoApprove": ".contractupdate",
+    "AutoApproveTypedDict": ".contractupdate",
+    "ContractUpdate": ".contractupdate",
+    "ContractUpdateLine": ".contractupdate",
+    "ContractUpdateLineTypedDict": ".contractupdate",
+    "ContractUpdateTypedDict": ".contractupdate",
+    "ContractValidationError": ".contractvalidationerror",
+    "ContractValidationErrorScope": ".contractvalidationerror",
+    "ContractValidationErrorTypedDict": ".contractvalidationerror",
     "Cost": ".cost",
     "CostAggregation": ".cost",
     "CostObject": ".cost",
@@ -3219,7 +3340,6 @@ _dynamic_imports: dict[str, str] = {
     "CreateSubscriptionAdjustmentRequestRequestTypedDict": ".createsubscriptionadjustmentop",
     "CreateSubscriptionAdjustmentRequest": ".createsubscriptionadjustmentrequest",
     "CreateSubscriptionAdjustmentRequestTypedDict": ".createsubscriptionadjustmentrequest",
-    "UnknownCreateSubscriptionAdjustmentRequest": ".createsubscriptionadjustmentrequest",
     "CreateSubscriptionAddress": ".createsubscriptionop",
     "CreateSubscriptionAddressTypedDict": ".createsubscriptionop",
     "CreateSubscriptionCustomer": ".createsubscriptionop",
@@ -3228,10 +3348,6 @@ _dynamic_imports: dict[str, str] = {
     "CreateSubscriptionRequestTypedDict": ".createsubscriptionop",
     "RedirectUrls": ".createsubscriptionop",
     "RedirectUrlsTypedDict": ".createsubscriptionop",
-    "CreateSubscriptionProposalRedirectUrls": ".createsubscriptionproposalop",
-    "CreateSubscriptionProposalRedirectUrlsTypedDict": ".createsubscriptionproposalop",
-    "CreateSubscriptionProposalRequest": ".createsubscriptionproposalop",
-    "CreateSubscriptionProposalRequestTypedDict": ".createsubscriptionproposalop",
     "CreateTestClockRequest": ".createtestclockop",
     "CreateTestClockRequestTypedDict": ".createtestclockop",
     "CreateUsageDiscountAdjustment": ".createusagediscountadjustment",
@@ -3241,6 +3357,8 @@ _dynamic_imports: dict[str, str] = {
     "CreditPool": ".creditpool",
     "CreditPoolObject": ".creditpool",
     "CreditPoolTypedDict": ".creditpool",
+    "CreditPoolBalance": ".creditpoolbalance",
+    "CreditPoolBalanceTypedDict": ".creditpoolbalance",
     "CreditPoolGrant": ".creditpoolgrant",
     "CreditPoolGrantObject": ".creditpoolgrant",
     "CreditPoolGrantTypedDict": ".creditpoolgrant",
@@ -3255,16 +3373,32 @@ _dynamic_imports: dict[str, str] = {
     "CreditPoolLedgerBucketTypedDict": ".creditpoolledgerbucket",
     "CreditPoolLedgerBucketedResponse": ".creditpoolledgerbucketedresponse",
     "CreditPoolLedgerBucketedResponseTypedDict": ".creditpoolledgerbucketedresponse",
+    "CreditPoolLedgerDrawdown": ".creditpoolledgerdrawdown",
+    "CreditPoolLedgerDrawdownPrice": ".creditpoolledgerdrawdown",
+    "CreditPoolLedgerDrawdownPriceTypedDict": ".creditpoolledgerdrawdown",
+    "CreditPoolLedgerDrawdownTypedDict": ".creditpoolledgerdrawdown",
     "CreditPoolLedgerEntry": ".creditpoolledgerentry",
-    "CreditPoolLedgerEntryGrant": ".creditpoolledgerentry",
-    "CreditPoolLedgerEntryGrantTypedDict": ".creditpoolledgerentry",
     "CreditPoolLedgerEntryObject": ".creditpoolledgerentry",
+    "CreditPoolLedgerEntryPrice": ".creditpoolledgerentry",
+    "CreditPoolLedgerEntryPriceTypedDict": ".creditpoolledgerentry",
     "CreditPoolLedgerEntryTypedDict": ".creditpoolledgerentry",
     "EntryType": ".creditpoolledgerentry",
+    "CreditPoolLedgerFeature": ".creditpoolledgerfeature",
+    "CreditPoolLedgerFeatureTypedDict": ".creditpoolledgerfeature",
+    "CreditPoolLedgerGrant": ".creditpoolledgergrant",
+    "CreditPoolLedgerGrantTypedDict": ".creditpoolledgergrant",
     "CreditPoolLedgerItemizedResponse": ".creditpoolledgeritemizedresponse",
     "CreditPoolLedgerItemizedResponseTypedDict": ".creditpoolledgeritemizedresponse",
+    "CreditPoolLedgerPending": ".creditpoolledgerpending",
+    "CreditPoolLedgerPendingTypedDict": ".creditpoolledgerpending",
+    "CreditPoolLedgerPendingExpiry": ".creditpoolledgerpendingexpiry",
+    "CreditPoolLedgerPendingExpiryKind": ".creditpoolledgerpendingexpiry",
+    "CreditPoolLedgerPendingExpiryTypedDict": ".creditpoolledgerpendingexpiry",
     "CreditPoolLedgerPeriod": ".creditpoolledgerperiod",
     "CreditPoolLedgerPeriodTypedDict": ".creditpoolledgerperiod",
+    "CreditPoolWithBalance": ".creditpoolwithbalance",
+    "CreditPoolWithBalanceObject": ".creditpoolwithbalance",
+    "CreditPoolWithBalanceTypedDict": ".creditpoolwithbalance",
     "CurrencyBreakdownEntry": ".currencybreakdownentry",
     "CurrencyBreakdownEntryTypedDict": ".currencybreakdownentry",
     "Customer": ".customer",
@@ -3279,8 +3413,8 @@ _dynamic_imports: dict[str, str] = {
     "CustomerPaymentSessionStatus": ".customerpaymentsession",
     "CustomerPaymentSessionTypedDict": ".customerpaymentsession",
     "Mode": ".customerpaymentsession",
-    "DecideSubscriptionProposalRequest": ".decidesubscriptionproposalop",
-    "DecideSubscriptionProposalRequestTypedDict": ".decidesubscriptionproposalop",
+    "DecideContractRequest": ".decidecontractop",
+    "DecideContractRequestTypedDict": ".decidecontractop",
     "DeleteBillingScheduleRequest": ".deletebillingscheduleop",
     "DeleteBillingScheduleRequestTypedDict": ".deletebillingscheduleop",
     "DeleteCostRequest": ".deletecostop",
@@ -3396,6 +3530,12 @@ _dynamic_imports: dict[str, str] = {
     "GetBillableMetricRequestTypedDict": ".getbillablemetricop",
     "GetBillingScheduleRequest": ".getbillingscheduleop",
     "GetBillingScheduleRequestTypedDict": ".getbillingscheduleop",
+    "GetContractRequest": ".getcontractop",
+    "GetContractRequestTypedDict": ".getcontractop",
+    "GetContractProjectedRequest": ".getcontractprojectedop",
+    "GetContractProjectedRequestTypedDict": ".getcontractprojectedop",
+    "GetContractProjectedResponse": ".getcontractprojectedop",
+    "GetContractProjectedResponseTypedDict": ".getcontractprojectedop",
     "GetCostRequest": ".getcostop",
     "GetCostRequestTypedDict": ".getcostop",
     "GetCostReportRequest": ".getcostreportop",
@@ -3465,9 +3605,6 @@ _dynamic_imports: dict[str, str] = {
     "GetSubscriptionIntervalsRequestTypedDict": ".getsubscriptionintervalsop",
     "GetSubscriptionRequest": ".getsubscriptionop",
     "GetSubscriptionRequestTypedDict": ".getsubscriptionop",
-    "Expand": ".getsubscriptionproposalop",
-    "GetSubscriptionProposalRequest": ".getsubscriptionproposalop",
-    "GetSubscriptionProposalRequestTypedDict": ".getsubscriptionproposalop",
     "GetTestClockRequest": ".gettestclockop",
     "GetTestClockRequestTypedDict": ".gettestclockop",
     "GetUserRequest": ".getuserop",
@@ -3509,6 +3646,7 @@ _dynamic_imports: dict[str, str] = {
     "InvoiceLineItem": ".invoicelineitem",
     "InvoiceLineItemLineItemType": ".invoicelineitem",
     "InvoiceLineItemPaymentTerm": ".invoicelineitem",
+    "InvoiceLineItemType": ".invoicelineitem",
     "InvoiceLineItemTypedDict": ".invoicelineitem",
     "InvoiceLineItemsResponse": ".invoicelineitemsresponse",
     "InvoiceLineItemsResponseTypedDict": ".invoicelineitemsresponse",
@@ -3557,6 +3695,9 @@ _dynamic_imports: dict[str, str] = {
     "LineCalculationValueTypedDict": ".linecalculationvalue",
     "LineItem": ".lineitem",
     "LineItemPaymentTerm": ".lineitem",
+    "LineItemSource": ".lineitem",
+    "LineItemSourceType": ".lineitem",
+    "LineItemSourceTypedDict": ".lineitem",
     "LineItemStatus": ".lineitem",
     "LineItemType": ".lineitem",
     "LineItemTypedDict": ".lineitem",
@@ -3592,6 +3733,10 @@ _dynamic_imports: dict[str, str] = {
     "ListBillingSchedulesRequestTypedDict": ".listbillingschedulesop",
     "ListBillingSchedulesResponse": ".listbillingschedulesop",
     "ListBillingSchedulesResponseTypedDict": ".listbillingschedulesop",
+    "ListContractsRequest": ".listcontractsop",
+    "ListContractsRequestTypedDict": ".listcontractsop",
+    "ListContractsResponse": ".listcontractsop",
+    "ListContractsResponseTypedDict": ".listcontractsop",
     "ListCostsObject": ".listcostsop",
     "ListCostsPagination": ".listcostsop",
     "ListCostsPaginationTypedDict": ".listcostsop",
@@ -3745,15 +3890,6 @@ _dynamic_imports: dict[str, str] = {
     "ListSubscriptionAdjustmentsRequestTypedDict": ".listsubscriptionadjustmentsop",
     "ListSubscriptionIntervalChangesRequest": ".listsubscriptionintervalchangesop",
     "ListSubscriptionIntervalChangesRequestTypedDict": ".listsubscriptionintervalchangesop",
-    "ListSubscriptionProposalProjectedInvoicesObject": ".listsubscriptionproposalprojectedinvoicesop",
-    "ListSubscriptionProposalProjectedInvoicesRequest": ".listsubscriptionproposalprojectedinvoicesop",
-    "ListSubscriptionProposalProjectedInvoicesRequestTypedDict": ".listsubscriptionproposalprojectedinvoicesop",
-    "ListSubscriptionProposalProjectedInvoicesResponse": ".listsubscriptionproposalprojectedinvoicesop",
-    "ListSubscriptionProposalProjectedInvoicesResponseTypedDict": ".listsubscriptionproposalprojectedinvoicesop",
-    "ListSubscriptionProposalsRequest": ".listsubscriptionproposalsop",
-    "ListSubscriptionProposalsRequestTypedDict": ".listsubscriptionproposalsop",
-    "ListSubscriptionProposalsResponse": ".listsubscriptionproposalsop",
-    "ListSubscriptionProposalsResponseTypedDict": ".listsubscriptionproposalsop",
     "Include": ".listsubscriptionsop",
     "ListSubscriptionsRequest": ".listsubscriptionsop",
     "ListSubscriptionsRequestTypedDict": ".listsubscriptionsop",
@@ -4127,33 +4263,6 @@ _dynamic_imports: dict[str, str] = {
     "SubscriptionPortal": ".subscriptionportal",
     "SubscriptionPortalObject": ".subscriptionportal",
     "SubscriptionPortalTypedDict": ".subscriptionportal",
-    "SubscriptionProposal": ".subscriptionproposal",
-    "SubscriptionProposalObject": ".subscriptionproposal",
-    "SubscriptionProposalTypedDict": ".subscriptionproposal",
-    "SubscriptionProposalConflictErrorType": ".subscriptionproposalconflict_error",
-    "SubscriptionProposalConflictCode": ".subscriptionproposalconflictcode",
-    "SubscriptionProposalConflictDetails": ".subscriptionproposalconflictdetails",
-    "SubscriptionProposalConflictDetailsTypedDict": ".subscriptionproposalconflictdetails",
-    "SubscriptionProposalDecider": ".subscriptionproposaldecider",
-    "SubscriptionProposalDeciderType": ".subscriptionproposaldecider",
-    "SubscriptionProposalDeciderTypedDict": ".subscriptionproposaldecider",
-    "SubscriptionProposalDecision": ".subscriptionproposaldecision",
-    "SubscriptionProposalDecisionDecision": ".subscriptionproposaldecision",
-    "SubscriptionProposalDecisionTypedDict": ".subscriptionproposaldecision",
-    "SubscriptionProposalExternalReference": ".subscriptionproposalexternalreference",
-    "SubscriptionProposalExternalReferenceTypedDict": ".subscriptionproposalexternalreference",
-    "Code": ".subscriptionproposalrefusedresync",
-    "SubscriptionProposalRefusedResync": ".subscriptionproposalrefusedresync",
-    "SubscriptionProposalRefusedResyncTypedDict": ".subscriptionproposalrefusedresync",
-    "SubscriptionProposalRejectionReason": ".subscriptionproposalrejectionreason",
-    "SubscriptionProposalRevision": ".subscriptionproposalrevision",
-    "SubscriptionProposalRevisionTypedDict": ".subscriptionproposalrevision",
-    "SubscriptionProposalStatus": ".subscriptionproposalstatus",
-    "SubscriptionProposalRedirectUrls": ".subscriptionproposalvalues",
-    "SubscriptionProposalRedirectUrlsTypedDict": ".subscriptionproposalvalues",
-    "SubscriptionProposalValues": ".subscriptionproposalvalues",
-    "SubscriptionProposalValuesElapsedPeriodBilling": ".subscriptionproposalvalues",
-    "SubscriptionProposalValuesTypedDict": ".subscriptionproposalvalues",
     "Features": ".subscriptionreconciliation",
     "FeaturesTypedDict": ".subscriptionreconciliation",
     "SubscriptionReconciliation": ".subscriptionreconciliation",
@@ -4189,6 +4298,8 @@ _dynamic_imports: dict[str, str] = {
     "UpdateBillingScheduleRequestProrationPolicy": ".updatebillingschedulerequest",
     "UpdateBillingScheduleRequestStatus": ".updatebillingschedulerequest",
     "UpdateBillingScheduleRequestTypedDict": ".updatebillingschedulerequest",
+    "UpdateContractRequest": ".updatecontractop",
+    "UpdateContractRequestTypedDict": ".updatecontractop",
     "UpdateCostAggregation": ".updatecostop",
     "UpdateCostRequest": ".updatecostop",
     "UpdateCostRequestBody": ".updatecostop",
@@ -4215,10 +4326,15 @@ _dynamic_imports: dict[str, str] = {
     "UpdateFeeRequestBody": ".updatefeeop",
     "UpdateFeeRequestBodyTypedDict": ".updatefeeop",
     "UpdateFeeRequestTypedDict": ".updatefeeop",
+    "UpdateItemContract": ".updateitemop",
+    "UpdateItemContractTypedDict": ".updateitemop",
+    "UpdateItemDetails": ".updateitemop",
+    "UpdateItemDetailsTypedDict": ".updateitemop",
     "UpdateItemRequest": ".updateitemop",
     "UpdateItemRequestBody": ".updateitemop",
     "UpdateItemRequestBodyTypedDict": ".updateitemop",
     "UpdateItemRequestTypedDict": ".updateitemop",
+    "UpdateItemStatus": ".updateitemop",
     "UpdateOrderLineItemRequestRequest": ".updateorderlineitemop",
     "UpdateOrderLineItemRequestRequestTypedDict": ".updateorderlineitemop",
     "UpdateOrderLineItemRequest": ".updateorderlineitemrequest",
@@ -4259,13 +4375,6 @@ _dynamic_imports: dict[str, str] = {
     "UpdateSubscriptionRequestBodyTypedDict": ".updatesubscriptionop",
     "UpdateSubscriptionRequestTypedDict": ".updatesubscriptionop",
     "UpdateSubscriptionStatus": ".updatesubscriptionop",
-    "UpdateSubscriptionProposalElapsedPeriodBilling": ".updatesubscriptionproposalop",
-    "UpdateSubscriptionProposalRedirectUrls": ".updatesubscriptionproposalop",
-    "UpdateSubscriptionProposalRedirectUrlsTypedDict": ".updatesubscriptionproposalop",
-    "UpdateSubscriptionProposalRequest": ".updatesubscriptionproposalop",
-    "UpdateSubscriptionProposalRequestBody": ".updatesubscriptionproposalop",
-    "UpdateSubscriptionProposalRequestBodyTypedDict": ".updatesubscriptionproposalop",
-    "UpdateSubscriptionProposalRequestTypedDict": ".updatesubscriptionproposalop",
     "UpdateUserRequest": ".updateuserop",
     "UpdateUserRequestBody": ".updateuserop",
     "UpdateUserRequestBodyTypedDict": ".updateuserop",

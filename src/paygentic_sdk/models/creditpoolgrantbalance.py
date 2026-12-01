@@ -32,9 +32,9 @@ class CreditPoolGrantBalanceTypedDict(TypedDict):
     status: CreditPoolGrantStatus
     r"""Where the grant stands now. `active` grants have started and are neither expired nor voided; a fully used grant stays `active` with a `remainingBalance` of 0. `scheduled` grants start later. `expired` grants passed their expiry. `voided` grants were cancelled."""
     remaining_balance: float
-    r"""Credits left on the grant now. Computed at read time. 0 unless the grant is active."""
+    r"""Committed credits left on the grant: `grantedToDate` less `consumed`. It leaves out usage that is not invoiced yet, so it can be more than the customer can spend; read `balance` on `GET /v0/creditPools/{id}` for that. 0 unless the grant is active."""
     consumed: float
-    r"""Credits drawn from the grant so far."""
+    r"""Credits that issued invoices drew from the grant, less any that a cancel returned. Usage that is not invoiced yet is not counted; read `balance` on `GET /v0/creditPools/{id}` for what the customer can spend."""
     granted_to_date: float
     r"""Credits the grant has added so far: its amount, plus one amount for each refill that has happened. 0 for a scheduled grant."""
     object: NotRequired[CreditPoolGrantBalanceObject]
@@ -74,10 +74,10 @@ class CreditPoolGrantBalance(BaseModel):
     r"""Where the grant stands now. `active` grants have started and are neither expired nor voided; a fully used grant stays `active` with a `remainingBalance` of 0. `scheduled` grants start later. `expired` grants passed their expiry. `voided` grants were cancelled."""
 
     remaining_balance: Annotated[float, pydantic.Field(alias="remainingBalance")]
-    r"""Credits left on the grant now. Computed at read time. 0 unless the grant is active."""
+    r"""Committed credits left on the grant: `grantedToDate` less `consumed`. It leaves out usage that is not invoiced yet, so it can be more than the customer can spend; read `balance` on `GET /v0/creditPools/{id}` for that. 0 unless the grant is active."""
 
     consumed: float
-    r"""Credits drawn from the grant so far."""
+    r"""Credits that issued invoices drew from the grant, less any that a cancel returned. Usage that is not invoiced yet is not counted; read `balance` on `GET /v0/creditPools/{id}` for what the customer can spend."""
 
     granted_to_date: Annotated[float, pydantic.Field(alias="grantedToDate")]
     r"""Credits the grant has added so far: its amount, plus one amount for each refill that has happened. 0 for a scheduled grant."""

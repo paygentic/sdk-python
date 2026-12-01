@@ -193,7 +193,7 @@ class CreateSubscriptionRequestTypedDict(TypedDict):
     renewal_reminder_days: NotRequired[Nullable[int]]
     r"""Override plan setting for number of days before renewal to send the reminder. Only used if renewalReminderEnabled is true (or inherited from plan). Set to null to use plan default."""
     payment_term_days: NotRequired[int]
-    r"""Payment term in days (\"Net X\") applied to every invoice the subscription generates: invoice dueAt = invoice issue date + paymentTermDays. Defaults to 0 (\"due on issue\"). Valid on any subscription, whatever its payment method. With a non-zero value Invoice 0's payment session expires at its due date, and sending `sessionExpiryMinutes` with it answers 400 `SESSION_EXPIRY_NOT_ALLOWED_WITH_PAYMENT_TERM`."""
+    r"""Payment term in days (\"Net X\") applied to every invoice the subscription generates: invoice dueAt = invoice issue date + paymentTermDays. Without it the subscription takes the customer's `paymentTermDays`, else the merchant's `defaultPaymentTermDays`, read when the subscription starts, and 0 (\"due on issue\") when neither is set. Valid on any subscription, whatever its payment method. With a non-zero value Invoice 0's payment session expires at its due date. Sending `sessionExpiryMinutes` beside a non-zero `paymentTermDays` answers 400 `SESSION_EXPIRY_NOT_ALLOWED_WITH_PAYMENT_TERM`; a non-zero term taken from the customer or the merchant overrides it instead."""
     session_expiry_minutes: NotRequired[float]
     r"""Number of minutes until the payment session expires. Defaults to 240 minutes (4 hours) if not provided. Not accepted with a non-zero `paymentTermDays`: the session then expires at the invoice due date."""
     version_policy: NotRequired[SubscriptionVersionPolicy]
@@ -288,7 +288,7 @@ class CreateSubscriptionRequest(BaseModel):
     payment_term_days: Annotated[
         Optional[int], pydantic.Field(alias="paymentTermDays")
     ] = None
-    r"""Payment term in days (\"Net X\") applied to every invoice the subscription generates: invoice dueAt = invoice issue date + paymentTermDays. Defaults to 0 (\"due on issue\"). Valid on any subscription, whatever its payment method. With a non-zero value Invoice 0's payment session expires at its due date, and sending `sessionExpiryMinutes` with it answers 400 `SESSION_EXPIRY_NOT_ALLOWED_WITH_PAYMENT_TERM`."""
+    r"""Payment term in days (\"Net X\") applied to every invoice the subscription generates: invoice dueAt = invoice issue date + paymentTermDays. Without it the subscription takes the customer's `paymentTermDays`, else the merchant's `defaultPaymentTermDays`, read when the subscription starts, and 0 (\"due on issue\") when neither is set. Valid on any subscription, whatever its payment method. With a non-zero value Invoice 0's payment session expires at its due date. Sending `sessionExpiryMinutes` beside a non-zero `paymentTermDays` answers 400 `SESSION_EXPIRY_NOT_ALLOWED_WITH_PAYMENT_TERM`; a non-zero term taken from the customer or the merchant overrides it instead."""
 
     session_expiry_minutes: Annotated[
         Optional[float], pydantic.Field(alias="sessionExpiryMinutes")

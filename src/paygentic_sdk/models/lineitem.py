@@ -17,17 +17,70 @@ from typing import List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
+LineItemSourceType = Union[
+    Literal[
+        "subscription",
+        "contract",
+        "manual",
+    ],
+    UnrecognizedStr,
+]
+r"""`subscription` for a line of a subscription, `contract` for a line generated from a contract, `manual` for a manual line on a contract line or on a customer alone. More values may be added."""
+
+
+class LineItemSourceTypedDict(TypedDict):
+    r"""Where this line item came from: its subscription, a version of its contract, or a manual line. A manual line added to a subscription has the subscription as its source."""
+
+    type: LineItemSourceType
+    r"""`subscription` for a line of a subscription, `contract` for a line generated from a contract, `manual` for a manual line on a contract line or on a customer alone. More values may be added."""
+    id: NotRequired[str]
+    r"""The subscription or contract ID. On a `manual` line, the contract ID when the line was added to a contract line, else absent."""
+    version: NotRequired[int]
+    r"""The contract version the line was generated from. Present only when `type` is `contract`."""
+
+
+class LineItemSource(BaseModel):
+    r"""Where this line item came from: its subscription, a version of its contract, or a manual line. A manual line added to a subscription has the subscription as its source."""
+
+    type: LineItemSourceType
+    r"""`subscription` for a line of a subscription, `contract` for a line generated from a contract, `manual` for a manual line on a contract line or on a customer alone. More values may be added."""
+
+    id: Optional[str] = None
+    r"""The subscription or contract ID. On a `manual` line, the contract ID when the line was added to a contract line, else absent."""
+
+    version: Optional[int] = None
+    r"""The contract version the line was generated from. Present only when `type` is `contract`."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = set(["id", "version"])
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
 LineItemType = Union[
     Literal[
         "fee",
         "metered",
+        "credit_draw",
+        "credit_overage",
         "manual",
         "discount",
         "adjustment",
     ],
     UnrecognizedStr,
 ]
-r"""The type of line item. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription."""
+r"""The type of line item. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. 'credit_draw' records the credits a credit price drew from the customer's credit pool and bills no money. 'credit_overage' bills the credits of its credit_draw line that no pool grant could cover. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription."""
 
 
 LineItemStatus = Union[
@@ -53,12 +106,12 @@ r"""When the line falls due relative to the window it covers. A fee line carries
 class LineItemTypedDict(TypedDict):
     id: str
     r"""The line item ID"""
-    subscription_id: str
-    r"""The subscription this line item belongs to"""
+    source: LineItemSourceTypedDict
+    r"""Where this line item came from: its subscription, a version of its contract, or a manual line. A manual line added to a subscription has the subscription as its source."""
     customer_id: str
     r"""The customer ID that owns this line item"""
     type: LineItemType
-    r"""The type of line item. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription."""
+    r"""The type of line item. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. 'credit_draw' records the credits a credit price drew from the customer's credit pool and bills no money. 'credit_overage' bills the credits of its credit_draw line that no pool grant could cover. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription."""
     status: LineItemStatus
     r"""Whether this item is pending or already on an invoice"""
     display_name: str
@@ -71,12 +124,14 @@ class LineItemTypedDict(TypedDict):
     r"""End of the billing period (exclusive)"""
     invoice_at: datetime
     r"""When this line item should be collected into an invoice"""
-    unit_price: str
-    r"""Price per unit in invoice currency"""
+    unit_price: Nullable[str]
+    r"""Price per unit in invoice currency. Null on a `credit_draw` line, which draws credits and bills at no rate. A `credit_overage` line reports 0 until its invoice closes, then the rate that bills the overage"""
     created_at: datetime
     r"""When the line item was created"""
     updated_at: datetime
     r"""When the line item was last updated"""
+    subscription_id: NotRequired[str]
+    r"""The subscription this line item belongs to. Absent on a line with no subscription."""
     price_id: NotRequired[Nullable[str]]
     r"""The price this line was generated from, or `null` when the line has no originating charge. With `itemId` it says whether a missing tag is fixable: `priceId` set and `itemId` null means the charge was simply untagged, which tagging it and restamping resolves; both null means the line records a grant-credit purchase, which is deferred revenue and is never tagged. Any measure of outstanding mapping work must exclude the latter or it can never reach zero."""
     item_id: NotRequired[Nullable[str]]
@@ -91,6 +146,8 @@ class LineItemTypedDict(TypedDict):
     r"""Units sold. Null for metered lines until invoice close"""
     metered_quantity: NotRequired[Nullable[str]]
     r"""Raw metered usage. Null for fee/manual lines"""
+    credits: NotRequired[Nullable[str]]
+    r"""Credits a `credit_draw` line draws from the customer's credit pool for its period, as a decimal string. `null` on every other line type."""
     usage_discount_ids: NotRequired[List[str]]
     r"""The subscription adjustments of type `usageDiscount` that reduced this line's billable `quantity`. Empty for every other line. Where this is non-empty, `quantity` is below `meteredQuantity` because an operator waived units, rather than because a grant covered them."""
     payment_term: NotRequired[Nullable[LineItemPaymentTerm]]
@@ -113,14 +170,14 @@ class LineItem(BaseModel):
     id: str
     r"""The line item ID"""
 
-    subscription_id: Annotated[str, pydantic.Field(alias="subscriptionId")]
-    r"""The subscription this line item belongs to"""
+    source: LineItemSource
+    r"""Where this line item came from: its subscription, a version of its contract, or a manual line. A manual line added to a subscription has the subscription as its source."""
 
     customer_id: Annotated[str, pydantic.Field(alias="customerId")]
     r"""The customer ID that owns this line item"""
 
     type: LineItemType
-    r"""The type of line item. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription."""
+    r"""The type of line item. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. 'credit_draw' records the credits a credit price drew from the customer's credit pool and bills no money. 'credit_overage' bills the credits of its credit_draw line that no pool grant could cover. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription."""
 
     status: LineItemStatus
     r"""Whether this item is pending or already on an invoice"""
@@ -140,14 +197,19 @@ class LineItem(BaseModel):
     invoice_at: Annotated[datetime, pydantic.Field(alias="invoiceAt")]
     r"""When this line item should be collected into an invoice"""
 
-    unit_price: Annotated[str, pydantic.Field(alias="unitPrice")]
-    r"""Price per unit in invoice currency"""
+    unit_price: Annotated[Nullable[str], pydantic.Field(alias="unitPrice")]
+    r"""Price per unit in invoice currency. Null on a `credit_draw` line, which draws credits and bills at no rate. A `credit_overage` line reports 0 until its invoice closes, then the rate that bills the overage"""
 
     created_at: Annotated[datetime, pydantic.Field(alias="createdAt")]
     r"""When the line item was created"""
 
     updated_at: Annotated[datetime, pydantic.Field(alias="updatedAt")]
     r"""When the line item was last updated"""
+
+    subscription_id: Annotated[
+        Optional[str], pydantic.Field(alias="subscriptionId")
+    ] = None
+    r"""The subscription this line item belongs to. Absent on a line with no subscription."""
 
     price_id: Annotated[OptionalNullable[str], pydantic.Field(alias="priceId")] = UNSET
     r"""The price this line was generated from, or `null` when the line has no originating charge. With `itemId` it says whether a missing tag is fixable: `priceId` set and `itemId` null means the charge was simply untagged, which tagging it and restamping resolves; both null means the line records a grant-credit purchase, which is deferred revenue and is never tagged. Any measure of outstanding mapping work must exclude the latter or it can never reach zero."""
@@ -175,6 +237,9 @@ class LineItem(BaseModel):
         OptionalNullable[str], pydantic.Field(alias="meteredQuantity")
     ] = UNSET
     r"""Raw metered usage. Null for fee/manual lines"""
+
+    credits: OptionalNullable[str] = UNSET
+    r"""Credits a `credit_draw` line draws from the customer's credit pool for its period, as a decimal string. `null` on every other line type."""
 
     usage_discount_ids: Annotated[
         Optional[List[str]], pydantic.Field(alias="usageDiscountIds")
@@ -214,6 +279,7 @@ class LineItem(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "subscriptionId",
                 "priceId",
                 "itemId",
                 "invoiceId",
@@ -221,6 +287,7 @@ class LineItem(BaseModel):
                 "calculatedAt",
                 "quantity",
                 "meteredQuantity",
+                "credits",
                 "usageDiscountIds",
                 "paymentTerm",
                 "subtotal",
@@ -239,7 +306,9 @@ class LineItem(BaseModel):
                 "description",
                 "calculatedAt",
                 "quantity",
+                "unitPrice",
                 "meteredQuantity",
+                "credits",
                 "paymentTerm",
                 "taxesTotal",
                 "estimatedMeteredQuantity",

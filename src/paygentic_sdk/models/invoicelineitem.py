@@ -48,6 +48,21 @@ InvoiceLineItemLineItemType = Union[
 r"""Type of line item: 'charge' for regular billing, 'refund' for refunded items (amounts are negated)"""
 
 
+InvoiceLineItemType = Union[
+    Literal[
+        "fee",
+        "metered",
+        "credit_draw",
+        "credit_overage",
+        "manual",
+        "discount",
+        "adjustment",
+    ],
+    UnrecognizedStr,
+]
+r"""The kind of the stored line. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. A `credit_draw` line records the credits a credit price drew from the customer's credit pool and bills no money; a `credit_overage` line bills the credits no pool grant could cover."""
+
+
 class InvoiceLineItemTypedDict(TypedDict):
     event_type: EventType
     r"""Type of event: 'usage' for billable metric events, 'fee' for fee events, 'discount' for grant discount line items (subtotal/total are negative, representing a credit)"""
@@ -68,7 +83,7 @@ class InvoiceLineItemTypedDict(TypedDict):
     metric_name: str
     r"""Human-readable name of the billable metric or fee"""
     metric_unit: str
-    r"""Measurement unit label. Sample values: 'calls' for API calls, 'GB' for storage, 'hours' for compute time, 'tokens' for LLM tokens, 'charge' for fees"""
+    r"""What quantity counts. Sample values: 'calls' for API calls, 'GB' for storage, 'hours' for compute time, 'tokens' for LLM tokens, 'charge' for fees. On a `credit_overage` line, the short name of the price's pricing unit, such as 'credits': its quantity is credits and its unitPrice is money per credit. On a `credit_draw` line, the metric's unit: its quantity is usage."""
     quantity: float
     r"""Quantity of usage. Negative for refunds."""
     tax_rate: float
@@ -79,8 +94,10 @@ class InvoiceLineItemTypedDict(TypedDict):
     r"""Total price (tax-exclusive) in decimal dollars. Negative for refunds."""
     total_tax: str
     r"""Total tax in decimal dollars. Negative for refunds."""
-    unit_price: str
-    r"""Unit price in decimal dollars"""
+    unit_price: Nullable[str]
+    r"""Unit price in decimal dollars. `null` on a `credit_draw` line, which draws credits and bills at no rate."""
+    credits: Nullable[str]
+    r"""Credits a `credit_draw` line draws from the customer's credit pool for its period, as a decimal string. `null` on every other line type."""
     item_id: NotRequired[Nullable[str]]
     r"""Item the line's charge was tagged with, recorded when the line was generated and not re-resolved on read. A discount line carries the same item as the charge it offsets. `null` means the charge carried no tag at that moment, the line predates item stamping, or the line has no originating charge (a grant-credit purchase) — it is an expected value, not an error. Use `priceId` to tell those cases apart."""
     price_id: NotRequired[Nullable[str]]
@@ -91,6 +108,8 @@ class InvoiceLineItemTypedDict(TypedDict):
     r"""End of the billed window this line covers, exclusive — the instant at `periodEnd` belongs to the next window. Equal to `periodStart` on a one-off charge, which bills at an instant and has no period grid."""
     payment_term: NotRequired[Nullable[InvoiceLineItemPaymentTerm]]
     r"""When this line falls due relative to the window it covers: `in_advance` at the window's start, `in_arrears` at its end. A metered line is stamped `in_arrears`, because usage is only known once the window closes — but metered rows written before that rule carry `null` and were never backfilled, so do not read a metered line's term as guaranteed. `null` also means the line is not billed on a term of its own: manual, grant-discount and adjustment lines carry no term, and an adjustment instead falls due with the charge it reduces. Treat `null` as an expected value on any line type, not an error."""
+    type: NotRequired[InvoiceLineItemType]
+    r"""The kind of the stored line. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. A `credit_draw` line records the credits a credit price drew from the customer's credit pool and bills no money; a `credit_overage` line bills the credits no pool grant could cover."""
     provenance: NotRequired[LineProvenanceTypedDict]
     r"""How the line's amount before tax was calculated: a trace of one evaluation, saved when the invoice was calculated and fixed once it is issued. Returned only with `expand=lineProvenance`. Every field but `status` is present when `status` is `recorded`. Every number is a plain decimal string."""
 
@@ -126,7 +145,7 @@ class InvoiceLineItem(BaseModel):
     r"""Human-readable name of the billable metric or fee"""
 
     metric_unit: Annotated[str, pydantic.Field(alias="metricUnit")]
-    r"""Measurement unit label. Sample values: 'calls' for API calls, 'GB' for storage, 'hours' for compute time, 'tokens' for LLM tokens, 'charge' for fees"""
+    r"""What quantity counts. Sample values: 'calls' for API calls, 'GB' for storage, 'hours' for compute time, 'tokens' for LLM tokens, 'charge' for fees. On a `credit_overage` line, the short name of the price's pricing unit, such as 'credits': its quantity is credits and its unitPrice is money per credit. On a `credit_draw` line, the metric's unit: its quantity is usage."""
 
     quantity: float
     r"""Quantity of usage. Negative for refunds."""
@@ -143,8 +162,11 @@ class InvoiceLineItem(BaseModel):
     total_tax: Annotated[str, pydantic.Field(alias="totalTax")]
     r"""Total tax in decimal dollars. Negative for refunds."""
 
-    unit_price: Annotated[str, pydantic.Field(alias="unitPrice")]
-    r"""Unit price in decimal dollars"""
+    unit_price: Annotated[Nullable[str], pydantic.Field(alias="unitPrice")]
+    r"""Unit price in decimal dollars. `null` on a `credit_draw` line, which draws credits and bills at no rate."""
+
+    credits: Nullable[str]
+    r"""Credits a `credit_draw` line draws from the customer's credit pool for its period, as a decimal string. `null` on every other line type."""
 
     item_id: Annotated[OptionalNullable[str], pydantic.Field(alias="itemId")] = UNSET
     r"""Item the line's charge was tagged with, recorded when the line was generated and not re-resolved on read. A discount line carries the same item as the charge it offsets. `null` means the charge carried no tag at that moment, the line predates item stamping, or the line has no originating charge (a grant-credit purchase) — it is an expected value, not an error. Use `priceId` to tell those cases apart."""
@@ -166,6 +188,9 @@ class InvoiceLineItem(BaseModel):
     ] = UNSET
     r"""When this line falls due relative to the window it covers: `in_advance` at the window's start, `in_arrears` at its end. A metered line is stamped `in_arrears`, because usage is only known once the window closes — but metered rows written before that rule carry `null` and were never backfilled, so do not read a metered line's term as guaranteed. `null` also means the line is not billed on a term of its own: manual, grant-discount and adjustment lines carry no term, and an adjustment instead falls due with the charge it reduces. Treat `null` as an expected value on any line type, not an error."""
 
+    type: Optional[InvoiceLineItemType] = None
+    r"""The kind of the stored line. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. A `credit_draw` line records the credits a credit price drew from the customer's credit pool and bills no money; a `credit_overage` line bills the credits no pool grant could cover."""
+
     provenance: Optional[LineProvenance] = None
     r"""How the line's amount before tax was calculated: a trace of one evaluation, saved when the invoice was calculated and fixed once it is issued. Returned only with `expand=lineProvenance`. Every field but `status` is present when `status` is `recorded`. Every number is a plain decimal string."""
 
@@ -178,10 +203,13 @@ class InvoiceLineItem(BaseModel):
                 "periodStart",
                 "periodEnd",
                 "paymentTerm",
+                "type",
                 "provenance",
             ]
         )
-        nullable_fields = set(["itemId", "priceId", "paymentTerm"])
+        nullable_fields = set(
+            ["itemId", "priceId", "paymentTerm", "unitPrice", "credits"]
+        )
         serialized = handler(self)
         m = {}
 

@@ -25,6 +25,7 @@ Permission = Union[
         "subscriptions:read",
         "subscriptionAdjustments:read",
         "subscriptionProposals:read",
+        "contracts:read",
         "discounts:read",
         "grants:read",
         "entitlements:read",
@@ -72,6 +73,7 @@ Permission = Union[
         "subscriptions:write",
         "subscriptionAdjustments:write",
         "subscriptionProposals:write",
+        "contracts:write",
         "discounts:write",
         "grants:write",
         "entitlements:write",
@@ -116,6 +118,7 @@ Permission = Union[
         "subscriptions:autoApprove",
         "organization:resetData",
         "subscriptionProposals:approve",
+        "contracts:approve",
     ],
     UnrecognizedStr,
 ]

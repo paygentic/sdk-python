@@ -19,15 +19,19 @@ class CreateManualLineItemRequestTypedDict(TypedDict):
     display_name: str
     r"""Human-readable label shown on the invoice."""
     currency: str
-    r"""ISO 4217 currency code (e.g., USD). Must match the subscription or invoice currency."""
+    r"""ISO 4217 currency code (e.g., USD). Must match the subscription, contract or invoice currency. A line with customerId is invoiced in this currency."""
     quantity: float
     r"""Number of units."""
     unit_price: float
     r"""Price per unit as a decimal amount (e.g., 29.99 for $29.99). Can be negative for credits or adjustments."""
     subscription_id: NotRequired[str]
-    r"""The subscription ID. Exactly one of subscriptionId or invoiceId must be provided."""
+    r"""The subscription ID. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided."""
+    contract_line_id: NotRequired[str]
+    r"""A line of one of your contracts, for a correction or a back-bill on that line. The contract and its version in force are read from it, and the line is in the contract's currency. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided."""
+    customer_id: NotRequired[str]
+    r"""A customer of your merchant, for a line that belongs to the customer only, with no subscription. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided."""
     invoice_id: NotRequired[str]
-    r"""The invoice ID to attach this item directly to. Exactly one of subscriptionId or invoiceId must be provided. The invoice must be in ACTIVE or CLOSING state."""
+    r"""The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409."""
     description: NotRequired[Nullable[str]]
     r"""Optional longer description shown on the invoice."""
     invoice_at: NotRequired[Nullable[datetime]]
@@ -47,7 +51,7 @@ class CreateManualLineItemRequest(BaseModel):
     r"""Human-readable label shown on the invoice."""
 
     currency: str
-    r"""ISO 4217 currency code (e.g., USD). Must match the subscription or invoice currency."""
+    r"""ISO 4217 currency code (e.g., USD). Must match the subscription, contract or invoice currency. A line with customerId is invoiced in this currency."""
 
     quantity: float
     r"""Number of units."""
@@ -58,10 +62,18 @@ class CreateManualLineItemRequest(BaseModel):
     subscription_id: Annotated[
         Optional[str], pydantic.Field(alias="subscriptionId")
     ] = None
-    r"""The subscription ID. Exactly one of subscriptionId or invoiceId must be provided."""
+    r"""The subscription ID. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided."""
+
+    contract_line_id: Annotated[
+        Optional[str], pydantic.Field(alias="contractLineId")
+    ] = None
+    r"""A line of one of your contracts, for a correction or a back-bill on that line. The contract and its version in force are read from it, and the line is in the contract's currency. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided."""
+
+    customer_id: Annotated[Optional[str], pydantic.Field(alias="customerId")] = None
+    r"""A customer of your merchant, for a line that belongs to the customer only, with no subscription. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided."""
 
     invoice_id: Annotated[Optional[str], pydantic.Field(alias="invoiceId")] = None
-    r"""The invoice ID to attach this item directly to. Exactly one of subscriptionId or invoiceId must be provided. The invoice must be in ACTIVE or CLOSING state."""
+    r"""The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409."""
 
     description: OptionalNullable[str] = UNSET
     r"""Optional longer description shown on the invoice."""
@@ -94,6 +106,8 @@ class CreateManualLineItemRequest(BaseModel):
         optional_fields = set(
             [
                 "subscriptionId",
+                "contractLineId",
+                "customerId",
                 "invoiceId",
                 "description",
                 "invoiceAt",

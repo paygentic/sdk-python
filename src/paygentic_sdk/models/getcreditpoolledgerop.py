@@ -32,7 +32,7 @@ Granularity = Literal[
     "day",
     "month",
 ]
-r"""Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`."""
+r"""Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. A window of more than 800 buckets is refused with a 400 before any usage is read: `hour` allows at most 33 days, `day` and `month` the 366-day window limit. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`."""
 
 
 class GetCreditPoolLedgerRequestTypedDict(TypedDict):
@@ -44,7 +44,7 @@ class GetCreditPoolLedgerRequestTypedDict(TypedDict):
     entry_type: NotRequired[GetCreditPoolLedgerEntryType]
     r"""Restrict the response to a single entry type: `increment` (grant funding, including recurrence refills), `decrement` (usage drawdown), `void` (early grant termination), or `expiration` (unused balance lapsing at a grant's expiry). When `granularity` is also set, this filter scopes which entries feed each bucket's net fields and `entryCount`, but never the reported balances."""
     granularity: NotRequired[Granularity]
-    r"""Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`."""
+    r"""Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. A window of more than 800 buckets is refused with a 400 before any usage is read: `hour` allows at most 33 days, `day` and `month` the 366-day window limit. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`."""
     limit: NotRequired[int]
     r"""Maximum number of entries (or buckets, when `granularity` is set) to return."""
     offset: NotRequired[int]
@@ -79,7 +79,7 @@ class GetCreditPoolLedgerRequest(BaseModel):
         Optional[Granularity],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`."""
+    r"""Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. A window of more than 800 buckets is refused with a 400 before any usage is read: `hour` allows at most 33 days, `day` and `month` the 366-day window limit. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`."""
 
     limit: Annotated[
         Optional[int],
@@ -113,8 +113,8 @@ class GetCreditPoolLedgerRequest(BaseModel):
 GetCreditPoolLedgerResponseTypedDict = TypeAliasType(
     "GetCreditPoolLedgerResponseTypedDict",
     Union[
-        CreditPoolLedgerItemizedResponseTypedDict,
         CreditPoolLedgerBucketedResponseTypedDict,
+        CreditPoolLedgerItemizedResponseTypedDict,
     ],
 )
 r"""Pool ledger for the requested window. The shape depends on whether `granularity` was set: unset returns itemized `entries`, set returns rolled-up `buckets`."""
@@ -122,6 +122,6 @@ r"""Pool ledger for the requested window. The shape depends on whether `granular
 
 GetCreditPoolLedgerResponse = TypeAliasType(
     "GetCreditPoolLedgerResponse",
-    Union[CreditPoolLedgerItemizedResponse, CreditPoolLedgerBucketedResponse],
+    Union[CreditPoolLedgerBucketedResponse, CreditPoolLedgerItemizedResponse],
 )
 r"""Pool ledger for the requested window. The shape depends on whether `granularity` was set: unset returns itemized `entries`, set returns rolled-up `buckets`."""

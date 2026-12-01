@@ -12,7 +12,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 NextActionAt = Literal["ready",]
-r"""Filter for invoices ready for processing (platform only)"""
+r"""Filter for invoices ready for processing (platform only). Lists subscription invoices only: invoices that belong to a customer are not processed this way yet."""
 
 
 ListInvoicesStatus = Literal[
@@ -37,7 +37,7 @@ class ListInvoicesRequestTypedDict(TypedDict):
     offset: NotRequired[int]
     r"""Number of invoices to skip for pagination"""
     next_action_at: NotRequired[NextActionAt]
-    r"""Filter for invoices ready for processing (platform only)"""
+    r"""Filter for invoices ready for processing (platform only). Lists subscription invoices only: invoices that belong to a customer are not processed this way yet."""
     status: NotRequired[ListInvoicesStatus]
     r"""Filter invoices by status"""
     subscription_id: NotRequired[str]
@@ -66,7 +66,7 @@ class ListInvoicesRequest(BaseModel):
         pydantic.Field(alias="nextActionAt"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Filter for invoices ready for processing (platform only)"""
+    r"""Filter for invoices ready for processing (platform only). Lists subscription invoices only: invoices that belong to a customer are not processed this way yet."""
 
     status: Annotated[
         Optional[ListInvoicesStatus],

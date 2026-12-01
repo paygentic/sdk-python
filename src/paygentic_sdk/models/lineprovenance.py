@@ -15,7 +15,13 @@ from .linecalculationresult import LineCalculationResult, LineCalculationResultT
 from .linecalculationsource import LineCalculationSource, LineCalculationSourceTypedDict
 from .linecalculationstep import LineCalculationStep, LineCalculationStepTypedDict
 from datetime import datetime
-from paygentic_sdk.types import BaseModel, UNSET_SENTINEL
+from paygentic_sdk.types import (
+    BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
+    UNSET_SENTINEL,
+)
 import pydantic
 from pydantic import model_serializer
 from typing import Dict, List, Optional
@@ -37,8 +43,8 @@ class LineProvenanceTypedDict(TypedDict):
     r"""The period the line bills."""
     calculated_at: NotRequired[datetime]
     r"""When the calculation ran."""
-    subscription_id: NotRequired[str]
-    r"""The subscription the line belongs to."""
+    subscription_id: NotRequired[Nullable[str]]
+    r"""The subscription the line belongs to. Null on a line of an invoice that belongs to a customer."""
     inputs: NotRequired[LineCalculationInputsTypedDict]
     r"""The values the evaluation started from."""
     sources: NotRequired[Dict[str, LineCalculationSourceTypedDict]]
@@ -75,9 +81,9 @@ class LineProvenance(BaseModel):
     r"""When the calculation ran."""
 
     subscription_id: Annotated[
-        Optional[str], pydantic.Field(alias="subscriptionId")
-    ] = None
-    r"""The subscription the line belongs to."""
+        OptionalNullable[str], pydantic.Field(alias="subscriptionId")
+    ] = UNSET
+    r"""The subscription the line belongs to. Null on a line of an invoice that belongs to a customer."""
 
     inputs: Optional[LineCalculationInputs] = None
     r"""The values the evaluation started from."""
@@ -113,15 +119,24 @@ class LineProvenance(BaseModel):
                 "result",
             ]
         )
+        nullable_fields = set(["subscriptionId"])
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
             k = f.alias or n
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m
