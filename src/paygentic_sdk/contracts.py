@@ -48,7 +48,7 @@ class Contracts(BaseSDK):
 
         Creates a contract as a draft for a customer of your merchant. Nothing is billed until the contract is approved. Both `autoApprove` values are required, with no default. A customer, item, billable metric or plan version of another merchant answers 404, and nothing is written.
 
-        With an `externalReference`, a create finds the contract that record already has. When there is one, the response is that contract, with status 200, and nothing is created. Sends of one record are handled one at a time. When two sends arrive together and the second waits too long for the first, it answers 409 `TRANSIENT_CONTENTION`: that is not a completed send, so send it again. A new contract answers 201.
+        With an `externalReference`, a create finds the contract that record already has. When there is one, the response is that contract, with status 200, and nothing is created. A rejected contract does not count: the record's next create makes a new contract. Sends of one record are handled one at a time. When two sends arrive together and the second waits too long for the first, it answers 409 `TRANSIENT_CONTENTION`: that is not a completed send, so send it again. A new contract answers 201.
 
         With `autoApprove.contract: true`, the create needs the `contracts:approve` permission and answers 403 without it. A valid contract is then approved in the same request. When it is not valid, the contract stays a draft and `validation` lists the errors.
 
@@ -63,7 +63,7 @@ class Contracts(BaseSDK):
         :param lines: The contract's lines. Every entry is a new line.
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
         :param billing_starts_at: The date billing starts. Null: the contract start.
-        :param uplift_percent: The yearly price uplift, in percent.
+        :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
         :param note:
         :param external_reference: The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing.
         :param retries: Override the default retry configuration for this method
@@ -207,7 +207,7 @@ class Contracts(BaseSDK):
 
         Creates a contract as a draft for a customer of your merchant. Nothing is billed until the contract is approved. Both `autoApprove` values are required, with no default. A customer, item, billable metric or plan version of another merchant answers 404, and nothing is written.
 
-        With an `externalReference`, a create finds the contract that record already has. When there is one, the response is that contract, with status 200, and nothing is created. Sends of one record are handled one at a time. When two sends arrive together and the second waits too long for the first, it answers 409 `TRANSIENT_CONTENTION`: that is not a completed send, so send it again. A new contract answers 201.
+        With an `externalReference`, a create finds the contract that record already has. When there is one, the response is that contract, with status 200, and nothing is created. A rejected contract does not count: the record's next create makes a new contract. Sends of one record are handled one at a time. When two sends arrive together and the second waits too long for the first, it answers 409 `TRANSIENT_CONTENTION`: that is not a completed send, so send it again. A new contract answers 201.
 
         With `autoApprove.contract: true`, the create needs the `contracts:approve` permission and answers 403 without it. A valid contract is then approved in the same request. When it is not valid, the contract stays a draft and `validation` lists the errors.
 
@@ -222,7 +222,7 @@ class Contracts(BaseSDK):
         :param lines: The contract's lines. Every entry is a new line.
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
         :param billing_starts_at: The date billing starts. Null: the contract start.
-        :param uplift_percent: The yearly price uplift, in percent.
+        :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
         :param note:
         :param external_reference: The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing.
         :param retries: Override the default retry configuration for this method
@@ -767,7 +767,7 @@ class Contracts(BaseSDK):
 
         When you send `lines`, they are the complete set. A line you leave out is removed. Without `lines`, the lines stay as they are. The customer and the currency cannot change: send the same value or leave them out, else the response is 400 `CONTRACT_FIELD_FIXED`.
 
-        When the draft or the pending change, with this PATCH applied, has `autoApprove.contract: true`, the PATCH needs the `contracts:approve` permission and answers 403 without it. This is so even when the body does not send `autoApprove`, for example a rename of a contract that already auto-approves. Such a PATCH approves a draft in the same request when its content is valid. When it is not valid, the draft stays waiting and `validation` lists the errors. A pending change to an approved contract stays waiting, and `validation` lists `CONTRACT_RETILE_NOT_AVAILABLE`.
+        When the draft or the pending change, with this PATCH applied, has `autoApprove.contract: true`, the PATCH needs the `contracts:approve` permission and answers 403 without it. This is so even when the body does not send `autoApprove`, for example a rename of a contract that already auto-approves. Such a PATCH approves a draft in the same request when its content is valid. When it is not valid, the draft stays waiting and `validation` lists the errors. A pending change to an approved contract is approved the same way, and its terms apply from each line's next billing moment. When an invoice of the contract is being calculated, the PATCH answers 409 `CONTRACT_INVOICE_CALCULATING` and writes nothing; retry it in a moment.
 
         :param id: The contract ID.
         :param customer_id: Unique identifier for a customer
@@ -777,7 +777,7 @@ class Contracts(BaseSDK):
         :param contract_end:
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
         :param billing_starts_at: The date billing starts. Null: the contract start.
-        :param uplift_percent: The yearly price uplift, in percent.
+        :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
         :param bank_transfer_only: Pay the invoices by bank transfer only.
@@ -937,7 +937,7 @@ class Contracts(BaseSDK):
 
         When you send `lines`, they are the complete set. A line you leave out is removed. Without `lines`, the lines stay as they are. The customer and the currency cannot change: send the same value or leave them out, else the response is 400 `CONTRACT_FIELD_FIXED`.
 
-        When the draft or the pending change, with this PATCH applied, has `autoApprove.contract: true`, the PATCH needs the `contracts:approve` permission and answers 403 without it. This is so even when the body does not send `autoApprove`, for example a rename of a contract that already auto-approves. Such a PATCH approves a draft in the same request when its content is valid. When it is not valid, the draft stays waiting and `validation` lists the errors. A pending change to an approved contract stays waiting, and `validation` lists `CONTRACT_RETILE_NOT_AVAILABLE`.
+        When the draft or the pending change, with this PATCH applied, has `autoApprove.contract: true`, the PATCH needs the `contracts:approve` permission and answers 403 without it. This is so even when the body does not send `autoApprove`, for example a rename of a contract that already auto-approves. Such a PATCH approves a draft in the same request when its content is valid. When it is not valid, the draft stays waiting and `validation` lists the errors. A pending change to an approved contract is approved the same way, and its terms apply from each line's next billing moment. When an invoice of the contract is being calculated, the PATCH answers 409 `CONTRACT_INVOICE_CALCULATING` and writes nothing; retry it in a moment.
 
         :param id: The contract ID.
         :param customer_id: Unique identifier for a customer
@@ -947,7 +947,7 @@ class Contracts(BaseSDK):
         :param contract_end:
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
         :param billing_starts_at: The date billing starts. Null: the contract start.
-        :param uplift_percent: The yearly price uplift, in percent.
+        :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
         :param bank_transfer_only: Pay the invoices by bank transfer only.
@@ -1084,7 +1084,7 @@ class Contracts(BaseSDK):
 
         Approves or rejects the draft of a contract that was never approved, or the change that waits beside an approved contract. Needs the `contracts:approve` permission, whoever wrote the contract. Send the `updatedAt` of the version you read as `basedOnUpdatedAt`.
 
-        `approve` writes every line item of the whole term in one transaction, and the contract becomes the version in force with the approver and the time recorded. The approval time is read from the customer's test clock when it has one. Approving a change to a contract that is already approved is not available yet and answers 409 `CONTRACT_RETILE_NOT_AVAILABLE`. `reject` ends a draft as `rejected`, or discards a pending change and leaves the version in force as it was.
+        `approve` writes every line item of the whole term in one transaction, and the contract becomes the version in force with the approver and the time recorded. The approval time is read from the customer's test clock when it has one. Approving a change to a contract that is already approved writes every line again from its first window not on an invoice that has reached `DRAFT`: line items on a `CLOSING` or `CLOSED` invoice that has no invoice number yet come off it, and line items on an invoice that has a number, or on a `DRAFT` or later invoice, do not change. It answers 409 `CONTRACT_INVOICE_CALCULATING` and changes nothing when a line item it would change is on an invoice being calculated; retry the approval a moment later. `reject` ends a draft as `rejected`, or discards a pending change and leaves the version in force as it was.
 
         409 carries a `code`. `CONTRACT_NOT_PENDING`: nothing waits for a decision, because the contract was decided or rejected. `CONTRACT_CHANGED`: the version changed after you read it. `CONTRACT_INVALID`: the content has validation errors, listed in `details.errors`. Each 409 leaves the contract as it was.
 
@@ -1205,7 +1205,7 @@ class Contracts(BaseSDK):
 
         Approves or rejects the draft of a contract that was never approved, or the change that waits beside an approved contract. Needs the `contracts:approve` permission, whoever wrote the contract. Send the `updatedAt` of the version you read as `basedOnUpdatedAt`.
 
-        `approve` writes every line item of the whole term in one transaction, and the contract becomes the version in force with the approver and the time recorded. The approval time is read from the customer's test clock when it has one. Approving a change to a contract that is already approved is not available yet and answers 409 `CONTRACT_RETILE_NOT_AVAILABLE`. `reject` ends a draft as `rejected`, or discards a pending change and leaves the version in force as it was.
+        `approve` writes every line item of the whole term in one transaction, and the contract becomes the version in force with the approver and the time recorded. The approval time is read from the customer's test clock when it has one. Approving a change to a contract that is already approved writes every line again from its first window not on an invoice that has reached `DRAFT`: line items on a `CLOSING` or `CLOSED` invoice that has no invoice number yet come off it, and line items on an invoice that has a number, or on a `DRAFT` or later invoice, do not change. It answers 409 `CONTRACT_INVOICE_CALCULATING` and changes nothing when a line item it would change is on an invoice being calculated; retry the approval a moment later. `reject` ends a draft as `rejected`, or discards a pending change and leaves the version in force as it was.
 
         409 carries a `code`. `CONTRACT_NOT_PENDING`: nothing waits for a decision, because the contract was decided or rejected. `CONTRACT_CHANGED`: the version changed after you read it. `CONTRACT_INVALID`: the content has validation errors, listed in `details.errors`. Each 409 leaves the contract as it was.
 

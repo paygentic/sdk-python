@@ -31,7 +31,7 @@ class PricingUnits(BaseSDK):
         :param merchant_id: Unique identifier for an organization
         :param identifier: Programmatic identifier, a slug unique per merchant (e.g. `credits`).
         :param display_name: Human-readable name shown in the UI.
-        :param short_name: Short label used on invoice lines (e.g. `credits`).
+        :param short_name: Short label for the unit (e.g. `credits`). It is the unit name on credit overage lines.
         :param conversion_rate: Default rate converting one credit to the invoicing currency ($/credit), as a decimal string.
         :param currency: ISO 4217 currency code that `conversionRate` maps to (e.g. `USD`).
         :param retries: Override the default retry configuration for this method
@@ -147,7 +147,7 @@ class PricingUnits(BaseSDK):
         :param merchant_id: Unique identifier for an organization
         :param identifier: Programmatic identifier, a slug unique per merchant (e.g. `credits`).
         :param display_name: Human-readable name shown in the UI.
-        :param short_name: Short label used on invoice lines (e.g. `credits`).
+        :param short_name: Short label for the unit (e.g. `credits`). It is the unit name on credit overage lines.
         :param conversion_rate: Default rate converting one credit to the invoicing currency ($/credit), as a decimal string.
         :param currency: ISO 4217 currency code that `conversionRate` maps to (e.g. `USD`).
         :param retries: Override the default retry configuration for this method

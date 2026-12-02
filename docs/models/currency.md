@@ -16,3 +16,4 @@ value: Currency = "USD"
 - `"EUR"`
 - `"GBP"`
 - `"AUD"`
+- `"CAD"`

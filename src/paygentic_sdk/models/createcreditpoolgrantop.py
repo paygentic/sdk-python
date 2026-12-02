@@ -12,7 +12,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class CreateCreditPoolGrantRequestBodyTypedDict(TypedDict):
     amount: float
-    r"""Credits to allocate (in the pool's pricing unit)."""
+    r"""Credits to allocate (in the pool's pricing unit), up to 8 decimal places."""
     priority: NotRequired[int]
     r"""Drawdown priority (lower = consumed first). Defaults to 0."""
     effective_at: NotRequired[datetime]
@@ -29,7 +29,7 @@ class CreateCreditPoolGrantRequestBodyTypedDict(TypedDict):
 
 class CreateCreditPoolGrantRequestBody(BaseModel):
     amount: float
-    r"""Credits to allocate (in the pool's pricing unit)."""
+    r"""Credits to allocate (in the pool's pricing unit), up to 8 decimal places."""
 
     priority: Optional[int] = None
     r"""Drawdown priority (lower = consumed first). Defaults to 0."""

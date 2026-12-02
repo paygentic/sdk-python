@@ -27,6 +27,7 @@ PlanPriceModel = Union[
         "dynamic",
         "volume",
         "percentage",
+        "package",
     ],
     UnrecognizedStr,
 ]

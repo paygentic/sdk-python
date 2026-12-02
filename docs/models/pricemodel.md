@@ -1,6 +1,6 @@
 # PriceModel
 
-Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard' and 'volume' can be created (see PriceModelInput).
+Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard', 'volume' and 'package' can be created (see PriceModelInput).
 
 ## Example Usage
 
@@ -20,3 +20,4 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"dynamic"`
 - `"volume"`
 - `"percentage"`
+- `"package"`

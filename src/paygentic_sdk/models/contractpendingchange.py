@@ -22,7 +22,7 @@ class ContractPendingChangeTypedDict(TypedDict):
     billing_starts_at: Nullable[datetime]
     r"""The date billing starts, when it is not the contract start."""
     uplift_percent: Nullable[str]
-    r"""The yearly price uplift, in percent."""
+    r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
     note: Nullable[str]
     auto_charge: bool
     bank_transfer_only: bool
@@ -55,7 +55,7 @@ class ContractPendingChange(BaseModel):
     r"""The date billing starts, when it is not the contract start."""
 
     uplift_percent: Annotated[Nullable[str], pydantic.Field(alias="upliftPercent")]
-    r"""The yearly price uplift, in percent."""
+    r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
 
     note: Nullable[str]
 

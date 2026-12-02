@@ -14,7 +14,7 @@ class CreatePricingUnitRequestTypedDict(TypedDict):
     display_name: str
     r"""Human-readable name shown in the UI."""
     short_name: str
-    r"""Short label used on invoice lines (e.g. `credits`)."""
+    r"""Short label for the unit (e.g. `credits`). It is the unit name on credit overage lines."""
     conversion_rate: str
     r"""Default rate converting one credit to the invoicing currency ($/credit), as a decimal string."""
     currency: str
@@ -32,7 +32,7 @@ class CreatePricingUnitRequest(BaseModel):
     r"""Human-readable name shown in the UI."""
 
     short_name: Annotated[str, pydantic.Field(alias="shortName")]
-    r"""Short label used on invoice lines (e.g. `credits`)."""
+    r"""Short label for the unit (e.g. `credits`). It is the unit name on credit overage lines."""
 
     conversion_rate: Annotated[str, pydantic.Field(alias="conversionRate")]
     r"""Default rate converting one credit to the invoicing currency ($/credit), as a decimal string."""

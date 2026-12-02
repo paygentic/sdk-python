@@ -844,7 +844,7 @@ class CreditPools(BaseSDK):
         Mint a credit grant on the pool. Set `recurrencePeriod` (+ optional `recurrenceAnchor`, defaults to `effectiveAt`) for a recurring grant that re-adds `amount` each interval; set `expiresAt` for a per-grant expiry. Standalone of any plan or subscription.
 
         :param id:
-        :param amount: Credits to allocate (in the pool's pricing unit).
+        :param amount: Credits to allocate (in the pool's pricing unit), up to 8 decimal places.
         :param priority: Drawdown priority (lower = consumed first). Defaults to 0.
         :param effective_at: When the block becomes active. Defaults to now (or the customer's active-subscription test-clock time).
         :param recurrence_period: ISO-8601 duration (e.g. `P1M`). When set, `amount` is re-added each interval within the block's envelope.
@@ -974,7 +974,7 @@ class CreditPools(BaseSDK):
         Mint a credit grant on the pool. Set `recurrencePeriod` (+ optional `recurrenceAnchor`, defaults to `effectiveAt`) for a recurring grant that re-adds `amount` each interval; set `expiresAt` for a per-grant expiry. Standalone of any plan or subscription.
 
         :param id:
-        :param amount: Credits to allocate (in the pool's pricing unit).
+        :param amount: Credits to allocate (in the pool's pricing unit), up to 8 decimal places.
         :param priority: Drawdown priority (lower = consumed first). Defaults to 0.
         :param effective_at: When the block becomes active. Defaults to now (or the customer's active-subscription test-clock time).
         :param recurrence_period: ISO-8601 duration (e.g. `P1M`). When set, `amount` is re-added each interval within the block's envelope.

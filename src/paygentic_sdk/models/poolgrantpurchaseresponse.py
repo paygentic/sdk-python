@@ -76,7 +76,7 @@ class PoolGrantPurchaseResponseTypedDict(TypedDict):
     currency: str
     r"""The three-letter ISO 4217 currency code (e.g., 'usd')."""
     payment_sessions: List[PoolGrantPurchaseResponsePaymentSessionTypedDict]
-    r"""Payment session(s) for the customer to complete the purchase."""
+    r"""Payment session(s) for the customer to complete the purchase. Empty when the merchant has no settlement route."""
     object: NotRequired[PoolGrantPurchaseResponseObject]
 
 
@@ -99,7 +99,7 @@ class PoolGrantPurchaseResponse(BaseModel):
         List[PoolGrantPurchaseResponsePaymentSession],
         pydantic.Field(alias="paymentSessions"),
     ]
-    r"""Payment session(s) for the customer to complete the purchase."""
+    r"""Payment session(s) for the customer to complete the purchase. Empty when the merchant has no settlement route."""
 
     object: Optional[PoolGrantPurchaseResponseObject] = "grant_purchase"
 

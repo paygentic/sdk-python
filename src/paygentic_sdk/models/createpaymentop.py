@@ -13,6 +13,7 @@ Currency = Literal[
     "EUR",
     "GBP",
     "AUD",
+    "CAD",
 ]
 r"""ISO 4217 currency code."""
 

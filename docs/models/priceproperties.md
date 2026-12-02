@@ -21,6 +21,12 @@ value: models.DynamicPriceProperties = /* values here */
 value: models.VolumePriceProperties = /* values here */
 ```
 
+### `models.PackagePriceProperties`
+
+```python
+value: models.PackagePriceProperties = /* values here */
+```
+
 ### `models.PercentagePriceProperties`
 
 ```python

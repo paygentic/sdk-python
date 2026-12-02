@@ -22,6 +22,55 @@ InvoiceObject = Literal["invoice",]
 r"""The object type"""
 
 
+class InvoiceCreditPoolTypedDict(TypedDict):
+    pool_id: str
+    r"""The credit pool ID"""
+    unit: str
+    r"""The short name of the pool's pricing unit, such as 'credits'. Every amount below is in this unit"""
+    used: str
+    r"""Credits the invoice's credit price lines drew in this period, as a decimal string. Equals included plus overage"""
+    included: str
+    r"""Credits of used that the pool's grants funded, as a decimal string"""
+    overage: str
+    r"""Credits of used that no grant funded, as a decimal string. Billed in money by the invoice's credit_overage lines"""
+    remaining: Nullable[str]
+    r"""Credits the pool's grants still hold after this invoice's period, as a decimal string. Grants that end at or before the period end hold nothing, and a refill effective exactly at the period end is not counted. Null when an earlier period of the pool leaves the figure inexact"""
+
+
+class InvoiceCreditPool(BaseModel):
+    pool_id: Annotated[str, pydantic.Field(alias="poolId")]
+    r"""The credit pool ID"""
+
+    unit: str
+    r"""The short name of the pool's pricing unit, such as 'credits'. Every amount below is in this unit"""
+
+    used: str
+    r"""Credits the invoice's credit price lines drew in this period, as a decimal string. Equals included plus overage"""
+
+    included: str
+    r"""Credits of used that the pool's grants funded, as a decimal string"""
+
+    overage: str
+    r"""Credits of used that no grant funded, as a decimal string. Billed in money by the invoice's credit_overage lines"""
+
+    remaining: Nullable[str]
+    r"""Credits the pool's grants still hold after this invoice's period, as a decimal string. Grants that end at or before the period end hold nothing, and a refill effective exactly at the period end is not counted. Null when an earlier period of the pool leaves the figure inexact"""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m
+
+
 class InvoiceLineItemsTypedDict(TypedDict):
     r"""Line items (only present if expand=lineItems query parameter is provided, or if expand=items is, which implies it)"""
 
@@ -251,6 +300,8 @@ class InvoiceTypedDict(TypedDict):
     r"""Machine-readable reason code for the most recent failure (e.g. CALCULATION_FAILED). Present only when status is FAILED or PAYMENT_FAILED."""
     payment_in_flight: NotRequired[bool]
     r"""Whether a payment for this invoice is currently being processed (the payment session is in the 'processing' state). Clients should not offer manual 'mark as paid' while true. Only populated by GET /invoices/{id}."""
+    credit_pools: NotRequired[List[InvoiceCreditPoolTypedDict]]
+    r"""What this invoice's credit price lines drew from each credit pool, one entry per pool and never summed across pools. Present only when the invoice draws a pool whose draws are planned or issued. Only populated by GET /invoices/{id}."""
     invoice_number: NotRequired[Nullable[str]]
     r"""The invoice number"""
     line_items: NotRequired[Nullable[InvoiceLineItemsTypedDict]]
@@ -358,6 +409,11 @@ class Invoice(BaseModel):
     ] = None
     r"""Whether a payment for this invoice is currently being processed (the payment session is in the 'processing' state). Clients should not offer manual 'mark as paid' while true. Only populated by GET /invoices/{id}."""
 
+    credit_pools: Annotated[
+        Optional[List[InvoiceCreditPool]], pydantic.Field(alias="creditPools")
+    ] = None
+    r"""What this invoice's credit price lines drew from each credit pool, one entry per pool and never summed across pools. Present only when the invoice draws a pool whose draws are planned or issued. Only populated by GET /invoices/{id}."""
+
     invoice_number: Annotated[
         OptionalNullable[str], pydantic.Field(alias="invoiceNumber")
     ] = UNSET
@@ -425,6 +481,7 @@ class Invoice(BaseModel):
             [
                 "failureReason",
                 "paymentInFlight",
+                "creditPools",
                 "invoiceNumber",
                 "lineItems",
                 "metadata",
@@ -480,6 +537,10 @@ class Invoice(BaseModel):
         return m
 
 
+try:
+    InvoiceCreditPool.model_rebuild()
+except NameError:
+    pass
 try:
     InvoiceLineItems.model_rebuild()
 except NameError:

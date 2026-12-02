@@ -57,7 +57,7 @@ class ContractCreateTypedDict(TypedDict):
     billing_starts_at: NotRequired[Nullable[datetime]]
     r"""The date billing starts. Null: the contract start."""
     uplift_percent: NotRequired[Nullable[str]]
-    r"""The yearly price uplift, in percent."""
+    r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
     note: NotRequired[Nullable[str]]
     external_reference: NotRequired[ContractExternalReferenceTypedDict]
     r"""The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing."""
@@ -101,7 +101,7 @@ class ContractCreate(BaseModel):
     uplift_percent: Annotated[
         OptionalNullable[str], pydantic.Field(alias="upliftPercent")
     ] = UNSET
-    r"""The yearly price uplift, in percent."""
+    r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
 
     note: OptionalNullable[str] = UNSET
 

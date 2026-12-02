@@ -39,7 +39,7 @@ class CreatePriceRequestTypedDict(TypedDict):
     pricing_unit_id: NotRequired[str]
     r"""Unique identifier for a pricing unit"""
     model: NotRequired[PriceModelInput]
-    r"""Pricing calculation model. Required for billable metrics, optional for fees (defaults to 'standard'). 'standard' and 'volume' are accepted; fees only support 'standard'. For percentage/revenue-share use 'standard' with a unit-price multiplier. Legacy prices using 'dynamic'/'percentage' stay readable and billable but cannot be created."""
+    r"""Pricing calculation model. Required for billable metrics, optional for fees (defaults to 'standard'). 'standard', 'volume' and 'package' are accepted; fees only support 'standard'; 'package' requires a pricingUnitId. For percentage/revenue-share use 'standard' with a unit-price multiplier. Legacy prices using 'dynamic'/'percentage' stay readable and billable but cannot be created."""
     invoice_display_group: NotRequired[Nullable[str]]
     r"""Presentation only. Prices sharing this value, within one billing period, print as a single row on the rendered invoice PDF and are described by this string. Every member still bills its own line item on the ledger, this API and the compliance document. The combined row's rate is derived from the members' own rates. Requires the 'standard' pricing model. Sample values: 'Cross Border Fees', 'FX Fees'"""
     billing_cadence: NotRequired[Nullable[str]]
@@ -80,7 +80,7 @@ class CreatePriceRequest(BaseModel):
     r"""Unique identifier for a pricing unit"""
 
     model: Optional[PriceModelInput] = None
-    r"""Pricing calculation model. Required for billable metrics, optional for fees (defaults to 'standard'). 'standard' and 'volume' are accepted; fees only support 'standard'. For percentage/revenue-share use 'standard' with a unit-price multiplier. Legacy prices using 'dynamic'/'percentage' stay readable and billable but cannot be created."""
+    r"""Pricing calculation model. Required for billable metrics, optional for fees (defaults to 'standard'). 'standard', 'volume' and 'package' are accepted; fees only support 'standard'; 'package' requires a pricingUnitId. For percentage/revenue-share use 'standard' with a unit-price multiplier. Legacy prices using 'dynamic'/'percentage' stay readable and billable but cannot be created."""
 
     invoice_display_group: Annotated[
         OptionalNullable[str], pydantic.Field(alias="invoiceDisplayGroup")

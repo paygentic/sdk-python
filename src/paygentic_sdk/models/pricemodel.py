@@ -11,7 +11,8 @@ PriceModel = Union[
         "dynamic",
         "volume",
         "percentage",
+        "package",
     ],
     UnrecognizedStr,
 ]
-r"""Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard' and 'volume' can be created (see PriceModelInput)."""
+r"""Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard', 'volume' and 'package' can be created (see PriceModelInput)."""

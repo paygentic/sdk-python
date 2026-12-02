@@ -619,7 +619,7 @@ if TYPE_CHECKING:
     from .getcostsummaryop import (
         GetCostSummaryRequest,
         GetCostSummaryRequestTypedDict,
-        Window,
+        GetCostSummaryWindow,
     )
     from .getcreditpoolledgerop import (
         GetCreditPoolLedgerEntryType,
@@ -713,6 +713,8 @@ if TYPE_CHECKING:
     from .invoice import (
         DocumentWithheldReason,
         Invoice,
+        InvoiceCreditPool,
+        InvoiceCreditPoolTypedDict,
         InvoiceLineItems,
         InvoiceLineItemsTypedDict,
         InvoiceObject,
@@ -1281,6 +1283,8 @@ if TYPE_CHECKING:
     from .priceproperties import (
         DynamicPriceProperties,
         DynamicPricePropertiesTypedDict,
+        PackagePriceProperties,
+        PackagePricePropertiesTypedDict,
         PercentagePriceProperties,
         PercentagePricePropertiesTypedDict,
         PriceProperties,
@@ -1291,6 +1295,7 @@ if TYPE_CHECKING:
         VolumePricePropertiesTypedDict,
         VolumeTier,
         VolumeTierTypedDict,
+        Window,
     )
     from .pricetax import OutsideScopeLabel, PriceTax, PriceTaxTypedDict, SupplyScope
     from .pricingunit import PricingUnit, PricingUnitObject, PricingUnitTypedDict
@@ -2218,6 +2223,7 @@ __all__ = [
     "GetCostRequestTypedDict",
     "GetCostSummaryRequest",
     "GetCostSummaryRequestTypedDict",
+    "GetCostSummaryWindow",
     "GetCreditPoolLedgerEntryType",
     "GetCreditPoolLedgerRequest",
     "GetCreditPoolLedgerRequestTypedDict",
@@ -2311,6 +2317,8 @@ __all__ = [
     "Invoice",
     "InvoiceCategorySummary",
     "InvoiceCategorySummaryTypedDict",
+    "InvoiceCreditPool",
+    "InvoiceCreditPoolTypedDict",
     "InvoiceLineItem",
     "InvoiceLineItemLineItemType",
     "InvoiceLineItemPaymentTerm",
@@ -2654,6 +2662,8 @@ __all__ = [
     "OutsideScopeLabel",
     "OutstandingBlock",
     "OutstandingBlockTypedDict",
+    "PackagePriceProperties",
+    "PackagePricePropertiesTypedDict",
     "Pagination",
     "PaginationTypedDict",
     "Payment",
@@ -3545,7 +3555,7 @@ _dynamic_imports: dict[str, str] = {
     "SortDir": ".getcostreportop",
     "GetCostSummaryRequest": ".getcostsummaryop",
     "GetCostSummaryRequestTypedDict": ".getcostsummaryop",
-    "Window": ".getcostsummaryop",
+    "GetCostSummaryWindow": ".getcostsummaryop",
     "GetCreditPoolLedgerEntryType": ".getcreditpoolledgerop",
     "GetCreditPoolLedgerRequest": ".getcreditpoolledgerop",
     "GetCreditPoolLedgerRequestTypedDict": ".getcreditpoolledgerop",
@@ -3632,6 +3642,8 @@ _dynamic_imports: dict[str, str] = {
     "IntervalChangeMetadataTypedDict": ".intervalchangemetadata",
     "DocumentWithheldReason": ".invoice",
     "Invoice": ".invoice",
+    "InvoiceCreditPool": ".invoice",
+    "InvoiceCreditPoolTypedDict": ".invoice",
     "InvoiceLineItems": ".invoice",
     "InvoiceLineItemsTypedDict": ".invoice",
     "InvoiceObject": ".invoice",
@@ -4052,6 +4064,8 @@ _dynamic_imports: dict[str, str] = {
     "PriceModelInput": ".pricemodelinput",
     "DynamicPriceProperties": ".priceproperties",
     "DynamicPricePropertiesTypedDict": ".priceproperties",
+    "PackagePriceProperties": ".priceproperties",
+    "PackagePricePropertiesTypedDict": ".priceproperties",
     "PercentagePriceProperties": ".priceproperties",
     "PercentagePricePropertiesTypedDict": ".priceproperties",
     "PriceProperties": ".priceproperties",
@@ -4062,6 +4076,7 @@ _dynamic_imports: dict[str, str] = {
     "VolumePricePropertiesTypedDict": ".priceproperties",
     "VolumeTier": ".priceproperties",
     "VolumeTierTypedDict": ".priceproperties",
+    "Window": ".priceproperties",
     "OutsideScopeLabel": ".pricetax",
     "PriceTax": ".pricetax",
     "PriceTaxTypedDict": ".pricetax",

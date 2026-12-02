@@ -30,7 +30,7 @@ class UpdatePriceRequestBodyTypedDict(TypedDict):
     invoice_display_group: NotRequired[Nullable[str]]
     r"""Presentation only. Prices sharing this value, within one billing period, print as a single row on the rendered invoice PDF and are described by this string. Every member still bills its own line item on the ledger, this API and the compliance document. The combined row's rate is derived from the members' own rates. Requires the 'standard' pricing model. Sample values: 'Cross Border Fees', 'FX Fees'"""
     model: NotRequired[PriceModelInput]
-    r"""The pricing model to set. 'standard' and 'volume' are accepted. Legacy 'dynamic'/'percentage' prices can still be edited (other fields) but cannot be switched back to those models. Percentage/revenue-share is expressed via 'standard' with a unit-price multiplier."""
+    r"""The pricing model to set. 'standard', 'volume' and 'package' are accepted. Legacy 'dynamic'/'percentage' prices can still be edited (other fields) but cannot be switched back to those models. Percentage/revenue-share is expressed via 'standard' with a unit-price multiplier."""
     properties: NotRequired[PricePropertiesTypedDict]
     feature: NotRequired[Nullable[PriceFeatureInputTypedDict]]
     r"""Feature to associate. Set to null to remove existing feature. Omit to leave unchanged."""
@@ -68,7 +68,7 @@ class UpdatePriceRequestBody(BaseModel):
     r"""Presentation only. Prices sharing this value, within one billing period, print as a single row on the rendered invoice PDF and are described by this string. Every member still bills its own line item on the ledger, this API and the compliance document. The combined row's rate is derived from the members' own rates. Requires the 'standard' pricing model. Sample values: 'Cross Border Fees', 'FX Fees'"""
 
     model: Optional[PriceModelInput] = None
-    r"""The pricing model to set. 'standard' and 'volume' are accepted. Legacy 'dynamic'/'percentage' prices can still be edited (other fields) but cannot be switched back to those models. Percentage/revenue-share is expressed via 'standard' with a unit-price multiplier."""
+    r"""The pricing model to set. 'standard', 'volume' and 'package' are accepted. Legacy 'dynamic'/'percentage' prices can still be edited (other fields) but cannot be switched back to those models. Percentage/revenue-share is expressed via 'standard' with a unit-price multiplier."""
 
     properties: Optional[PriceProperties] = None
 

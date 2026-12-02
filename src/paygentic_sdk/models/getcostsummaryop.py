@@ -10,7 +10,7 @@ from typing import Literal, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
-Window = Literal[
+GetCostSummaryWindow = Literal[
     "MINUTE",
     "HOUR",
     "DAY",
@@ -29,7 +29,7 @@ class GetCostSummaryRequestTypedDict(TypedDict):
     r"""Filter usage to a specific subject (billing entity). When provided, only cost events matching this subject are included. When omitted, usage is aggregated across all subjects for the merchant."""
     group_by: NotRequired[str]
     r"""Comma-separated dimension keys to group results by."""
-    window: NotRequired[Window]
+    window: NotRequired[GetCostSummaryWindow]
     r"""Time window granularity for time-series breakdown."""
     filter_group_by: NotRequired[str]
     r"""JSON-encoded dimension filter (e.g. {\"model\":\"gpt-4\",\"region\":\"us-east\"}). Keys must match those defined in the cost's groupBy configuration. Retrieve the cost first to determine valid keys."""
@@ -67,7 +67,7 @@ class GetCostSummaryRequest(BaseModel):
     r"""Comma-separated dimension keys to group results by."""
 
     window: Annotated[
-        Optional[Window],
+        Optional[GetCostSummaryWindow],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
     r"""Time window granularity for time-series breakdown."""

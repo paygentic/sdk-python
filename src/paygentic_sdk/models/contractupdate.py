@@ -81,7 +81,7 @@ class ContractUpdateTypedDict(TypedDict):
     billing_starts_at: NotRequired[Nullable[datetime]]
     r"""The date billing starts. Null: the contract start."""
     uplift_percent: NotRequired[Nullable[str]]
-    r"""The yearly price uplift, in percent."""
+    r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
     note: NotRequired[Nullable[str]]
     auto_charge: NotRequired[bool]
     r"""Charge the invoices with the customer's stored payment method."""
@@ -126,7 +126,7 @@ class ContractUpdate(BaseModel):
     uplift_percent: Annotated[
         OptionalNullable[str], pydantic.Field(alias="upliftPercent")
     ] = UNSET
-    r"""The yearly price uplift, in percent."""
+    r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
 
     note: OptionalNullable[str] = UNSET
 

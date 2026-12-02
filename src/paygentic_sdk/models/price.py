@@ -59,7 +59,7 @@ class PriceTypedDict(TypedDict):
     invoice_display_group: NotRequired[Nullable[str]]
     r"""Presentation only. Prices sharing this value, within one billing period, print as a single row on the rendered invoice PDF and are described by this string. Every member still bills its own line item on the ledger, this API and the compliance document. The combined row's rate is derived from the members' own rates. Requires the 'standard' pricing model. Sample values: 'Cross Border Fees', 'FX Fees'"""
     model: NotRequired[PriceModel]
-    r"""Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard' and 'volume' can be created (see PriceModelInput)."""
+    r"""Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard', 'volume' and 'package' can be created (see PriceModelInput)."""
     features: NotRequired[List[PriceFeatureTypedDict]]
     r"""Features associated with this price"""
     grant_discount_enabled: NotRequired[bool]
@@ -119,7 +119,7 @@ class Price(BaseModel):
     r"""Presentation only. Prices sharing this value, within one billing period, print as a single row on the rendered invoice PDF and are described by this string. Every member still bills its own line item on the ledger, this API and the compliance document. The combined row's rate is derived from the members' own rates. Requires the 'standard' pricing model. Sample values: 'Cross Border Fees', 'FX Fees'"""
 
     model: Optional[PriceModel] = None
-    r"""Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard' and 'volume' can be created (see PriceModelInput)."""
+    r"""Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard', 'volume' and 'package' can be created (see PriceModelInput)."""
 
     features: Optional[List[PriceFeature]] = None
     r"""Features associated with this price"""

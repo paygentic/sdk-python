@@ -23,7 +23,7 @@ class ContractValidationErrorTypedDict(TypedDict):
 
     scope: ContractValidationErrorScope
     code: str
-    r"""For example `LINE_ITEM_ARCHIVED`, `LINE_DATES_OUTSIDE_TERM` or `CONTRACT_RETILE_NOT_AVAILABLE`."""
+    r"""For example `LINE_ITEM_ARCHIVED`, `LINE_DATES_OUTSIDE_TERM` or `LINE_TERM_END_NOT_ON_WINDOW_BOUNDARY`."""
     message: str
     line_id: NotRequired[str]
     r"""Unique identifier for a contract line. It stays the same in every version of the contract."""
@@ -39,7 +39,7 @@ class ContractValidationError(BaseModel):
     scope: ContractValidationErrorScope
 
     code: str
-    r"""For example `LINE_ITEM_ARCHIVED`, `LINE_DATES_OUTSIDE_TERM` or `CONTRACT_RETILE_NOT_AVAILABLE`."""
+    r"""For example `LINE_ITEM_ARCHIVED`, `LINE_DATES_OUTSIDE_TERM` or `LINE_TERM_END_NOT_ON_WINDOW_BOUNDARY`."""
 
     message: str
 
