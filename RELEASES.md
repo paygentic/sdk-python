@@ -751,3 +751,13 @@ Based on:
 - [python v0.6.17] .
 ### Releases
 - [PyPI v0.6.17] https://pypi.org/project/paygentic-sdk/0.6.17 - .
+
+## 2026-12-04 15:21:38
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.761.4 (2.879.13) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v0.6.18] .
+### Releases
+- [PyPI v0.6.18] https://pypi.org/project/paygentic-sdk/0.6.18 - .

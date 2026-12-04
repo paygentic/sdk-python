@@ -44,6 +44,8 @@ class ListInvoicesRequestTypedDict(TypedDict):
     r"""Filter invoices by subscription ID"""
     customer_id: NotRequired[str]
     r"""Filter invoices by customer ID. Authorizes against the customer's merchant; takes precedence as the merchant source when combined with other filters."""
+    contract_id: NotRequired[str]
+    r"""Filter to the invoices that carry at least one line item of this contract: a line generated from it, or a manual line added to one of its lines. Authorizes against the contract's merchant, as `customerId` does; a `customerId` or `merchantId` sent beside it narrows the list."""
     merchant_id: NotRequired[str]
     r"""Filter invoices by merchant ID"""
 
@@ -88,6 +90,13 @@ class ListInvoicesRequest(BaseModel):
     ] = None
     r"""Filter invoices by customer ID. Authorizes against the customer's merchant; takes precedence as the merchant source when combined with other filters."""
 
+    contract_id: Annotated[
+        Optional[str],
+        pydantic.Field(alias="contractId"),
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Filter to the invoices that carry at least one line item of this contract: a line generated from it, or a manual line added to one of its lines. Authorizes against the contract's merchant, as `customerId` does; a `customerId` or `merchantId` sent beside it narrows the list."""
+
     merchant_id: Annotated[
         Optional[str],
         pydantic.Field(alias="merchantId"),
@@ -105,6 +114,7 @@ class ListInvoicesRequest(BaseModel):
                 "status",
                 "subscriptionId",
                 "customerId",
+                "contractId",
                 "merchantId",
             ]
         )

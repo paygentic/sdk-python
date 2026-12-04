@@ -146,13 +146,14 @@ DocumentWithheldReason = Union[
     Literal[
         "tax_unreconciled",
         "issuer_identity_incomplete",
+        "issuer_lookup_failed",
         "tax_component_unpriceable",
         "ledger_mismatch",
         "tax_provider_disagrees",
     ],
     UnrecognizedStr,
 ]
-r"""Why no Paygentic-rendered document exists for this invoice, or null when none was withheld. A tax-registered merchant's document is a compliance artefact, so it is withheld unless the recorded tax reconciles with the provider exactly and the registered issuer identity is complete. Non-null therefore always accompanies pdfSource `null`, and never `paygentic`: an invoice whose document is withheld is not served the provider's in its place, because recording that link would mark the invoice as already served and stop a later repair rendering ours. Use it to tell a withheld invoice apart from one that simply has no document yet — both report pdfSource `null`, and only a withheld one names why. An invoice issued before Paygentic rendered every document can report pdfSource `tax_provider` with no reason, and needs no repair. Both an invoice with no document and a withheld one can be repaired by POST /v2/invoices/{id}/generate-pdf. `tax_unreconciled`: the provider's tax figure was never recorded against this invoice. `issuer_identity_incomplete`: the registered legal name, tax ID or address could not be read. `tax_component_unpriceable`: a recorded tax component carried no presentable amount. `ledger_mismatch`: the recorded tax figures and the invoice's own totals disagree. `tax_provider_disagrees`: the provider re-read its filing and reported a different tax to the one this invoice was charged — terminal, because correcting an issued invoice is a credit note's job, so retrying the repair cannot clear it. New values may be added, so treat an unrecognised one as withheld rather than failing."""
+r"""Why no Paygentic-rendered document exists for this invoice, or null when none was withheld. A tax-registered merchant's document is a compliance artefact, so it is withheld unless the recorded tax reconciles with the provider exactly and the registered issuer identity is complete. Non-null therefore always accompanies pdfSource `null`, and never `paygentic`: an invoice whose document is withheld is not served the provider's in its place, because recording that link would mark the invoice as already served and stop a later repair rendering ours. Use it to tell a withheld invoice apart from one that simply has no document yet — both report pdfSource `null`, and only a withheld one names why. An invoice issued before Paygentic rendered every document can report pdfSource `tax_provider` with no reason, and needs no repair. Both an invoice with no document and a withheld one can be repaired by POST /v2/invoices/{id}/generate-pdf. `tax_unreconciled`: the provider's tax figure was never recorded against this invoice. `issuer_identity_incomplete`: the registered legal name, tax ID or address is missing from the tax registration. `issuer_lookup_failed`: the tax registration could not be read from the provider, and the read is retried automatically for up to 3 days; it needs no action from you in that time. `tax_component_unpriceable`: a recorded tax component carried no presentable amount. `ledger_mismatch`: the recorded tax figures and the invoice's own totals disagree. `tax_provider_disagrees`: the provider re-read its filing and reported a different tax to the one this invoice was charged — terminal, because correcting an issued invoice is a credit note's job, so retrying the repair cannot clear it. New values may be added, so treat an unrecognised one as withheld rather than failing."""
 
 
 InvoiceStatus = Union[
@@ -296,6 +297,8 @@ class InvoiceTypedDict(TypedDict):
     r"""Amount accrued as liability (account_type='usage') in decimal dollars"""
     updated_at: datetime
     r"""When the invoice was last updated"""
+    accounting_paid_amount: NotRequired[str]
+    r"""What the connected accounting system last showed paid or credited on this invoice, in the invoice's currency; \"0.00\" if never read. Keeps its last value after a disconnect. Counts toward what is owed only while status is ISSUED or PAYMENT_FAILED. For other statuses `status` is authoritative and this may differ, for example on an invoice marked paid in Paygentic but not yet in the accounting system."""
     failure_reason: NotRequired[str]
     r"""Machine-readable reason code for the most recent failure (e.g. CALCULATION_FAILED). Present only when status is FAILED or PAYMENT_FAILED."""
     payment_in_flight: NotRequired[bool]
@@ -303,7 +306,7 @@ class InvoiceTypedDict(TypedDict):
     credit_pools: NotRequired[List[InvoiceCreditPoolTypedDict]]
     r"""What this invoice's credit price lines drew from each credit pool, one entry per pool and never summed across pools. Present only when the invoice draws a pool whose draws are planned or issued. Only populated by GET /invoices/{id}."""
     invoice_number: NotRequired[Nullable[str]]
-    r"""The invoice number"""
+    r"""The invoice number. It is assigned when the invoice is issued, so it is null on an invoice that has not been issued yet, such as a `DRAFT`."""
     line_items: NotRequired[Nullable[InvoiceLineItemsTypedDict]]
     r"""Line items (only present if expand=lineItems query parameter is provided, or if expand=items is, which implies it)"""
     metadata: NotRequired[Dict[str, Any]]
@@ -323,7 +326,7 @@ class InvoiceTypedDict(TypedDict):
     pdf_source: NotRequired[Nullable[PdfSource]]
     r"""Who produced the document at pdfUrl, or null when there is none. `paygentic` means pdfUrl is this API's download endpoint and the request must carry your API key; `tax_provider` means it is the provider's own link, which opens directly in a browser."""
     document_withheld_reason: NotRequired[Nullable[DocumentWithheldReason]]
-    r"""Why no Paygentic-rendered document exists for this invoice, or null when none was withheld. A tax-registered merchant's document is a compliance artefact, so it is withheld unless the recorded tax reconciles with the provider exactly and the registered issuer identity is complete. Non-null therefore always accompanies pdfSource `null`, and never `paygentic`: an invoice whose document is withheld is not served the provider's in its place, because recording that link would mark the invoice as already served and stop a later repair rendering ours. Use it to tell a withheld invoice apart from one that simply has no document yet — both report pdfSource `null`, and only a withheld one names why. An invoice issued before Paygentic rendered every document can report pdfSource `tax_provider` with no reason, and needs no repair. Both an invoice with no document and a withheld one can be repaired by POST /v2/invoices/{id}/generate-pdf. `tax_unreconciled`: the provider's tax figure was never recorded against this invoice. `issuer_identity_incomplete`: the registered legal name, tax ID or address could not be read. `tax_component_unpriceable`: a recorded tax component carried no presentable amount. `ledger_mismatch`: the recorded tax figures and the invoice's own totals disagree. `tax_provider_disagrees`: the provider re-read its filing and reported a different tax to the one this invoice was charged — terminal, because correcting an issued invoice is a credit note's job, so retrying the repair cannot clear it. New values may be added, so treat an unrecognised one as withheld rather than failing."""
+    r"""Why no Paygentic-rendered document exists for this invoice, or null when none was withheld. A tax-registered merchant's document is a compliance artefact, so it is withheld unless the recorded tax reconciles with the provider exactly and the registered issuer identity is complete. Non-null therefore always accompanies pdfSource `null`, and never `paygentic`: an invoice whose document is withheld is not served the provider's in its place, because recording that link would mark the invoice as already served and stop a later repair rendering ours. Use it to tell a withheld invoice apart from one that simply has no document yet — both report pdfSource `null`, and only a withheld one names why. An invoice issued before Paygentic rendered every document can report pdfSource `tax_provider` with no reason, and needs no repair. Both an invoice with no document and a withheld one can be repaired by POST /v2/invoices/{id}/generate-pdf. `tax_unreconciled`: the provider's tax figure was never recorded against this invoice. `issuer_identity_incomplete`: the registered legal name, tax ID or address is missing from the tax registration. `issuer_lookup_failed`: the tax registration could not be read from the provider, and the read is retried automatically for up to 3 days; it needs no action from you in that time. `tax_component_unpriceable`: a recorded tax component carried no presentable amount. `ledger_mismatch`: the recorded tax figures and the invoice's own totals disagree. `tax_provider_disagrees`: the provider re-read its filing and reported a different tax to the one this invoice was charged — terminal, because correcting an issued invoice is a credit note's job, so retrying the repair cannot clear it. New values may be added, so treat an unrecognised one as withheld rather than failing."""
     permalink: NotRequired[Nullable[str]]
     r"""Public URL to view tax invoice"""
     subscription_id: NotRequired[str]
@@ -399,6 +402,11 @@ class Invoice(BaseModel):
     updated_at: Annotated[datetime, pydantic.Field(alias="updatedAt")]
     r"""When the invoice was last updated"""
 
+    accounting_paid_amount: Annotated[
+        Optional[str], pydantic.Field(alias="accountingPaidAmount")
+    ] = None
+    r"""What the connected accounting system last showed paid or credited on this invoice, in the invoice's currency; \"0.00\" if never read. Keeps its last value after a disconnect. Counts toward what is owed only while status is ISSUED or PAYMENT_FAILED. For other statuses `status` is authoritative and this may differ, for example on an invoice marked paid in Paygentic but not yet in the accounting system."""
+
     failure_reason: Annotated[Optional[str], pydantic.Field(alias="failureReason")] = (
         None
     )
@@ -417,7 +425,7 @@ class Invoice(BaseModel):
     invoice_number: Annotated[
         OptionalNullable[str], pydantic.Field(alias="invoiceNumber")
     ] = UNSET
-    r"""The invoice number"""
+    r"""The invoice number. It is assigned when the invoice is issued, so it is null on an invoice that has not been issued yet, such as a `DRAFT`."""
 
     line_items: Annotated[
         OptionalNullable[InvoiceLineItems], pydantic.Field(alias="lineItems")
@@ -462,7 +470,7 @@ class Invoice(BaseModel):
         OptionalNullable[DocumentWithheldReason],
         pydantic.Field(alias="documentWithheldReason"),
     ] = UNSET
-    r"""Why no Paygentic-rendered document exists for this invoice, or null when none was withheld. A tax-registered merchant's document is a compliance artefact, so it is withheld unless the recorded tax reconciles with the provider exactly and the registered issuer identity is complete. Non-null therefore always accompanies pdfSource `null`, and never `paygentic`: an invoice whose document is withheld is not served the provider's in its place, because recording that link would mark the invoice as already served and stop a later repair rendering ours. Use it to tell a withheld invoice apart from one that simply has no document yet — both report pdfSource `null`, and only a withheld one names why. An invoice issued before Paygentic rendered every document can report pdfSource `tax_provider` with no reason, and needs no repair. Both an invoice with no document and a withheld one can be repaired by POST /v2/invoices/{id}/generate-pdf. `tax_unreconciled`: the provider's tax figure was never recorded against this invoice. `issuer_identity_incomplete`: the registered legal name, tax ID or address could not be read. `tax_component_unpriceable`: a recorded tax component carried no presentable amount. `ledger_mismatch`: the recorded tax figures and the invoice's own totals disagree. `tax_provider_disagrees`: the provider re-read its filing and reported a different tax to the one this invoice was charged — terminal, because correcting an issued invoice is a credit note's job, so retrying the repair cannot clear it. New values may be added, so treat an unrecognised one as withheld rather than failing."""
+    r"""Why no Paygentic-rendered document exists for this invoice, or null when none was withheld. A tax-registered merchant's document is a compliance artefact, so it is withheld unless the recorded tax reconciles with the provider exactly and the registered issuer identity is complete. Non-null therefore always accompanies pdfSource `null`, and never `paygentic`: an invoice whose document is withheld is not served the provider's in its place, because recording that link would mark the invoice as already served and stop a later repair rendering ours. Use it to tell a withheld invoice apart from one that simply has no document yet — both report pdfSource `null`, and only a withheld one names why. An invoice issued before Paygentic rendered every document can report pdfSource `tax_provider` with no reason, and needs no repair. Both an invoice with no document and a withheld one can be repaired by POST /v2/invoices/{id}/generate-pdf. `tax_unreconciled`: the provider's tax figure was never recorded against this invoice. `issuer_identity_incomplete`: the registered legal name, tax ID or address is missing from the tax registration. `issuer_lookup_failed`: the tax registration could not be read from the provider, and the read is retried automatically for up to 3 days; it needs no action from you in that time. `tax_component_unpriceable`: a recorded tax component carried no presentable amount. `ledger_mismatch`: the recorded tax figures and the invoice's own totals disagree. `tax_provider_disagrees`: the provider re-read its filing and reported a different tax to the one this invoice was charged — terminal, because correcting an issued invoice is a credit note's job, so retrying the repair cannot clear it. New values may be added, so treat an unrecognised one as withheld rather than failing."""
 
     permalink: OptionalNullable[str] = UNSET
     r"""Public URL to view tax invoice"""
@@ -479,6 +487,7 @@ class Invoice(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "accountingPaidAmount",
                 "failureReason",
                 "paymentInFlight",
                 "creditPools",

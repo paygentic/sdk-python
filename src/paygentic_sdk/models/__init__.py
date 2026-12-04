@@ -94,6 +94,11 @@ if TYPE_CHECKING:
         ContractDecisionDecision,
         ContractDecisionTypedDict,
     )
+    from .contractentitlementblocker import (
+        ContractEntitlementBlocker,
+        ContractEntitlementBlockerTypedDict,
+        UnknownContractEntitlementBlocker,
+    )
     from .contractexistinglineentry import (
         ContractExistingLineEntry,
         ContractExistingLineEntryTypedDict,
@@ -107,7 +112,15 @@ if TYPE_CHECKING:
         ContractItemLineEntryTypedDict,
     )
     from .contractline import ContractLine, ContractLineTypedDict
+    from .contractlineentitlementblocker import (
+        ContractLineEntitlementBlocker,
+        ContractLineEntitlementBlockerTypedDict,
+    )
     from .contractlineprice import ContractLinePrice, ContractLinePriceTypedDict
+    from .contractownerlessentitlementblocker import (
+        ContractOwnerlessEntitlementBlocker,
+        ContractOwnerlessEntitlementBlockerTypedDict,
+    )
     from .contractpaymentterm import ContractPaymentTerm
     from .contractpendingchange import (
         ContractPendingChange,
@@ -1224,6 +1237,23 @@ if TYPE_CHECKING:
         PlanCreditAllocation,
         PlanCreditAllocationTypedDict,
     )
+    from .plancreditexpiry import (
+        PlanCreditExpiry,
+        PlanCreditExpiryTypedDict,
+        UnknownPlanCreditExpiry,
+    )
+    from .plancreditexpiryafter import (
+        PlanCreditExpiryAfter,
+        PlanCreditExpiryAfterTypedDict,
+    )
+    from .plancreditexpiryendofperiod import (
+        PlanCreditExpiryEndOfPeriod,
+        PlanCreditExpiryEndOfPeriodTypedDict,
+    )
+    from .plancreditexpirynever import (
+        PlanCreditExpiryNever,
+        PlanCreditExpiryNeverTypedDict,
+    )
     from .planlineinput import PlanLineInput, PlanLineInputTypedDict
     from .planlineref import PlanLineRef, PlanLineRefTypedDict
     from .planprice import (
@@ -1856,6 +1886,8 @@ __all__ = [
     "ContractDecision",
     "ContractDecisionDecision",
     "ContractDecisionTypedDict",
+    "ContractEntitlementBlocker",
+    "ContractEntitlementBlockerTypedDict",
     "ContractExistingLineEntry",
     "ContractExistingLineEntryTypedDict",
     "ContractExternalReference",
@@ -1863,10 +1895,14 @@ __all__ = [
     "ContractItemLineEntry",
     "ContractItemLineEntryTypedDict",
     "ContractLine",
+    "ContractLineEntitlementBlocker",
+    "ContractLineEntitlementBlockerTypedDict",
     "ContractLinePrice",
     "ContractLinePriceTypedDict",
     "ContractLineTypedDict",
     "ContractObject",
+    "ContractOwnerlessEntitlementBlocker",
+    "ContractOwnerlessEntitlementBlockerTypedDict",
     "ContractPaymentTerm",
     "ContractPendingChange",
     "ContractPendingChangeTypedDict",
@@ -2699,6 +2735,14 @@ __all__ = [
     "Plan",
     "PlanCreditAllocation",
     "PlanCreditAllocationTypedDict",
+    "PlanCreditExpiry",
+    "PlanCreditExpiryAfter",
+    "PlanCreditExpiryAfterTypedDict",
+    "PlanCreditExpiryEndOfPeriod",
+    "PlanCreditExpiryEndOfPeriodTypedDict",
+    "PlanCreditExpiryNever",
+    "PlanCreditExpiryNeverTypedDict",
+    "PlanCreditExpiryTypedDict",
     "PlanLineInput",
     "PlanLineInputTypedDict",
     "PlanLineRef",
@@ -2961,9 +3005,11 @@ __all__ = [
     "TransitionPlanVersionRequestRequest",
     "TransitionPlanVersionRequestRequestTypedDict",
     "TransitionPlanVersionRequestTypedDict",
+    "UnknownContractEntitlementBlocker",
     "UnknownEntitlementDetail",
     "UnknownEntitlementListItem",
     "UnknownPaymentUnion",
+    "UnknownPlanCreditExpiry",
     "UnknownRecordInvoicePaymentResponse",
     "UpdateApprovalRequest",
     "UpdateApprovalRequestDecision",
@@ -3181,6 +3227,9 @@ _dynamic_imports: dict[str, str] = {
     "ContractDecision": ".contractdecision",
     "ContractDecisionDecision": ".contractdecision",
     "ContractDecisionTypedDict": ".contractdecision",
+    "ContractEntitlementBlocker": ".contractentitlementblocker",
+    "ContractEntitlementBlockerTypedDict": ".contractentitlementblocker",
+    "UnknownContractEntitlementBlocker": ".contractentitlementblocker",
     "ContractExistingLineEntry": ".contractexistinglineentry",
     "ContractExistingLineEntryTypedDict": ".contractexistinglineentry",
     "ContractExternalReference": ".contractexternalreference",
@@ -3189,8 +3238,12 @@ _dynamic_imports: dict[str, str] = {
     "ContractItemLineEntryTypedDict": ".contractitemlineentry",
     "ContractLine": ".contractline",
     "ContractLineTypedDict": ".contractline",
+    "ContractLineEntitlementBlocker": ".contractlineentitlementblocker",
+    "ContractLineEntitlementBlockerTypedDict": ".contractlineentitlementblocker",
     "ContractLinePrice": ".contractlineprice",
     "ContractLinePriceTypedDict": ".contractlineprice",
+    "ContractOwnerlessEntitlementBlocker": ".contractownerlessentitlementblocker",
+    "ContractOwnerlessEntitlementBlockerTypedDict": ".contractownerlessentitlementblocker",
     "ContractPaymentTerm": ".contractpaymentterm",
     "ContractPendingChange": ".contractpendingchange",
     "ContractPendingChangeTypedDict": ".contractpendingchange",
@@ -4016,6 +4069,15 @@ _dynamic_imports: dict[str, str] = {
     "TaxBehavior": ".plan",
     "PlanCreditAllocation": ".plancreditallocation",
     "PlanCreditAllocationTypedDict": ".plancreditallocation",
+    "PlanCreditExpiry": ".plancreditexpiry",
+    "PlanCreditExpiryTypedDict": ".plancreditexpiry",
+    "UnknownPlanCreditExpiry": ".plancreditexpiry",
+    "PlanCreditExpiryAfter": ".plancreditexpiryafter",
+    "PlanCreditExpiryAfterTypedDict": ".plancreditexpiryafter",
+    "PlanCreditExpiryEndOfPeriod": ".plancreditexpiryendofperiod",
+    "PlanCreditExpiryEndOfPeriodTypedDict": ".plancreditexpiryendofperiod",
+    "PlanCreditExpiryNever": ".plancreditexpirynever",
+    "PlanCreditExpiryNeverTypedDict": ".plancreditexpirynever",
     "PlanLineInput": ".planlineinput",
     "PlanLineInputTypedDict": ".planlineinput",
     "PlanLineRef": ".planlineref",

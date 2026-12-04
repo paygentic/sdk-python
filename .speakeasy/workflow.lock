@@ -2,18 +2,18 @@ speakeasyVersion: 1.761.4
 sources:
     Paygentic API:
         sourceNamespace: paygentic-api
-        sourceRevisionDigest: sha256:9d232c684ae01f53db2171e1d443c7e48bb88ffbc6ca9df64022f46879b7cb82
-        sourceBlobDigest: sha256:aeefca8ebec6856775a9031a855c090a13391092074ab44fe25c10dac00a9a8b
+        sourceRevisionDigest: sha256:fc45a97d7f3bb1d0f250958459cb41feb0c3f5aa9dbae9163e9ec44827c5259a
+        sourceBlobDigest: sha256:68fbf6a0e129ee7fd87fc04bf65a56431f1fbde9e73649a49ba5c56a95becc14
         tags:
             - latest
 targets:
     python:
         source: Paygentic API
         sourceNamespace: paygentic-api
-        sourceRevisionDigest: sha256:9d232c684ae01f53db2171e1d443c7e48bb88ffbc6ca9df64022f46879b7cb82
-        sourceBlobDigest: sha256:aeefca8ebec6856775a9031a855c090a13391092074ab44fe25c10dac00a9a8b
+        sourceRevisionDigest: sha256:fc45a97d7f3bb1d0f250958459cb41feb0c3f5aa9dbae9163e9ec44827c5259a
+        sourceBlobDigest: sha256:68fbf6a0e129ee7fd87fc04bf65a56431f1fbde9e73649a49ba5c56a95becc14
         codeSamplesNamespace: paygentic-api-python-code-samples
-        codeSamplesRevisionDigest: sha256:38fcd22f35651cb6a8cef3f42049a1adc67f5be5d8d637ae955468094ddc522b
+        codeSamplesRevisionDigest: sha256:1497afbaf674d30d06b376d845d69fde313cb2e308b27f89bf70e5a96ab7a537
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.761.4
