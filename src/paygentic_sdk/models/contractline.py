@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .contractlineprice import ContractLinePrice, ContractLinePriceTypedDict
+from .contractlinerenewal import ContractLineRenewal
 from .contractpaymentterm import ContractPaymentTerm
 from .contractratetype import ContractRateType
 from .contractsupplyscope import ContractSupplyScope
@@ -9,8 +10,8 @@ from datetime import datetime
 from paygentic_sdk.types import BaseModel, Nullable, UNSET_SENTINEL
 import pydantic
 from pydantic import model_serializer
-from typing import Any, Dict
-from typing_extensions import Annotated, TypedDict
+from typing import Any, Dict, Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class ContractLineTypedDict(TypedDict):
@@ -49,6 +50,8 @@ class ContractLineTypedDict(TypedDict):
     supply_scope: ContractSupplyScope
     r"""Whether the supply is in the scope of tax."""
     outside_scope_label: Nullable[str]
+    renewal: NotRequired[ContractLineRenewal]
+    r"""Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract."""
 
 
 class ContractLine(BaseModel):
@@ -120,17 +123,47 @@ class ContractLine(BaseModel):
         Nullable[str], pydantic.Field(alias="outsideScopeLabel")
     ]
 
+    renewal: Optional[ContractLineRenewal] = None
+    r"""Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
+        optional_fields = set(["renewal"])
+        nullable_fields = set(
+            [
+                "itemId",
+                "billableMetricId",
+                "copiedFromPriceId",
+                "billDate",
+                "startDate",
+                "endDate",
+                "billingAnchor",
+                "invoiceOffsetDays",
+                "featureId",
+                "entitlementTemplate",
+                "description",
+                "invoiceDisplayGroup",
+                "outsideScopeLabel",
+            ]
+        )
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
             k = f.alias or n
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m
 

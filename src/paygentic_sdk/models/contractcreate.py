@@ -52,12 +52,16 @@ class ContractCreateTypedDict(TypedDict):
     r"""Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected."""
     lines: List[ContractCreateLineTypedDict]
     r"""The contract's lines. Every entry is a new line."""
+    renewal_of: NotRequired[str]
+    r"""Unique identifier for a contract."""
     billing_anchor: NotRequired[Nullable[datetime]]
     r"""The date the contract's billing cycles are counted from. Null: the contract start."""
     billing_starts_at: NotRequired[Nullable[datetime]]
-    r"""The date billing starts. Null: the contract start."""
+    r"""The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
     uplift_percent: NotRequired[Nullable[str]]
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
+    auto_renewal: NotRequired[str]
+    r"""The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`."""
     note: NotRequired[Nullable[str]]
     external_reference: NotRequired[ContractExternalReferenceTypedDict]
     r"""The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing."""
@@ -88,6 +92,9 @@ class ContractCreate(BaseModel):
     lines: List[ContractCreateLine]
     r"""The contract's lines. Every entry is a new line."""
 
+    renewal_of: Annotated[Optional[str], pydantic.Field(alias="renewalOf")] = None
+    r"""Unique identifier for a contract."""
+
     billing_anchor: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="billingAnchor")
     ] = UNSET
@@ -96,12 +103,15 @@ class ContractCreate(BaseModel):
     billing_starts_at: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="billingStartsAt")
     ] = UNSET
-    r"""The date billing starts. Null: the contract start."""
+    r"""The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
 
     uplift_percent: Annotated[
         OptionalNullable[str], pydantic.Field(alias="upliftPercent")
     ] = UNSET
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
+
+    auto_renewal: Annotated[Optional[str], pydantic.Field(alias="autoRenewal")] = None
+    r"""The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`."""
 
     note: OptionalNullable[str] = UNSET
 
@@ -114,9 +124,11 @@ class ContractCreate(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "renewalOf",
                 "billingAnchor",
                 "billingStartsAt",
                 "upliftPercent",
+                "autoRenewal",
                 "note",
                 "externalReference",
             ]

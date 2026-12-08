@@ -117,6 +117,7 @@ if TYPE_CHECKING:
         ContractLineEntitlementBlockerTypedDict,
     )
     from .contractlineprice import ContractLinePrice, ContractLinePriceTypedDict
+    from .contractlinerenewal import ContractLineRenewal
     from .contractownerlessentitlementblocker import (
         ContractOwnerlessEntitlementBlocker,
         ContractOwnerlessEntitlementBlockerTypedDict,
@@ -155,6 +156,11 @@ if TYPE_CHECKING:
         ContractValidationError,
         ContractValidationErrorScope,
         ContractValidationErrorTypedDict,
+    )
+    from .contractwarning import (
+        ContractWarning,
+        ContractWarningCode,
+        ContractWarningTypedDict,
     )
     from .cost import Cost, CostAggregation, CostObject, CostType, CostTypedDict
     from .costreportgroup import (
@@ -267,7 +273,11 @@ if TYPE_CHECKING:
         CreateInvoiceRefundRequestBodyTypedDict,
         CreateInvoiceRefundRequestTypedDict,
     )
-    from .createitemop import CreateItemRequest, CreateItemRequestTypedDict
+    from .createitemop import (
+        CreateItemRenewal,
+        CreateItemRequest,
+        CreateItemRequestTypedDict,
+    )
     from .createlineitemop import CreateLineItemRequest, CreateLineItemRequestTypedDict
     from .createmanuallineitemrequest import (
         CreateManualLineItemRequest,
@@ -772,7 +782,7 @@ if TYPE_CHECKING:
         IssueEntitlementRequest,
         IssueEntitlementRequestTypedDict,
     )
-    from .item import Item, ItemObject, ItemTypedDict
+    from .item import Item, ItemObject, ItemRenewal, ItemTypedDict
     from .linecalculationcontribution import (
         LineCalculationContribution,
         LineCalculationContributionTypedDict,
@@ -1683,6 +1693,7 @@ if TYPE_CHECKING:
         UpdateItemContractTypedDict,
         UpdateItemDetails,
         UpdateItemDetailsTypedDict,
+        UpdateItemRenewal,
         UpdateItemRequest,
         UpdateItemRequestBody,
         UpdateItemRequestBodyTypedDict,
@@ -1899,6 +1910,7 @@ __all__ = [
     "ContractLineEntitlementBlockerTypedDict",
     "ContractLinePrice",
     "ContractLinePriceTypedDict",
+    "ContractLineRenewal",
     "ContractLineTypedDict",
     "ContractObject",
     "ContractOwnerlessEntitlementBlocker",
@@ -1925,6 +1937,9 @@ __all__ = [
     "ContractValidationError",
     "ContractValidationErrorScope",
     "ContractValidationErrorTypedDict",
+    "ContractWarning",
+    "ContractWarningCode",
+    "ContractWarningTypedDict",
     "Cost",
     "CostAggregation",
     "CostData",
@@ -1999,6 +2014,7 @@ __all__ = [
     "CreateInvoiceRefundRequestBody",
     "CreateInvoiceRefundRequestBodyTypedDict",
     "CreateInvoiceRefundRequestTypedDict",
+    "CreateItemRenewal",
     "CreateItemRequest",
     "CreateItemRequestTypedDict",
     "CreateLineItemRequest",
@@ -2383,6 +2399,7 @@ __all__ = [
     "IssueEntitlementRequestTypedDict",
     "Item",
     "ItemObject",
+    "ItemRenewal",
     "ItemTypedDict",
     "LineCalculationContribution",
     "LineCalculationContributionTypedDict",
@@ -3058,6 +3075,7 @@ __all__ = [
     "UpdateItemContractTypedDict",
     "UpdateItemDetails",
     "UpdateItemDetailsTypedDict",
+    "UpdateItemRenewal",
     "UpdateItemRequest",
     "UpdateItemRequestBody",
     "UpdateItemRequestBodyTypedDict",
@@ -3242,6 +3260,7 @@ _dynamic_imports: dict[str, str] = {
     "ContractLineEntitlementBlockerTypedDict": ".contractlineentitlementblocker",
     "ContractLinePrice": ".contractlineprice",
     "ContractLinePriceTypedDict": ".contractlineprice",
+    "ContractLineRenewal": ".contractlinerenewal",
     "ContractOwnerlessEntitlementBlocker": ".contractownerlessentitlementblocker",
     "ContractOwnerlessEntitlementBlockerTypedDict": ".contractownerlessentitlementblocker",
     "ContractPaymentTerm": ".contractpaymentterm",
@@ -3267,6 +3286,9 @@ _dynamic_imports: dict[str, str] = {
     "ContractValidationError": ".contractvalidationerror",
     "ContractValidationErrorScope": ".contractvalidationerror",
     "ContractValidationErrorTypedDict": ".contractvalidationerror",
+    "ContractWarning": ".contractwarning",
+    "ContractWarningCode": ".contractwarning",
+    "ContractWarningTypedDict": ".contractwarning",
     "Cost": ".cost",
     "CostAggregation": ".cost",
     "CostObject": ".cost",
@@ -3350,6 +3372,7 @@ _dynamic_imports: dict[str, str] = {
     "CreateInvoiceRefundRequestBody": ".createinvoicerefundop",
     "CreateInvoiceRefundRequestBodyTypedDict": ".createinvoicerefundop",
     "CreateInvoiceRefundRequestTypedDict": ".createinvoicerefundop",
+    "CreateItemRenewal": ".createitemop",
     "CreateItemRequest": ".createitemop",
     "CreateItemRequestTypedDict": ".createitemop",
     "CreateLineItemRequest": ".createlineitemop",
@@ -3731,6 +3754,7 @@ _dynamic_imports: dict[str, str] = {
     "IssueEntitlementRequestTypedDict": ".issueentitlementrequest",
     "Item": ".item",
     "ItemObject": ".item",
+    "ItemRenewal": ".item",
     "ItemTypedDict": ".item",
     "LineCalculationContribution": ".linecalculationcontribution",
     "LineCalculationContributionTypedDict": ".linecalculationcontribution",
@@ -4407,6 +4431,7 @@ _dynamic_imports: dict[str, str] = {
     "UpdateItemContractTypedDict": ".updateitemop",
     "UpdateItemDetails": ".updateitemop",
     "UpdateItemDetailsTypedDict": ".updateitemop",
+    "UpdateItemRenewal": ".updateitemop",
     "UpdateItemRequest": ".updateitemop",
     "UpdateItemRequestBody": ".updateitemop",
     "UpdateItemRequestBodyTypedDict": ".updateitemop",

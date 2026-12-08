@@ -3,14 +3,31 @@
 from __future__ import annotations
 from .externalreference import ExternalReference, ExternalReferenceTypedDict
 from datetime import datetime
-from paygentic_sdk.types import BaseModel, Nullable, UNSET_SENTINEL
+from paygentic_sdk.types import (
+    BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
+    UNSET_SENTINEL,
+    UnrecognizedStr,
+)
 import pydantic
 from pydantic import model_serializer
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 ItemObject = Literal["item",]
+
+
+ItemRenewal = Union[
+    Literal[
+        "include",
+        "exclude",
+    ],
+    UnrecognizedStr,
+]
+r"""Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included."""
 
 
 class ItemTypedDict(TypedDict):
@@ -28,6 +45,8 @@ class ItemTypedDict(TypedDict):
     created_at: datetime
     updated_at: datetime
     object: NotRequired[ItemObject]
+    renewal: NotRequired[Nullable[ItemRenewal]]
+    r"""Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included."""
 
 
 class Item(BaseModel):
@@ -57,10 +76,13 @@ class Item(BaseModel):
 
     object: Optional[ItemObject] = "item"
 
+    renewal: OptionalNullable[ItemRenewal] = UNSET
+    r"""Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["object"])
-        nullable_fields = set(["catalogId", "archivedAt"])
+        optional_fields = set(["object", "renewal"])
+        nullable_fields = set(["catalogId", "renewal", "archivedAt"])
         serialized = handler(self)
         m = {}
 

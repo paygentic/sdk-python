@@ -17,8 +17,15 @@ from .contractvalidationerror import (
     ContractValidationError,
     ContractValidationErrorTypedDict,
 )
+from .contractwarning import ContractWarning, ContractWarningTypedDict
 from datetime import datetime
-from paygentic_sdk.types import BaseModel, Nullable, UNSET_SENTINEL
+from paygentic_sdk.types import (
+    BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
+    UNSET_SENTINEL,
+)
 import pydantic
 from pydantic import model_serializer
 from typing import List, Literal, Optional
@@ -50,7 +57,7 @@ class ContractTypedDict(TypedDict):
     billing_anchor: Nullable[datetime]
     r"""The date the contract's billing cycles are counted from."""
     billing_starts_at: Nullable[datetime]
-    r"""The date billing starts, when it is not the contract start."""
+    r"""The date billing starts, when it is not the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
     uplift_percent: Nullable[str]
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
     note: Nullable[str]
@@ -72,10 +79,18 @@ class ContractTypedDict(TypedDict):
     decided_by_principal_id: Nullable[str]
     reject_reason: Nullable[str]
     reject_text: Nullable[str]
+    renewal_of: NotRequired[Nullable[str]]
+    r"""The contract this one renews, or null."""
+    renewed_by: NotRequired[Nullable[str]]
+    r"""The renewal of this contract that was not rejected, or null."""
+    auto_renewal: NotRequired[str]
+    r"""The term of each renewal: `off`, or an ISO 8601 duration such as `P1Y`."""
     validation: NotRequired[List[ContractValidationErrorTypedDict]]
     r"""The reasons the draft or pending change cannot be approved. Empty when it can, or when nothing waits. Present on the answer to one contract, not on a list."""
     conflicts: NotRequired[List[ContractConflictWarningTypedDict]]
     r"""Where the draft or pending change shares an item or a billable metric with another live contract of the customer. Present on the answer to one contract, not on a list."""
+    warnings: NotRequired[List[ContractWarningTypedDict]]
+    r"""Notes on the pending change that never stop its approval, such as `CONTRACT_HAS_RENEWAL`. Present on the answer to one contract, not on a list."""
 
 
 class Contract(BaseModel):
@@ -116,7 +131,7 @@ class Contract(BaseModel):
     billing_starts_at: Annotated[
         Nullable[datetime], pydantic.Field(alias="billingStartsAt")
     ]
-    r"""The date billing starts, when it is not the contract start."""
+    r"""The date billing starts, when it is not the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
 
     uplift_percent: Annotated[Nullable[str], pydantic.Field(alias="upliftPercent")]
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
@@ -162,17 +177,44 @@ class Contract(BaseModel):
 
     reject_text: Annotated[Nullable[str], pydantic.Field(alias="rejectText")]
 
+    renewal_of: Annotated[OptionalNullable[str], pydantic.Field(alias="renewalOf")] = (
+        UNSET
+    )
+    r"""The contract this one renews, or null."""
+
+    renewed_by: Annotated[OptionalNullable[str], pydantic.Field(alias="renewedBy")] = (
+        UNSET
+    )
+    r"""The renewal of this contract that was not rejected, or null."""
+
+    auto_renewal: Annotated[Optional[str], pydantic.Field(alias="autoRenewal")] = None
+    r"""The term of each renewal: `off`, or an ISO 8601 duration such as `P1Y`."""
+
     validation: Optional[List[ContractValidationError]] = None
     r"""The reasons the draft or pending change cannot be approved. Empty when it can, or when nothing waits. Present on the answer to one contract, not on a list."""
 
     conflicts: Optional[List[ContractConflictWarning]] = None
     r"""Where the draft or pending change shares an item or a billable metric with another live contract of the customer. Present on the answer to one contract, not on a list."""
 
+    warnings: Optional[List[ContractWarning]] = None
+    r"""Notes on the pending change that never stop its approval, such as `CONTRACT_HAS_RENEWAL`. Present on the answer to one contract, not on a list."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["validation", "conflicts"])
+        optional_fields = set(
+            [
+                "renewalOf",
+                "renewedBy",
+                "autoRenewal",
+                "validation",
+                "conflicts",
+                "warnings",
+            ]
+        )
         nullable_fields = set(
             [
+                "renewalOf",
+                "renewedBy",
                 "externalReference",
                 "billingAnchor",
                 "billingStartsAt",

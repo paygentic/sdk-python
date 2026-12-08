@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .contractlineprice import ContractLinePrice, ContractLinePriceTypedDict
+from .contractlinerenewal import ContractLineRenewal
 from .contractpaymentterm import ContractPaymentTerm
 from .contractratetype import ContractRateType
 from .contractsupplyscope import ContractSupplyScope
@@ -45,9 +46,9 @@ class ContractItemLineEntryTypedDict(TypedDict):
     invoice_offset_days: NotRequired[Nullable[int]]
     r"""Days before the charge date to invoice it, from -3650 to 3650. Null: invoice on the charge date."""
     feature_id: NotRequired[Nullable[str]]
-    r"""The feature the line grants, when it grants one."""
+    r"""The feature the line grants, when it grants one. Only a line with a billable metric takes one: else `validation` reports LINE_ENTITLEMENT_WITHOUT_METRIC and approval is refused."""
     entitlement_template: NotRequired[Nullable[Dict[str, Any]]]
-    r"""The entitlement the line grants, as a plan price states it."""
+    r"""The entitlement the line grants, as a plan price states it. Only a line with a billable metric takes one: else `validation` reports LINE_ENTITLEMENT_WITHOUT_METRIC and approval is refused."""
     invoice_display_name: NotRequired[str]
     r"""The line's name on the invoice. Defaults to the item's name."""
     description: NotRequired[Nullable[str]]
@@ -60,6 +61,8 @@ class ContractItemLineEntryTypedDict(TypedDict):
     r"""Whether the supply is in the scope of tax."""
     outside_scope_label: NotRequired[Nullable[str]]
     r"""The label of an outside-scope supply on the invoice."""
+    renewal: NotRequired[ContractLineRenewal]
+    r"""Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract."""
 
 
 class ContractItemLineEntry(BaseModel):
@@ -113,12 +116,12 @@ class ContractItemLineEntry(BaseModel):
     feature_id: Annotated[OptionalNullable[str], pydantic.Field(alias="featureId")] = (
         UNSET
     )
-    r"""The feature the line grants, when it grants one."""
+    r"""The feature the line grants, when it grants one. Only a line with a billable metric takes one: else `validation` reports LINE_ENTITLEMENT_WITHOUT_METRIC and approval is refused."""
 
     entitlement_template: Annotated[
         OptionalNullable[Dict[str, Any]], pydantic.Field(alias="entitlementTemplate")
     ] = UNSET
-    r"""The entitlement the line grants, as a plan price states it."""
+    r"""The entitlement the line grants, as a plan price states it. Only a line with a billable metric takes one: else `validation` reports LINE_ENTITLEMENT_WITHOUT_METRIC and approval is refused."""
 
     invoice_display_name: Annotated[
         Optional[str], pydantic.Field(alias="invoiceDisplayName")
@@ -148,6 +151,9 @@ class ContractItemLineEntry(BaseModel):
     ] = UNSET
     r"""The label of an outside-scope supply on the invoice."""
 
+    renewal: Optional[ContractLineRenewal] = None
+    r"""Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
@@ -167,6 +173,7 @@ class ContractItemLineEntry(BaseModel):
                 "rateType",
                 "supplyScope",
                 "outsideScopeLabel",
+                "renewal",
             ]
         )
         nullable_fields = set(

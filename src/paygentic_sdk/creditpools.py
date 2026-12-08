@@ -850,7 +850,7 @@ class CreditPools(BaseSDK):
         :param recurrence_period: ISO-8601 duration (e.g. `P1M`). When set, `amount` is re-added each interval within the block's envelope.
         :param recurrence_anchor: Recurrence phase anchor. Defaults to `effectiveAt`. Only valid with `recurrencePeriod`.
         :param expires_at: When the block expires (per-block expiry).
-        :param idempotency_key: Idempotency key; a repeat with the same key returns the existing grant.
+        :param idempotency_key: Idempotency key; a repeat with the same key returns the existing grant. Keys starting with `sub-refill:` or `sub-activate:` are reserved for Paygentic and are refused with a 400.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -980,7 +980,7 @@ class CreditPools(BaseSDK):
         :param recurrence_period: ISO-8601 duration (e.g. `P1M`). When set, `amount` is re-added each interval within the block's envelope.
         :param recurrence_anchor: Recurrence phase anchor. Defaults to `effectiveAt`. Only valid with `recurrencePeriod`.
         :param expires_at: When the block expires (per-block expiry).
-        :param idempotency_key: Idempotency key; a repeat with the same key returns the existing grant.
+        :param idempotency_key: Idempotency key; a repeat with the same key returns the existing grant. Keys starting with `sub-refill:` or `sub-activate:` are reserved for Paygentic and are refused with a 400.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

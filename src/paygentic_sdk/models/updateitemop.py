@@ -16,10 +16,19 @@ from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
+UpdateItemRenewal = Literal[
+    "include",
+    "exclude",
+]
+r"""Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included. Send null to clear it."""
+
+
 class UpdateItemRequestBodyTypedDict(TypedDict):
     name: NotRequired[str]
     catalog_id: NotRequired[Nullable[str]]
     r"""The product this item belongs to."""
+    renewal: NotRequired[Nullable[UpdateItemRenewal]]
+    r"""Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included. Send null to clear it."""
     archived: NotRequired[bool]
     r"""Set to true to retire this item from your catalog, or false to restore it. Archived items remain readable and continue to resolve on historical invoices. Archiving also releases this item's claim on its external codes: any reference it holds as primary becomes non-primary, freeing that (provider, externalId) for a replacement item while the reference stays attached so this item's own invoice lines keep resolving it. Restoring the item does not reclaim primary status. Archiving is rejected while live billableMetrics or fees are anchored to the item — re-tag or retire those charges first."""
     metadata: NotRequired[Dict[str, Any]]
@@ -33,6 +42,9 @@ class UpdateItemRequestBody(BaseModel):
     )
     r"""The product this item belongs to."""
 
+    renewal: OptionalNullable[UpdateItemRenewal] = UNSET
+    r"""Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included. Send null to clear it."""
+
     archived: Optional[bool] = None
     r"""Set to true to retire this item from your catalog, or false to restore it. Archived items remain readable and continue to resolve on historical invoices. Archiving also releases this item's claim on its external codes: any reference it holds as primary becomes non-primary, freeing that (provider, externalId) for a replacement item while the reference stays attached so this item's own invoice lines keep resolving it. Restoring the item does not reclaim primary status. Archiving is rejected while live billableMetrics or fees are anchored to the item — re-tag or retire those charges first."""
 
@@ -40,8 +52,8 @@ class UpdateItemRequestBody(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["name", "catalogId", "archived", "metadata"])
-        nullable_fields = set(["catalogId"])
+        optional_fields = set(["name", "catalogId", "renewal", "archived", "metadata"])
+        nullable_fields = set(["catalogId", "renewal"])
         serialized = handler(self)
         m = {}
 

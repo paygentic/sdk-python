@@ -73,15 +73,19 @@ class ContractUpdateTypedDict(TypedDict):
     customer_id: NotRequired[str]
     r"""Unique identifier for a customer"""
     currency: NotRequired[str]
+    renewal_of: NotRequired[Nullable[str]]
+    r"""Fixed at create: a value other than the contract's own is refused."""
     name: NotRequired[str]
     contract_start: NotRequired[datetime]
     contract_end: NotRequired[datetime]
     billing_anchor: NotRequired[Nullable[datetime]]
     r"""The date the contract's billing cycles are counted from. Null: the contract start."""
     billing_starts_at: NotRequired[Nullable[datetime]]
-    r"""The date billing starts. Null: the contract start."""
+    r"""The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
     uplift_percent: NotRequired[Nullable[str]]
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
+    auto_renewal: NotRequired[str]
+    r"""The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change."""
     note: NotRequired[Nullable[str]]
     auto_charge: NotRequired[bool]
     r"""Charge the invoices with the customer's stored payment method."""
@@ -103,6 +107,11 @@ class ContractUpdate(BaseModel):
 
     currency: Optional[str] = None
 
+    renewal_of: Annotated[OptionalNullable[str], pydantic.Field(alias="renewalOf")] = (
+        UNSET
+    )
+    r"""Fixed at create: a value other than the contract's own is refused."""
+
     name: Optional[str] = None
 
     contract_start: Annotated[
@@ -121,12 +130,15 @@ class ContractUpdate(BaseModel):
     billing_starts_at: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="billingStartsAt")
     ] = UNSET
-    r"""The date billing starts. Null: the contract start."""
+    r"""The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
 
     uplift_percent: Annotated[
         OptionalNullable[str], pydantic.Field(alias="upliftPercent")
     ] = UNSET
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
+
+    auto_renewal: Annotated[Optional[str], pydantic.Field(alias="autoRenewal")] = None
+    r"""The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change."""
 
     note: OptionalNullable[str] = UNSET
 
@@ -165,12 +177,14 @@ class ContractUpdate(BaseModel):
             [
                 "customerId",
                 "currency",
+                "renewalOf",
                 "name",
                 "contractStart",
                 "contractEnd",
                 "billingAnchor",
                 "billingStartsAt",
                 "upliftPercent",
+                "autoRenewal",
                 "note",
                 "autoCharge",
                 "bankTransferOnly",
@@ -183,6 +197,7 @@ class ContractUpdate(BaseModel):
         )
         nullable_fields = set(
             [
+                "renewalOf",
                 "billingAnchor",
                 "billingStartsAt",
                 "upliftPercent",

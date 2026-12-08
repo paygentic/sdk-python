@@ -31,15 +31,15 @@ class CreateManualLineItemRequestTypedDict(TypedDict):
     customer_id: NotRequired[str]
     r"""A customer of your merchant, for a line that belongs to the customer only, with no subscription. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided."""
     invoice_id: NotRequired[str]
-    r"""The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409."""
+    r"""The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE, CLOSING or DRAFT; any other status is refused with 409. A DRAFT goes back to CLOSED and is calculated again with the line, so its totals and estimated tax include the line before it can be approved. Without periodStart and periodEnd, the line is dated now, kept inside the invoice's period."""
     description: NotRequired[Nullable[str]]
     r"""Optional longer description shown on the invoice."""
     invoice_at: NotRequired[Nullable[datetime]]
     r"""When to collect this item into an invoice. Defaults to now. Ignored when invoiceId is provided."""
     period_start: NotRequired[Nullable[datetime]]
-    r"""Start of the billing period for display purposes. Defaults to now."""
+    r"""Start of the billing period for display purposes. Defaults to now; with invoiceId, to now kept inside the invoice's period. If that default is after the periodEnd you send, it is periodEnd."""
     period_end: NotRequired[Nullable[datetime]]
-    r"""End of the billing period for display purposes. Defaults to now."""
+    r"""End of the billing period for display purposes. Defaults to now; with invoiceId, to now kept inside the invoice's period. If that default is before the periodStart you send, it is periodStart."""
     idempotency_key: NotRequired[Nullable[str]]
     r"""Optional caller-provided idempotency key. Auto-generated if not provided."""
     item_id: NotRequired[Nullable[str]]
@@ -73,7 +73,7 @@ class CreateManualLineItemRequest(BaseModel):
     r"""A customer of your merchant, for a line that belongs to the customer only, with no subscription. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided."""
 
     invoice_id: Annotated[Optional[str], pydantic.Field(alias="invoiceId")] = None
-    r"""The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409."""
+    r"""The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE, CLOSING or DRAFT; any other status is refused with 409. A DRAFT goes back to CLOSED and is calculated again with the line, so its totals and estimated tax include the line before it can be approved. Without periodStart and periodEnd, the line is dated now, kept inside the invoice's period."""
 
     description: OptionalNullable[str] = UNSET
     r"""Optional longer description shown on the invoice."""
@@ -86,12 +86,12 @@ class CreateManualLineItemRequest(BaseModel):
     period_start: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="periodStart")
     ] = UNSET
-    r"""Start of the billing period for display purposes. Defaults to now."""
+    r"""Start of the billing period for display purposes. Defaults to now; with invoiceId, to now kept inside the invoice's period. If that default is after the periodEnd you send, it is periodEnd."""
 
     period_end: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="periodEnd")
     ] = UNSET
-    r"""End of the billing period for display purposes. Defaults to now."""
+    r"""End of the billing period for display purposes. Defaults to now; with invoiceId, to now kept inside the invoice's period. If that default is before the periodStart you send, it is periodStart."""
 
     idempotency_key: Annotated[
         OptionalNullable[str], pydantic.Field(alias="idempotencyKey")

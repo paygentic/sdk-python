@@ -18,6 +18,7 @@ class Items(BaseSDK):
         merchant_id: str,
         name: str,
         catalog_id: Optional[str] = None,
+        renewal: OptionalNullable[models.CreateItemRenewal] = UNSET,
         metadata: Optional[Dict[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -29,6 +30,7 @@ class Items(BaseSDK):
         :param merchant_id: Unique identifier for an organization
         :param name: Canonical sellable name for the Item
         :param catalog_id: Unique identifier for a product
+        :param renewal: Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included.
         :param metadata: Optional key-value metadata
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -49,6 +51,7 @@ class Items(BaseSDK):
             merchant_id=merchant_id,
             name=name,
             catalog_id=catalog_id,
+            renewal=renewal,
             metadata=metadata,
         )
 
@@ -126,6 +129,7 @@ class Items(BaseSDK):
         merchant_id: str,
         name: str,
         catalog_id: Optional[str] = None,
+        renewal: OptionalNullable[models.CreateItemRenewal] = UNSET,
         metadata: Optional[Dict[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -137,6 +141,7 @@ class Items(BaseSDK):
         :param merchant_id: Unique identifier for an organization
         :param name: Canonical sellable name for the Item
         :param catalog_id: Unique identifier for a product
+        :param renewal: Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included.
         :param metadata: Optional key-value metadata
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -157,6 +162,7 @@ class Items(BaseSDK):
             merchant_id=merchant_id,
             name=name,
             catalog_id=catalog_id,
+            renewal=renewal,
             metadata=metadata,
         )
 
@@ -616,6 +622,7 @@ class Items(BaseSDK):
         id: str,
         name: Optional[str] = None,
         catalog_id: OptionalNullable[str] = UNSET,
+        renewal: OptionalNullable[models.UpdateItemRenewal] = UNSET,
         archived: Optional[bool] = None,
         metadata: Optional[Dict[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -628,6 +635,7 @@ class Items(BaseSDK):
         :param id: The unique identifier of the item
         :param name:
         :param catalog_id: The product this item belongs to.
+        :param renewal: Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included. Send null to clear it.
         :param archived: Set to true to retire this item from your catalog, or false to restore it. Archived items remain readable and continue to resolve on historical invoices. Archiving also releases this item's claim on its external codes: any reference it holds as primary becomes non-primary, freeing that (provider, externalId) for a replacement item while the reference stays attached so this item's own invoice lines keep resolving it. Restoring the item does not reclaim primary status. Archiving is rejected while live billableMetrics or fees are anchored to the item — re-tag or retire those charges first.
         :param metadata:
         :param retries: Override the default retry configuration for this method
@@ -650,6 +658,7 @@ class Items(BaseSDK):
             request_body=models.UpdateItemRequestBody(
                 name=name,
                 catalog_id=catalog_id,
+                renewal=renewal,
                 archived=archived,
                 metadata=metadata,
             ),
@@ -734,6 +743,7 @@ class Items(BaseSDK):
         id: str,
         name: Optional[str] = None,
         catalog_id: OptionalNullable[str] = UNSET,
+        renewal: OptionalNullable[models.UpdateItemRenewal] = UNSET,
         archived: Optional[bool] = None,
         metadata: Optional[Dict[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -746,6 +756,7 @@ class Items(BaseSDK):
         :param id: The unique identifier of the item
         :param name:
         :param catalog_id: The product this item belongs to.
+        :param renewal: Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included. Send null to clear it.
         :param archived: Set to true to retire this item from your catalog, or false to restore it. Archived items remain readable and continue to resolve on historical invoices. Archiving also releases this item's claim on its external codes: any reference it holds as primary becomes non-primary, freeing that (provider, externalId) for a replacement item while the reference stays attached so this item's own invoice lines keep resolving it. Restoring the item does not reclaim primary status. Archiving is rejected while live billableMetrics or fees are anchored to the item — re-tag or retire those charges first.
         :param metadata:
         :param retries: Override the default retry configuration for this method
@@ -768,6 +779,7 @@ class Items(BaseSDK):
             request_body=models.UpdateItemRequestBody(
                 name=name,
                 catalog_id=catalog_id,
+                renewal=renewal,
                 archived=archived,
                 metadata=metadata,
             ),

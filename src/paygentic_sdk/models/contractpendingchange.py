@@ -7,8 +7,8 @@ from datetime import datetime
 from paygentic_sdk.types import BaseModel, Nullable, UNSET_SENTINEL
 import pydantic
 from pydantic import model_serializer
-from typing import List
-from typing_extensions import Annotated, TypedDict
+from typing import List, Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class ContractPendingChangeTypedDict(TypedDict):
@@ -20,7 +20,7 @@ class ContractPendingChangeTypedDict(TypedDict):
     billing_anchor: Nullable[datetime]
     r"""The date the contract's billing cycles are counted from."""
     billing_starts_at: Nullable[datetime]
-    r"""The date billing starts, when it is not the contract start."""
+    r"""The date billing starts, when it is not the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
     uplift_percent: Nullable[str]
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
     note: Nullable[str]
@@ -35,6 +35,8 @@ class ContractPendingChangeTypedDict(TypedDict):
     updated_at: datetime
     r"""When this version last changed. Send it back as `basedOnUpdatedAt` to edit it."""
     created_by_principal_id: Nullable[str]
+    auto_renewal: NotRequired[str]
+    r"""The term of each renewal: `off`, or an ISO 8601 duration such as `P1Y`."""
 
 
 class ContractPendingChange(BaseModel):
@@ -52,7 +54,7 @@ class ContractPendingChange(BaseModel):
     billing_starts_at: Annotated[
         Nullable[datetime], pydantic.Field(alias="billingStartsAt")
     ]
-    r"""The date billing starts, when it is not the contract start."""
+    r"""The date billing starts, when it is not the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
 
     uplift_percent: Annotated[Nullable[str], pydantic.Field(alias="upliftPercent")]
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
@@ -82,17 +84,41 @@ class ContractPendingChange(BaseModel):
         Nullable[str], pydantic.Field(alias="createdByPrincipalId")
     ]
 
+    auto_renewal: Annotated[Optional[str], pydantic.Field(alias="autoRenewal")] = None
+    r"""The term of each renewal: `off`, or an ISO 8601 duration such as `P1Y`."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
+        optional_fields = set(["autoRenewal"])
+        nullable_fields = set(
+            [
+                "billingAnchor",
+                "billingStartsAt",
+                "upliftPercent",
+                "note",
+                "terminatedAt",
+                "terminationReason",
+                "createdByPrincipalId",
+            ]
+        )
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
             k = f.alias or n
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m
 

@@ -24,7 +24,7 @@ class CreateCreditPoolGrantRequestBodyTypedDict(TypedDict):
     expires_at: NotRequired[datetime]
     r"""When the block expires (per-block expiry)."""
     idempotency_key: NotRequired[str]
-    r"""Idempotency key; a repeat with the same key returns the existing grant."""
+    r"""Idempotency key; a repeat with the same key returns the existing grant. Keys starting with `sub-refill:` or `sub-activate:` are reserved for Paygentic and are refused with a 400."""
 
 
 class CreateCreditPoolGrantRequestBody(BaseModel):
@@ -55,7 +55,7 @@ class CreateCreditPoolGrantRequestBody(BaseModel):
     idempotency_key: Annotated[
         Optional[str], pydantic.Field(alias="idempotencyKey")
     ] = None
-    r"""Idempotency key; a repeat with the same key returns the existing grant."""
+    r"""Idempotency key; a repeat with the same key returns the existing grant. Keys starting with `sub-refill:` or `sub-activate:` are reserved for Paygentic and are refused with a 400."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

@@ -29,9 +29,11 @@ class Contracts(BaseSDK):
         lines: Union[
             List[models.ContractCreateLine], List[models.ContractCreateLineTypedDict]
         ],
+        renewal_of: Optional[str] = None,
         billing_anchor: OptionalNullable[datetime] = UNSET,
         billing_starts_at: OptionalNullable[datetime] = UNSET,
         uplift_percent: OptionalNullable[str] = UNSET,
+        auto_renewal: Optional[str] = None,
         note: OptionalNullable[str] = UNSET,
         external_reference: Optional[
             Union[
@@ -63,9 +65,11 @@ class Contracts(BaseSDK):
         :param bank_transfer_only: Pay the invoices by bank transfer only.
         :param auto_approve: Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected.
         :param lines: The contract's lines. Every entry is a new line.
+        :param renewal_of: Unique identifier for a contract.
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
-        :param billing_starts_at: The date billing starts. Null: the contract start.
+        :param billing_starts_at: The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
         :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
+        :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`.
         :param note:
         :param external_reference: The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing.
         :param retries: Override the default retry configuration for this method
@@ -86,12 +90,14 @@ class Contracts(BaseSDK):
         request = models.ContractCreate(
             customer_id=customer_id,
             currency=currency,
+            renewal_of=renewal_of,
             name=name,
             contract_start=contract_start,
             contract_end=contract_end,
             billing_anchor=billing_anchor,
             billing_starts_at=billing_starts_at,
             uplift_percent=uplift_percent,
+            auto_renewal=auto_renewal,
             note=note,
             auto_charge=auto_charge,
             bank_transfer_only=bank_transfer_only,
@@ -190,9 +196,11 @@ class Contracts(BaseSDK):
         lines: Union[
             List[models.ContractCreateLine], List[models.ContractCreateLineTypedDict]
         ],
+        renewal_of: Optional[str] = None,
         billing_anchor: OptionalNullable[datetime] = UNSET,
         billing_starts_at: OptionalNullable[datetime] = UNSET,
         uplift_percent: OptionalNullable[str] = UNSET,
+        auto_renewal: Optional[str] = None,
         note: OptionalNullable[str] = UNSET,
         external_reference: Optional[
             Union[
@@ -224,9 +232,11 @@ class Contracts(BaseSDK):
         :param bank_transfer_only: Pay the invoices by bank transfer only.
         :param auto_approve: Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected.
         :param lines: The contract's lines. Every entry is a new line.
+        :param renewal_of: Unique identifier for a contract.
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
-        :param billing_starts_at: The date billing starts. Null: the contract start.
+        :param billing_starts_at: The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
         :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
+        :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`.
         :param note:
         :param external_reference: The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing.
         :param retries: Override the default retry configuration for this method
@@ -247,12 +257,14 @@ class Contracts(BaseSDK):
         request = models.ContractCreate(
             customer_id=customer_id,
             currency=currency,
+            renewal_of=renewal_of,
             name=name,
             contract_start=contract_start,
             contract_end=contract_end,
             billing_anchor=billing_anchor,
             billing_starts_at=billing_starts_at,
             uplift_percent=uplift_percent,
+            auto_renewal=auto_renewal,
             note=note,
             auto_charge=auto_charge,
             bank_transfer_only=bank_transfer_only,
@@ -737,12 +749,14 @@ class Contracts(BaseSDK):
         id: str,
         customer_id: Optional[str] = None,
         currency: Optional[str] = None,
+        renewal_of: OptionalNullable[str] = UNSET,
         name: Optional[str] = None,
         contract_start: Optional[datetime] = None,
         contract_end: Optional[datetime] = None,
         billing_anchor: OptionalNullable[datetime] = UNSET,
         billing_starts_at: OptionalNullable[datetime] = UNSET,
         uplift_percent: OptionalNullable[str] = UNSET,
+        auto_renewal: Optional[str] = None,
         note: OptionalNullable[str] = UNSET,
         auto_charge: Optional[bool] = None,
         bank_transfer_only: Optional[bool] = None,
@@ -767,7 +781,7 @@ class Contracts(BaseSDK):
 
         Edits the draft while the contract was never approved. Once it is approved, the first PATCH opens a pending change as a copy of the version in force with the fields sent applied, and later PATCHes edit that change. The version in force does not change until the pending change is approved.
 
-        Send `basedOnUpdatedAt` with the `updatedAt` you read, to edit a draft or a pending change. Without it, a contract that has one answers 409 `CONTRACT_PENDING_CHANGE_EXISTS`. A draft that changed since you read it answers 409 `CONTRACT_CHANGED`. A rejected contract answers 409 `CONTRACT_NOT_PENDING`.
+        Send `basedOnUpdatedAt` with the `updatedAt` you read, to edit a draft or a pending change. Without it, a contract that has one answers 409 `CONTRACT_PENDING_CHANGE_EXISTS`. A draft that changed since you read it answers 409 `CONTRACT_CHANGED`. A rejected contract answers 409 `CONTRACT_NOT_PENDING`. With `autoApprove.contract: true`, a change whose end runs past the start of the contract's renewal answers 409 `CONTRACT_RENEWED`, naming the renewal in `details.renewedBy`, and nothing is written.
 
         When you send `lines`, they are the complete set. A line you leave out is removed. Without `lines`, the lines stay as they are. The customer and the currency cannot change: send the same value or leave them out, else the response is 400 `CONTRACT_FIELD_FIXED`.
 
@@ -776,12 +790,14 @@ class Contracts(BaseSDK):
         :param id: The contract ID.
         :param customer_id: Unique identifier for a customer
         :param currency:
+        :param renewal_of: Fixed at create: a value other than the contract's own is refused.
         :param name:
         :param contract_start:
         :param contract_end:
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
-        :param billing_starts_at: The date billing starts. Null: the contract start.
+        :param billing_starts_at: The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
         :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
+        :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
         :param bank_transfer_only: Pay the invoices by bank transfer only.
@@ -810,12 +826,14 @@ class Contracts(BaseSDK):
             contract_update=models.ContractUpdate(
                 customer_id=customer_id,
                 currency=currency,
+                renewal_of=renewal_of,
                 name=name,
                 contract_start=contract_start,
                 contract_end=contract_end,
                 billing_anchor=billing_anchor,
                 billing_starts_at=billing_starts_at,
                 uplift_percent=uplift_percent,
+                auto_renewal=auto_renewal,
                 note=note,
                 auto_charge=auto_charge,
                 bank_transfer_only=bank_transfer_only,
@@ -907,12 +925,14 @@ class Contracts(BaseSDK):
         id: str,
         customer_id: Optional[str] = None,
         currency: Optional[str] = None,
+        renewal_of: OptionalNullable[str] = UNSET,
         name: Optional[str] = None,
         contract_start: Optional[datetime] = None,
         contract_end: Optional[datetime] = None,
         billing_anchor: OptionalNullable[datetime] = UNSET,
         billing_starts_at: OptionalNullable[datetime] = UNSET,
         uplift_percent: OptionalNullable[str] = UNSET,
+        auto_renewal: Optional[str] = None,
         note: OptionalNullable[str] = UNSET,
         auto_charge: Optional[bool] = None,
         bank_transfer_only: Optional[bool] = None,
@@ -937,7 +957,7 @@ class Contracts(BaseSDK):
 
         Edits the draft while the contract was never approved. Once it is approved, the first PATCH opens a pending change as a copy of the version in force with the fields sent applied, and later PATCHes edit that change. The version in force does not change until the pending change is approved.
 
-        Send `basedOnUpdatedAt` with the `updatedAt` you read, to edit a draft or a pending change. Without it, a contract that has one answers 409 `CONTRACT_PENDING_CHANGE_EXISTS`. A draft that changed since you read it answers 409 `CONTRACT_CHANGED`. A rejected contract answers 409 `CONTRACT_NOT_PENDING`.
+        Send `basedOnUpdatedAt` with the `updatedAt` you read, to edit a draft or a pending change. Without it, a contract that has one answers 409 `CONTRACT_PENDING_CHANGE_EXISTS`. A draft that changed since you read it answers 409 `CONTRACT_CHANGED`. A rejected contract answers 409 `CONTRACT_NOT_PENDING`. With `autoApprove.contract: true`, a change whose end runs past the start of the contract's renewal answers 409 `CONTRACT_RENEWED`, naming the renewal in `details.renewedBy`, and nothing is written.
 
         When you send `lines`, they are the complete set. A line you leave out is removed. Without `lines`, the lines stay as they are. The customer and the currency cannot change: send the same value or leave them out, else the response is 400 `CONTRACT_FIELD_FIXED`.
 
@@ -946,12 +966,14 @@ class Contracts(BaseSDK):
         :param id: The contract ID.
         :param customer_id: Unique identifier for a customer
         :param currency:
+        :param renewal_of: Fixed at create: a value other than the contract's own is refused.
         :param name:
         :param contract_start:
         :param contract_end:
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
-        :param billing_starts_at: The date billing starts. Null: the contract start.
+        :param billing_starts_at: The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
         :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
+        :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
         :param bank_transfer_only: Pay the invoices by bank transfer only.
@@ -980,12 +1002,14 @@ class Contracts(BaseSDK):
             contract_update=models.ContractUpdate(
                 customer_id=customer_id,
                 currency=currency,
+                renewal_of=renewal_of,
                 name=name,
                 contract_start=contract_start,
                 contract_end=contract_end,
                 billing_anchor=billing_anchor,
                 billing_starts_at=billing_starts_at,
                 uplift_percent=uplift_percent,
+                auto_renewal=auto_renewal,
                 note=note,
                 auto_charge=auto_charge,
                 bank_transfer_only=bank_transfer_only,
@@ -1088,9 +1112,9 @@ class Contracts(BaseSDK):
 
         Approves or rejects the draft of a contract that was never approved, or the change that waits beside an approved contract. Needs the `contracts:approve` permission, whoever wrote the contract. Send the `updatedAt` of the version you read as `basedOnUpdatedAt`.
 
-        `approve` writes every line item of the whole term in one transaction, and the contract becomes the version in force with the approver and the time recorded. The approval time is read from the customer's test clock when it has one. Approving a change to a contract that is already approved writes every line again from its first window not on an invoice that has reached `DRAFT`: line items on a `CLOSING` or `CLOSED` invoice that has no invoice number yet come off it, and line items on an invoice that has a number, or on a `DRAFT` or later invoice, do not change. It answers 409 `CONTRACT_INVOICE_CALCULATING` and changes nothing when a line item it would change is on an invoice being calculated; retry the approval a moment later. `reject` ends a draft as `rejected`, or discards a pending change and leaves the version in force as it was.
+        `approve` writes every line item of the whole term in one transaction, and the contract becomes the version in force with the approver and the time recorded. The approval time is read from the customer's test clock when it has one. Approving a change to a contract that is already approved writes every line again from its first window not yet billed: line items on a `CLOSING` or `CLOSED` invoice come off it, and line items on an invoice past `DRAFT` do not change. A `DRAFT` invoice that the change would bill differently is cancelled, and all its lines go back to be invoiced again with the changed ones on the next collection; a `DRAFT` the change bills the same is left as it is. It answers 409 `CONTRACT_INVOICE_CALCULATING` and changes nothing when a line item it would change is on an invoice being calculated; retry the approval a moment later. `reject` ends a draft as `rejected`, or discards a pending change and leaves the version in force as it was.
 
-        409 carries a `code`. `CONTRACT_NOT_PENDING`: nothing waits for a decision, because the contract was decided or rejected. `CONTRACT_CHANGED`: the version changed after you read it. `CONTRACT_INVALID`: the content has validation errors, listed in `details.errors`. Each 409 leaves the contract as it was.
+        409 carries a `code`. `CONTRACT_NOT_PENDING`: nothing waits for a decision, because the contract was decided or rejected. `CONTRACT_CHANGED`: the version changed after you read it. `CONTRACT_INVALID`: the content has validation errors, listed in `details.errors`. `CONTRACT_RENEWED`: the contract has a renewal, named in `details.renewedBy`, and the change's end (`contractEnd`, or an earlier `terminatedAt`) runs past the renewal's start; reject the renewal, or terminate it at its start, first. Each 409 leaves the contract as it was.
 
         :param id: The contract ID.
         :param decision: `approve` generates the line items and makes the version the one in force. `reject` rejects a draft, or discards a pending change.
@@ -1209,9 +1233,9 @@ class Contracts(BaseSDK):
 
         Approves or rejects the draft of a contract that was never approved, or the change that waits beside an approved contract. Needs the `contracts:approve` permission, whoever wrote the contract. Send the `updatedAt` of the version you read as `basedOnUpdatedAt`.
 
-        `approve` writes every line item of the whole term in one transaction, and the contract becomes the version in force with the approver and the time recorded. The approval time is read from the customer's test clock when it has one. Approving a change to a contract that is already approved writes every line again from its first window not on an invoice that has reached `DRAFT`: line items on a `CLOSING` or `CLOSED` invoice that has no invoice number yet come off it, and line items on an invoice that has a number, or on a `DRAFT` or later invoice, do not change. It answers 409 `CONTRACT_INVOICE_CALCULATING` and changes nothing when a line item it would change is on an invoice being calculated; retry the approval a moment later. `reject` ends a draft as `rejected`, or discards a pending change and leaves the version in force as it was.
+        `approve` writes every line item of the whole term in one transaction, and the contract becomes the version in force with the approver and the time recorded. The approval time is read from the customer's test clock when it has one. Approving a change to a contract that is already approved writes every line again from its first window not yet billed: line items on a `CLOSING` or `CLOSED` invoice come off it, and line items on an invoice past `DRAFT` do not change. A `DRAFT` invoice that the change would bill differently is cancelled, and all its lines go back to be invoiced again with the changed ones on the next collection; a `DRAFT` the change bills the same is left as it is. It answers 409 `CONTRACT_INVOICE_CALCULATING` and changes nothing when a line item it would change is on an invoice being calculated; retry the approval a moment later. `reject` ends a draft as `rejected`, or discards a pending change and leaves the version in force as it was.
 
-        409 carries a `code`. `CONTRACT_NOT_PENDING`: nothing waits for a decision, because the contract was decided or rejected. `CONTRACT_CHANGED`: the version changed after you read it. `CONTRACT_INVALID`: the content has validation errors, listed in `details.errors`. Each 409 leaves the contract as it was.
+        409 carries a `code`. `CONTRACT_NOT_PENDING`: nothing waits for a decision, because the contract was decided or rejected. `CONTRACT_CHANGED`: the version changed after you read it. `CONTRACT_INVALID`: the content has validation errors, listed in `details.errors`. `CONTRACT_RENEWED`: the contract has a renewal, named in `details.renewedBy`, and the change's end (`contractEnd`, or an earlier `terminatedAt`) runs past the renewal's start; reject the renewal, or terminate it at its start, first. Each 409 leaves the contract as it was.
 
         :param id: The contract ID.
         :param decision: `approve` generates the line items and makes the version the one in force. `reject` rejects a draft, or discards a pending change.
@@ -1326,7 +1350,7 @@ class Contracts(BaseSDK):
     ) -> models.GetContractProjectedResponse:
         r"""Projected invoices
 
-        Returns the invoices the contract would produce, grouped as the invoice collector groups them, and writes nothing. It reads the pending change when one waits for approval and the contract in force otherwise. From a line's next billing moment a pending change shows its new amounts; before it, the amounts of the contract in force. An invoice is one customer, currency, `autoCharge`, `bankTransferOnly`, `autoApprove.invoices`, invoice date and charge date, so a renewal invoiced early is apart from usage charged on the same day. The dates read on the customer's clock: an invoice date that has passed is shown as now. A metered line shows its rate in `unitPrice` and has no `quantity` or `subtotal` until the usage is measured. `paymentTermDays` is the larger of the customer's term (else the merchant's) and the days from the invoice date to the charge date. A rejected contract has no invoices. A draft with content no invoice can be generated from answers 400 `CONTRACT_LINE_NOT_PROJECTABLE`.
+        Returns the invoices the contract would produce, grouped as the invoice collector groups them, and writes nothing. It reads the pending change when one waits for approval and the contract in force otherwise. From a line's next billing moment a pending change shows its new amounts; before it, the amounts of the contract in force. A window already on an invoice, whatever its status, is not listed: the contract's invoices show it. When approving the pending change would take a window off its invoice (a draft, or an invoice not yet a draft), its replacement is listed, and so is every other fee or usage window of the contract on a draft that approval cancels. An invoice is one customer, currency, `autoCharge`, `bankTransferOnly`, `autoApprove.invoices`, invoice date and charge date, so a renewal invoiced early is apart from usage charged on the same day. The dates read on the customer's clock: an invoice date that has passed is shown as now. A metered line shows its rate in `unitPrice` and has no `quantity` or `subtotal` until the usage is measured. `paymentTermDays` is the larger of the customer's term (else the merchant's) and the days from the invoice date to the charge date. A rejected contract has no invoices. A draft with content no invoice can be generated from answers 400 `CONTRACT_LINE_NOT_PROJECTABLE`.
 
         :param id: The contract ID.
         :param limit: Number of invoices to return.
@@ -1432,7 +1456,7 @@ class Contracts(BaseSDK):
     ) -> models.GetContractProjectedResponse:
         r"""Projected invoices
 
-        Returns the invoices the contract would produce, grouped as the invoice collector groups them, and writes nothing. It reads the pending change when one waits for approval and the contract in force otherwise. From a line's next billing moment a pending change shows its new amounts; before it, the amounts of the contract in force. An invoice is one customer, currency, `autoCharge`, `bankTransferOnly`, `autoApprove.invoices`, invoice date and charge date, so a renewal invoiced early is apart from usage charged on the same day. The dates read on the customer's clock: an invoice date that has passed is shown as now. A metered line shows its rate in `unitPrice` and has no `quantity` or `subtotal` until the usage is measured. `paymentTermDays` is the larger of the customer's term (else the merchant's) and the days from the invoice date to the charge date. A rejected contract has no invoices. A draft with content no invoice can be generated from answers 400 `CONTRACT_LINE_NOT_PROJECTABLE`.
+        Returns the invoices the contract would produce, grouped as the invoice collector groups them, and writes nothing. It reads the pending change when one waits for approval and the contract in force otherwise. From a line's next billing moment a pending change shows its new amounts; before it, the amounts of the contract in force. A window already on an invoice, whatever its status, is not listed: the contract's invoices show it. When approving the pending change would take a window off its invoice (a draft, or an invoice not yet a draft), its replacement is listed, and so is every other fee or usage window of the contract on a draft that approval cancels. An invoice is one customer, currency, `autoCharge`, `bankTransferOnly`, `autoApprove.invoices`, invoice date and charge date, so a renewal invoiced early is apart from usage charged on the same day. The dates read on the customer's clock: an invoice date that has passed is shown as now. A metered line shows its rate in `unitPrice` and has no `quantity` or `subtotal` until the usage is measured. `paymentTermDays` is the larger of the customer's term (else the merchant's) and the days from the invoice date to the charge date. A rejected contract has no invoices. A draft with content no invoice can be generated from answers 400 `CONTRACT_LINE_NOT_PROJECTABLE`.
 
         :param id: The contract ID.
         :param limit: Number of invoices to return.
