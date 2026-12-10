@@ -315,7 +315,7 @@ class SubscriptionTypedDict(TypedDict):
     billing_starts_at: Nullable[datetime]
     r"""The billing start: a charge is billed only if it falls due at or after this moment. Fixed at creation and never changed. It is `startedAt`, unless the start was backdated with `elapsedPeriodBilling` of `none`, in which case it is the moment of creation."""
     billing_anchor: datetime
-    r"""The instant the subscription's billing periods are anchored on: its billing anchor, else its start. Every recurring period boundary is this instant plus a whole number of cadences."""
+    r"""The instant the subscription's billing periods are anchored on: its billing anchor, else its start. Every recurring period boundary is a whole number of cadences from the anchor it resolved from, so an anchor on the 29th to the 31st falls on the last day of a shorter month and returns to its day in the next month that has it. This is the resolved instant, which can sit on a clamped day: a client that steps from it by whole cadences can land on different period ends than the invoices do. Invoice period ends are authoritative."""
     billing_cadence: str
     r"""The ISO-8601 duration the subscription's billing periods step by where no price sets its own: the subscription's cadence, else its plan's."""
     status: SubscriptionStatusEnum
@@ -397,7 +397,7 @@ class Subscription(BaseModel):
     r"""The billing start: a charge is billed only if it falls due at or after this moment. Fixed at creation and never changed. It is `startedAt`, unless the start was backdated with `elapsedPeriodBilling` of `none`, in which case it is the moment of creation."""
 
     billing_anchor: Annotated[datetime, pydantic.Field(alias="billingAnchor")]
-    r"""The instant the subscription's billing periods are anchored on: its billing anchor, else its start. Every recurring period boundary is this instant plus a whole number of cadences."""
+    r"""The instant the subscription's billing periods are anchored on: its billing anchor, else its start. Every recurring period boundary is a whole number of cadences from the anchor it resolved from, so an anchor on the 29th to the 31st falls on the last day of a shorter month and returns to its day in the next month that has it. This is the resolved instant, which can sit on a clamped day: a client that steps from it by whole cadences can land on different period ends than the invoices do. Invoice period ends are authoritative."""
 
     billing_cadence: Annotated[str, pydantic.Field(alias="billingCadence")]
     r"""The ISO-8601 duration the subscription's billing periods step by where no price sets its own: the subscription's cadence, else its plan's."""

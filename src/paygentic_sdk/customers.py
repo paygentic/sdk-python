@@ -247,6 +247,7 @@ class Customers(BaseSDK):
         external_id: Optional[str] = None,
         tax_rates: Optional[Dict[str, float]] = None,
         payment_term_days: Optional[int] = None,
+        invoice_payment_details: Optional[str] = None,
         test_clock_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -264,6 +265,7 @@ class Customers(BaseSDK):
         :param external_id: Merchant-defined identifier for this customer in their own system.
         :param tax_rates: An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
         :param payment_term_days: Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`.
+        :param invoice_payment_details: How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled (no active Stripe or Airwallex account), such as account name, IBAN, BIC and a reference instruction. Free text; line breaks are kept. Replaces the merchant's payment details on this customer's invoices; without it the merchant's apply. Fixed on each invoice when it is issued. Setting it needs the `merchants:write` permission, as the merchant's own payment details do.
         :param test_clock_id: A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -290,6 +292,7 @@ class Customers(BaseSDK):
             external_id=external_id,
             tax_rates=tax_rates,
             payment_term_days=payment_term_days,
+            invoice_payment_details=invoice_payment_details,
             test_clock_id=test_clock_id,
         )
 
@@ -375,6 +378,7 @@ class Customers(BaseSDK):
         external_id: Optional[str] = None,
         tax_rates: Optional[Dict[str, float]] = None,
         payment_term_days: Optional[int] = None,
+        invoice_payment_details: Optional[str] = None,
         test_clock_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -392,6 +396,7 @@ class Customers(BaseSDK):
         :param external_id: Merchant-defined identifier for this customer in their own system.
         :param tax_rates: An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
         :param payment_term_days: Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`.
+        :param invoice_payment_details: How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled (no active Stripe or Airwallex account), such as account name, IBAN, BIC and a reference instruction. Free text; line breaks are kept. Replaces the merchant's payment details on this customer's invoices; without it the merchant's apply. Fixed on each invoice when it is issued. Setting it needs the `merchants:write` permission, as the merchant's own payment details do.
         :param test_clock_id: A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -418,6 +423,7 @@ class Customers(BaseSDK):
             external_id=external_id,
             tax_rates=tax_rates,
             payment_term_days=payment_term_days,
+            invoice_payment_details=invoice_payment_details,
             test_clock_id=test_clock_id,
         )
 
@@ -880,6 +886,7 @@ class Customers(BaseSDK):
         tax_id: OptionalNullable[str] = UNSET,
         external_id: OptionalNullable[str] = UNSET,
         payment_term_days: OptionalNullable[int] = UNSET,
+        invoice_payment_details: OptionalNullable[str] = UNSET,
         test_clock_id: OptionalNullable[str] = UNSET,
         tax_rates: Optional[Union[models.TaxRates, models.TaxRatesTypedDict]] = None,
         notification_settings: Optional[
@@ -899,6 +906,7 @@ class Customers(BaseSDK):
         :param tax_id: Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier.
         :param external_id: Merchant-defined identifier for this customer in their own system. Set to null to clear.
         :param payment_term_days: Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with.
+        :param invoice_payment_details: How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled (no active Stripe or Airwallex account). Free text; line breaks are kept. Replaces the merchant's payment details on this customer's invoices. Set to null or an empty string to fall back to the merchant's: where the merchant has none, clearing it answers 400 `PAYMENT_DETAILS_IN_USE_BY_BANK_TRANSFER` while this customer has a bank-transfer-only subscription that is active or awaiting payment, or a bank-transfer-only contract that is a draft, scheduled or active. An invoice already issued keeps the text it was issued with. Setting or clearing it needs the `merchants:write` permission, as the merchant's own payment details do.
         :param test_clock_id: A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock.
         :param tax_rates:
         :param notification_settings: Notification preferences for this customer. Only provided fields are updated.
@@ -923,6 +931,7 @@ class Customers(BaseSDK):
                 tax_id=tax_id,
                 external_id=external_id,
                 payment_term_days=payment_term_days,
+                invoice_payment_details=invoice_payment_details,
                 test_clock_id=test_clock_id,
                 tax_rates=tax_rates,
                 notification_settings=utils.get_pydantic_model(
@@ -1013,6 +1022,7 @@ class Customers(BaseSDK):
         tax_id: OptionalNullable[str] = UNSET,
         external_id: OptionalNullable[str] = UNSET,
         payment_term_days: OptionalNullable[int] = UNSET,
+        invoice_payment_details: OptionalNullable[str] = UNSET,
         test_clock_id: OptionalNullable[str] = UNSET,
         tax_rates: Optional[Union[models.TaxRates, models.TaxRatesTypedDict]] = None,
         notification_settings: Optional[
@@ -1032,6 +1042,7 @@ class Customers(BaseSDK):
         :param tax_id: Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier.
         :param external_id: Merchant-defined identifier for this customer in their own system. Set to null to clear.
         :param payment_term_days: Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with.
+        :param invoice_payment_details: How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled (no active Stripe or Airwallex account). Free text; line breaks are kept. Replaces the merchant's payment details on this customer's invoices. Set to null or an empty string to fall back to the merchant's: where the merchant has none, clearing it answers 400 `PAYMENT_DETAILS_IN_USE_BY_BANK_TRANSFER` while this customer has a bank-transfer-only subscription that is active or awaiting payment, or a bank-transfer-only contract that is a draft, scheduled or active. An invoice already issued keeps the text it was issued with. Setting or clearing it needs the `merchants:write` permission, as the merchant's own payment details do.
         :param test_clock_id: A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock.
         :param tax_rates:
         :param notification_settings: Notification preferences for this customer. Only provided fields are updated.
@@ -1056,6 +1067,7 @@ class Customers(BaseSDK):
                 tax_id=tax_id,
                 external_id=external_id,
                 payment_term_days=payment_term_days,
+                invoice_payment_details=invoice_payment_details,
                 test_clock_id=test_clock_id,
                 tax_rates=tax_rates,
                 notification_settings=utils.get_pydantic_model(

@@ -91,6 +91,8 @@ class CustomerTypedDict(TypedDict):
     r"""Merchant-defined identifier for this customer in their own system."""
     payment_term_days: NotRequired[int]
     r"""Payment term in days of this customer's invoices that belong to the customer rather than to a subscription, and of subscriptions started for it without their own term. Absent when the customer takes the merchant's `defaultPaymentTermDays`."""
+    invoice_payment_details: NotRequired[str]
+    r"""How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled, in place of the merchant's payment details. Absent when the customer takes the merchant's."""
     test_clock_id: NotRequired[str]
     r"""The test clock of this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock."""
     tax_rates: NotRequired[Dict[str, float]]
@@ -132,6 +134,11 @@ class Customer(BaseModel):
     ] = None
     r"""Payment term in days of this customer's invoices that belong to the customer rather than to a subscription, and of subscriptions started for it without their own term. Absent when the customer takes the merchant's `defaultPaymentTermDays`."""
 
+    invoice_payment_details: Annotated[
+        Optional[str], pydantic.Field(alias="invoicePaymentDetails")
+    ] = None
+    r"""How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled, in place of the merchant's payment details. Absent when the customer takes the merchant's."""
+
     test_clock_id: Annotated[Optional[str], pydantic.Field(alias="testClockId")] = None
     r"""The test clock of this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock."""
 
@@ -153,6 +160,7 @@ class Customer(BaseModel):
                 "taxId",
                 "externalId",
                 "paymentTermDays",
+                "invoicePaymentDetails",
                 "testClockId",
                 "taxRates",
                 "notificationSettings",

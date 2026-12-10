@@ -15,13 +15,13 @@ from typing_extensions import NotRequired, TypedDict
 
 class CreateOrderApprovalRequestTypedDict(TypedDict):
     requester: NotRequired[str]
-    r"""Optional. The maker submitting the order. Derived from the authenticated principal; only a platform key may set it explicitly."""
+    r"""Deprecated and ignored. The maker is always the authenticated caller; a supplied value never names another user."""
     note: NotRequired[Nullable[str]]
 
 
 class CreateOrderApprovalRequest(BaseModel):
     requester: Optional[str] = None
-    r"""Optional. The maker submitting the order. Derived from the authenticated principal; only a platform key may set it explicitly."""
+    r"""Deprecated and ignored. The maker is always the authenticated caller; a supplied value never names another user."""
 
     note: OptionalNullable[str] = UNSET
 

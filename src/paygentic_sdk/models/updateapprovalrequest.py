@@ -27,7 +27,7 @@ class UpdateApprovalRequestTypedDict(TypedDict):
     r"""approved/rejected: reviewer decision (maker-checker enforced). cancelled: recall a pending approval or reopen an approved one."""
     note: NotRequired[Nullable[str]]
     actor_id: NotRequired[str]
-    r"""Optional. The real user id performing the action. Used when the request is made via a platform-level key on behalf of a human user. Ignored when the caller is a non-platform API key."""
+    r"""Deprecated and ignored. The reviewer, or the requester of a cancel, is always the authenticated caller; a supplied value never names another user."""
 
 
 class UpdateApprovalRequest(BaseModel):
@@ -37,7 +37,7 @@ class UpdateApprovalRequest(BaseModel):
     note: OptionalNullable[str] = UNSET
 
     actor_id: Annotated[Optional[str], pydantic.Field(alias="actorId")] = None
-    r"""Optional. The real user id performing the action. Used when the request is made via a platform-level key on behalf of a human user. Ignored when the caller is a non-platform API key."""
+    r"""Deprecated and ignored. The reviewer, or the requester of a cancel, is always the authenticated caller; a supplied value never names another user."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

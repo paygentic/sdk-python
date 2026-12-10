@@ -47,7 +47,7 @@ class ContractCreateTypedDict(TypedDict):
     auto_charge: bool
     r"""Charge the invoices with the customer's stored payment method."""
     bank_transfer_only: bool
-    r"""Pay the invoices by bank transfer only."""
+    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`."""
     auto_approve: ContractAutoApproveTypedDict
     r"""Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected."""
     lines: List[ContractCreateLineTypedDict]
@@ -84,7 +84,7 @@ class ContractCreate(BaseModel):
     r"""Charge the invoices with the customer's stored payment method."""
 
     bank_transfer_only: Annotated[bool, pydantic.Field(alias="bankTransferOnly")]
-    r"""Pay the invoices by bank transfer only."""
+    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`."""
 
     auto_approve: Annotated[ContractAutoApprove, pydantic.Field(alias="autoApprove")]
     r"""Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected."""

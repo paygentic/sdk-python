@@ -39,7 +39,7 @@ class CreateApprovalRequestTypedDict(TypedDict):
     r"""Defaults to data_review."""
     note: NotRequired[Nullable[str]]
     actor_id: NotRequired[str]
-    r"""Optional. The real user id to record as the requester. Used when the request is made via a platform-level key on behalf of a human user (e.g. from the platform Next.js frontend). When supplied and the authenticated principal is 'platform', this value overrides the derived principal as the requester. Ignored when the caller is a non-platform API key."""
+    r"""Deprecated and ignored. The requester is always the authenticated caller; a supplied value never names another user."""
 
 
 class CreateApprovalRequest(BaseModel):
@@ -61,7 +61,7 @@ class CreateApprovalRequest(BaseModel):
     note: OptionalNullable[str] = UNSET
 
     actor_id: Annotated[Optional[str], pydantic.Field(alias="actorId")] = None
-    r"""Optional. The real user id to record as the requester. Used when the request is made via a platform-level key on behalf of a human user (e.g. from the platform Next.js frontend). When supplied and the authenticated principal is 'platform', this value overrides the derived principal as the requester. Ignored when the caller is a non-platform API key."""
+    r"""Deprecated and ignored. The requester is always the authenticated caller; a supplied value never names another user."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

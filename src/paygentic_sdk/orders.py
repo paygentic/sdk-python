@@ -1895,7 +1895,7 @@ class Orders(BaseSDK):
         Submit the order for maker-checker approval. Returns 409 if a pending approval already exists.
 
         :param order_id:
-        :param requester: Optional. The maker submitting the order. Derived from the authenticated principal; only a platform key may set it explicitly.
+        :param requester: Deprecated and ignored. The maker is always the authenticated caller; a supplied value never names another user.
         :param note:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1998,7 +1998,7 @@ class Orders(BaseSDK):
         Submit the order for maker-checker approval. Returns 409 if a pending approval already exists.
 
         :param order_id:
-        :param requester: Optional. The maker submitting the order. Derived from the authenticated principal; only a platform key may set it explicitly.
+        :param requester: Deprecated and ignored. The maker is always the authenticated caller; a supplied value never names another user.
         :param note:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method

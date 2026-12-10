@@ -62,7 +62,7 @@ class Contracts(BaseSDK):
         :param contract_start:
         :param contract_end:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
-        :param bank_transfer_only: Pay the invoices by bank transfer only.
+        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`.
         :param auto_approve: Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected.
         :param lines: The contract's lines. Every entry is a new line.
         :param renewal_of: Unique identifier for a contract.
@@ -229,7 +229,7 @@ class Contracts(BaseSDK):
         :param contract_start:
         :param contract_end:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
-        :param bank_transfer_only: Pay the invoices by bank transfer only.
+        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`.
         :param auto_approve: Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected.
         :param lines: The contract's lines. Every entry is a new line.
         :param renewal_of: Unique identifier for a contract.
@@ -800,7 +800,7 @@ class Contracts(BaseSDK):
         :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
-        :param bank_transfer_only: Pay the invoices by bank transfer only.
+        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
         :param terminated_at: End the contract early on this date.
         :param termination_reason:
         :param auto_approve:
@@ -976,7 +976,7 @@ class Contracts(BaseSDK):
         :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
-        :param bank_transfer_only: Pay the invoices by bank transfer only.
+        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
         :param terminated_at: End the contract early on this date.
         :param termination_reason:
         :param auto_approve:

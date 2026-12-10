@@ -35,7 +35,7 @@ class Approvals(BaseSDK):
         :param data_snapshot_hash: A precomputed hash of the resource state being approved. The resource-owning domain builds this snapshot; approvals stays decoupled from any specific resource shape.
         :param kind: Defaults to data_review.
         :param note:
-        :param actor_id: Optional. The real user id to record as the requester. Used when the request is made via a platform-level key on behalf of a human user (e.g. from the platform Next.js frontend). When supplied and the authenticated principal is 'platform', this value overrides the derived principal as the requester. Ignored when the caller is a non-platform API key.
+        :param actor_id: Deprecated and ignored. The requester is always the authenticated caller; a supplied value never names another user.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -154,7 +154,7 @@ class Approvals(BaseSDK):
         :param data_snapshot_hash: A precomputed hash of the resource state being approved. The resource-owning domain builds this snapshot; approvals stays decoupled from any specific resource shape.
         :param kind: Defaults to data_review.
         :param note:
-        :param actor_id: Optional. The real user id to record as the requester. Used when the request is made via a platform-level key on behalf of a human user (e.g. from the platform Next.js frontend). When supplied and the authenticated principal is 'platform', this value overrides the derived principal as the requester. Ignored when the caller is a non-platform API key.
+        :param actor_id: Deprecated and ignored. The requester is always the authenticated caller; a supplied value never names another user.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -649,7 +649,7 @@ class Approvals(BaseSDK):
         :param id:
         :param decision: approved/rejected: reviewer decision (maker-checker enforced). cancelled: recall a pending approval or reopen an approved one.
         :param note:
-        :param actor_id: Optional. The real user id performing the action. Used when the request is made via a platform-level key on behalf of a human user. Ignored when the caller is a non-platform API key.
+        :param actor_id: Deprecated and ignored. The reviewer, or the requester of a cancel, is always the authenticated caller; a supplied value never names another user.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -765,7 +765,7 @@ class Approvals(BaseSDK):
         :param id:
         :param decision: approved/rejected: reviewer decision (maker-checker enforced). cancelled: recall a pending approval or reopen an approved one.
         :param note:
-        :param actor_id: Optional. The real user id performing the action. Used when the request is made via a platform-level key on behalf of a human user. Ignored when the caller is a non-platform API key.
+        :param actor_id: Deprecated and ignored. The reviewer, or the requester of a cancel, is always the authenticated caller; a supplied value never names another user.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

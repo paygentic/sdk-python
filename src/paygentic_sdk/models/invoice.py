@@ -319,6 +319,8 @@ class InvoiceTypedDict(TypedDict):
     r"""When the invoice was issued, in its owner's effective time (test-clock time on the subscription's test clock, or for an invoice without one its customer's). Revenue and profitability windows count the invoice by this instant. Null until the invoice is issued."""
     due_at: NotRequired[Nullable[datetime]]
     r"""Payment due date: the issue date plus the invoice's payment term, at midnight UTC. Until the invoice is issued it is provisional and can still move; from issue it is fixed. Null only for invoices created before this field existed (no backfill)."""
+    invoice_payment_details: NotRequired[Nullable[str]]
+    r"""How to pay this invoice, as the invoice prints it in its \"How to pay\" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (no active Stripe or Airwallex account), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt."""
     payment_url: NotRequired[Nullable[str]]
     r"""Payment URL for completing payment (only present when status is ISSUED and unpaidAmount > 0)"""
     pdf_url: NotRequired[Nullable[str]]
@@ -453,6 +455,11 @@ class Invoice(BaseModel):
     due_at: Annotated[OptionalNullable[datetime], pydantic.Field(alias="dueAt")] = UNSET
     r"""Payment due date: the issue date plus the invoice's payment term, at midnight UTC. Until the invoice is issued it is provisional and can still move; from issue it is fixed. Null only for invoices created before this field existed (no backfill)."""
 
+    invoice_payment_details: Annotated[
+        OptionalNullable[str], pydantic.Field(alias="invoicePaymentDetails")
+    ] = UNSET
+    r"""How to pay this invoice, as the invoice prints it in its \"How to pay\" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (no active Stripe or Airwallex account), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt."""
+
     payment_url: Annotated[
         OptionalNullable[str], pydantic.Field(alias="paymentUrl")
     ] = UNSET
@@ -498,6 +505,7 @@ class Invoice(BaseModel):
                 "paidAt",
                 "issuedAt",
                 "dueAt",
+                "invoicePaymentDetails",
                 "paymentUrl",
                 "pdfUrl",
                 "pdfSource",
@@ -516,6 +524,7 @@ class Invoice(BaseModel):
                 "issuedAt",
                 "dueAt",
                 "paymentTermDays",
+                "invoicePaymentDetails",
                 "paymentUrl",
                 "pdfUrl",
                 "pdfSource",
