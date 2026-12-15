@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: d05de326-b60d-4921-81eb-a16eab66dffd
 management:
-  docChecksum: 0dea880cc330003909136382059cd8df
+  docChecksum: 4208506d5b048598fa2e533b0d590fe1
   docVersion: 0.1.0
   speakeasyVersion: 1.761.4
   generationVersion: 2.879.13
-  releaseVersion: 0.6.20
-  configChecksum: 6e5336203b4e250be2a9c471f5bd54f3
+  releaseVersion: 0.6.21
+  configChecksum: ba8b328957c95e1a2604690629f8873b
   repoURL: https://github.com/paygentic/sdk-python.git
   installationURL: https://github.com/paygentic/sdk-python.git
   published: true
 persistentEdits:
-  generation_id: 46b402af-8428-49e2-a858-2c648e340df6
-  pristine_commit_hash: 43edb51ad09926fe8687e8d4d09e72e4b5c43a1a
-  pristine_tree_hash: 51697ba9a1600bc4b0be1fe0c3a4fc23e999e43a
+  generation_id: b1a54b39-04d9-4579-8036-748f3750ab01
+  pristine_commit_hash: 738140a7787e6ec1f0aa9506fdb8ed77968ba60a
+  pristine_tree_hash: 9a0296cada9ba1ccfb90479d0401035da1f638b2
 features:
   python:
     additionalDependencies: 1.0.0
@@ -260,8 +260,8 @@ trackedFiles:
     pristine_git_object: 53fb6ad69104c9356435ad4630df7243a602018f
   docs/models/contract.md:
     id: b80fd5c2d662
-    last_write_checksum: sha1:aca923ec94e183fd99c16d27bef0cb69dc4edc17
-    pristine_git_object: 54f90640ca6bfb3f88b241f719f80d3fbd65cbe5
+    last_write_checksum: sha1:172233592396c66fcd1e09cd9c8d4f2ed2e6e0ab
+    pristine_git_object: d4846ea48835956d16f6d1485bd6290131da8c51
   docs/models/contractautoapprove.md:
     id: c1d8035b813c
     last_write_checksum: sha1:73665465837fb44e0b0d61b8bdc74510ea29ac5d
@@ -276,8 +276,8 @@ trackedFiles:
     pristine_git_object: 7fe69c2c6f1815d7544353ddd3fd04ca725e2a4f
   docs/models/contractcreate.md:
     id: bf02fad81e48
-    last_write_checksum: sha1:92fb7beb95d4778917d173e1d5c744f56a8b3ccb
-    pristine_git_object: bee4eb71f9f911198ae0154483ee01f89a8c98e6
+    last_write_checksum: sha1:a73a2ea78884a650c997a741191f268cec0e52cd
+    pristine_git_object: 3b38d516e8269b236a26edbc710ebbdf34ab37e3
   docs/models/contractcreateline.md:
     id: 53371bf582ea
     last_write_checksum: sha1:2cb7c8227ef63f44ce65735680ea19e360a7ce77
@@ -336,8 +336,8 @@ trackedFiles:
     pristine_git_object: ec85424013ce016aa41e6333450406c19f834fbd
   docs/models/contractpendingchange.md:
     id: fec7c3e95ef5
-    last_write_checksum: sha1:394445b1a0bd839a8231e1c240dd4d786a3daa95
-    pristine_git_object: 5ef2195779344d0a4acbe1a5eeda99b1bc8a2f32
+    last_write_checksum: sha1:5421f93e63b3378cbf2152cfdba0c8fd507491ad
+    pristine_git_object: b851af76f8321df8e5cebe02fecd84f11e1b6fff
   docs/models/contractplanversionlineentry.md:
     id: d36103e9d0da
     last_write_checksum: sha1:07fa1cb23c9527182bcdef0906c8979808d47f07
@@ -358,6 +358,14 @@ trackedFiles:
     id: 2b91f704edd5
     last_write_checksum: sha1:2666de0f5b57f5e95ea5b202f5129fb892f5d75b
     pristine_git_object: b20932ef0bab63c82b7ba97cfaa7b20fde7a1d2f
+  docs/models/contractpromptpaymentdiscount.md:
+    id: f5945593b58c
+    last_write_checksum: sha1:b2e2b4458230d881c333031dc1c13b56a2ccf70b
+    pristine_git_object: a713e6bb94daf7bb9a2cbf1b715a6ef0833a0dee
+  docs/models/contractpromptpaymentdiscounttype.md:
+    id: fbba3ba2d31b
+    last_write_checksum: sha1:a4528bca0aab410703643617c32252a8e0ebbb2a
+    pristine_git_object: 3a6b4e478b04dfb0da9df68ba45f9491f2387029
   docs/models/contractratetype.md:
     id: 34855a349e22
     last_write_checksum: sha1:6aeab5c3d3a6a90121c5995356bd2815d9e293ed
@@ -372,8 +380,8 @@ trackedFiles:
     pristine_git_object: 963eff770cb07cfc1d8e81a87d37d065e010004e
   docs/models/contractupdate.md:
     id: afe163d61d9b
-    last_write_checksum: sha1:fffe7cdfd7d459ebcac0aef900c93f093b6c9c6b
-    pristine_git_object: c3050a244cd72f1e047f8bfce0c3896c605611c0
+    last_write_checksum: sha1:7fcfb7d45f0652c89fc35fc573d2d98abf48a783
+    pristine_git_object: 44b45db60477acb2a0761e9d02f9febb4da5be48
   docs/models/contractupdateline.md:
     id: 0ec72dfa8882
     last_write_checksum: sha1:3062256e022e39e38164e6b6017163f815192280
@@ -2288,8 +2296,8 @@ trackedFiles:
     pristine_git_object: 86fffc91bbc44070805f8e39a63574567ad63dfc
   docs/models/permission.md:
     id: 2e72d664ef50
-    last_write_checksum: sha1:0b0afdc5f27504af620c90015f0b8ee395fe5b5d
-    pristine_git_object: 6df8f2fea1e630c0d55977e10f0d15b808fa202e
+    last_write_checksum: sha1:7605d82c364deafde88f3cce10e54ab98142c83f
+    pristine_git_object: fc8dedd2959d891c0b9de0a190990b28dbe2fca1
   docs/models/plan.md:
     id: 900c4149ef4b
     last_write_checksum: sha1:a2c20cdfe708c6c2802c8e0fb8caf526c7e73214
@@ -3300,8 +3308,8 @@ trackedFiles:
     pristine_git_object: a50b5045e2e2b8ffabdd7e057b84347ad918c3ad
   docs/sdks/contracts/README.md:
     id: da897d096992
-    last_write_checksum: sha1:15926833f77b740d72e81d4551f0ae05e4d59e7b
-    pristine_git_object: f3a90b5ef32b2e1b0ccb023a9305c7c2d0d712cd
+    last_write_checksum: sha1:b2a3b9354afe7a83dc2337276f70e6b352c3afc9
+    pristine_git_object: 064a1c25317aab45d46a30fce0671fbdd74956f6
   docs/sdks/costs/README.md:
     id: 8d96b80b9dde
     last_write_checksum: sha1:3feeb6172e7e3feade3dc02e0c77c9e2e3853e5a
@@ -3436,8 +3444,8 @@ trackedFiles:
     pristine_git_object: 27c175bd16f0c914e6832755477fb34260ba903f
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:3a05d56ec8adcb4deb580cfd08d71d6e25409092
-    pristine_git_object: 2ce551440089726307a89f84029efd0d11e96a99
+    last_write_checksum: sha1:a640799e38c7524c08e96cf2288b854cfec2726f
+    pristine_git_object: 358894bcaf89c0939ba5a7917bea5d742b4053af
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:e2ebd355f72567204499ca62ee72728d9c3dfd95
@@ -3464,8 +3472,8 @@ trackedFiles:
     pristine_git_object: 6dbd4dcba3a5bac1c92beb0f5db31ef3d2944dea
   src/paygentic_sdk/_version.py:
     id: 52c8c5a320dc
-    last_write_checksum: sha1:43e5216c82916aadc6824f8feca59af33258d17d
-    pristine_git_object: d573457a02f5c32eda598c40e8f59bbc04ab1819
+    last_write_checksum: sha1:9ba24e572fd85b3e7e7bca84602f11ce9dd53251
+    pristine_git_object: 44eb92680534ec02dbfcf8a1ebd164cfa7fcb2ad
   src/paygentic_sdk/approvals.py:
     id: a140b8f5837f
     last_write_checksum: sha1:2f385c2582fd3c86077ee3a8a4a2bbeeca16b489
@@ -3484,8 +3492,8 @@ trackedFiles:
     pristine_git_object: 2cc2e30acb18114633341652bb387a6d6f397035
   src/paygentic_sdk/contracts.py:
     id: 23e7b050eab2
-    last_write_checksum: sha1:7476eff756f0394c727b3d1140a62c1fe099f955
-    pristine_git_object: 1e339933ed5cc234298fef70e6157710686365a3
+    last_write_checksum: sha1:02f2a4021c2ab4e3b223b87aaacd4cc440bc39a0
+    pristine_git_object: a2964ac516dcb604750121a4cd5b2dcaf4c7b152
   src/paygentic_sdk/costs.py:
     id: c1b286bad440
     last_write_checksum: sha1:965b63a1b880f8596c24c724f3aeafc2f4c64674
@@ -3608,8 +3616,8 @@ trackedFiles:
     pristine_git_object: caa17d147421a3d484b4de4bafef1bb524d0b2f3
   src/paygentic_sdk/models/__init__.py:
     id: af295ac47d07
-    last_write_checksum: sha1:80548eed4f756e4fd052347b38af89f96ca752b6
-    pristine_git_object: af1901d175ebe8c8f3405f0f458c32a547c9e41b
+    last_write_checksum: sha1:9910eecebf2c25312eb867e6040c358e504ebe1d
+    pristine_git_object: 108546e1398e6271c8698d2ed084110d3b631a1a
   src/paygentic_sdk/models/accountfigure.py:
     id: ba722388c901
     last_write_checksum: sha1:4a27964efbd0e67ccb08c67ee6346801c23ac3f7
@@ -3668,8 +3676,8 @@ trackedFiles:
     pristine_git_object: 03da37ef572e339c5ee654bf0b1a7ff43f80d13e
   src/paygentic_sdk/models/contract.py:
     id: 1acdf8cf6293
-    last_write_checksum: sha1:a3469ecb02f27380f343ceec2416a8c8deea3b2c
-    pristine_git_object: 24b2a96131e29525f585254195d97a843ea39992
+    last_write_checksum: sha1:17d347d57c56d17be2bae063d2f15aa83f772382
+    pristine_git_object: 644d29624644acb9743ad9ad1e392abbf85a302d
   src/paygentic_sdk/models/contractautoapprove.py:
     id: b298ba51785f
     last_write_checksum: sha1:2466bb76ed6e1311e53454ab0efe3ec1957a9a30
@@ -3680,8 +3688,8 @@ trackedFiles:
     pristine_git_object: 3dabe33bad54877dd96ba0d37dd9434bbabb1d82
   src/paygentic_sdk/models/contractcreate.py:
     id: 065679b79aab
-    last_write_checksum: sha1:e5c61c5f46e7e5c5515bc97dcf66d84689ccbbd5
-    pristine_git_object: 220f54ff1b3d4c3b8a64c0f648444192e60ec686
+    last_write_checksum: sha1:80c84f5adcaa1163c3e7a8091bf621d17372b32d
+    pristine_git_object: 96e9c601950014c2ab2c2c0ab9801c27f3deb923
   src/paygentic_sdk/models/contractdecision.py:
     id: e7c872b1b49e
     last_write_checksum: sha1:8d692f3736595d3f0780a21c8ceeca918b48c32c
@@ -3728,8 +3736,8 @@ trackedFiles:
     pristine_git_object: 2c2feb03f685666de8ede978bf3120fa20d1a904
   src/paygentic_sdk/models/contractpendingchange.py:
     id: 0c4998d2cd09
-    last_write_checksum: sha1:2c5e990e7846d2503f95203497f0472104c68ccf
-    pristine_git_object: 8f06c9af484600892aaf25ca34a6e4590cd9c1ab
+    last_write_checksum: sha1:8440a94301fd33afa9f48a499fe82af3c9867e4f
+    pristine_git_object: 5f999a953ca38b123273f60fb0330e308742065f
   src/paygentic_sdk/models/contractplanversionlineentry.py:
     id: 22b89a3c3c92
     last_write_checksum: sha1:01e1b1b6620d53d020160e76afc6733e4a991740
@@ -3742,6 +3750,10 @@ trackedFiles:
     id: 5a1a53e9127b
     last_write_checksum: sha1:adc03463ce25b9e7d7c00d30335d4b0adadfc5ee
     pristine_git_object: f182aa6bf8ec1f33f527f3911acf2f943fd22a7c
+  src/paygentic_sdk/models/contractpromptpaymentdiscount.py:
+    id: 9bf151fa2622
+    last_write_checksum: sha1:931cf7020ef973a837da50ca5bd65421001acd73
+    pristine_git_object: 1b2842ad8e1fddd20ff54d7e2f09654554c9745e
   src/paygentic_sdk/models/contractratetype.py:
     id: 9773ce7f703e
     last_write_checksum: sha1:f7b3dca7b0131d73b7361d68c80939195e38af4f
@@ -3756,8 +3768,8 @@ trackedFiles:
     pristine_git_object: c4bcdc43e0147eb952fb609d991cd64145aaa4a1
   src/paygentic_sdk/models/contractupdate.py:
     id: 923bae06afa1
-    last_write_checksum: sha1:a519d9911785ead51866683fac16df2a5ada4ced
-    pristine_git_object: 9a72d8c5930dca2fc51ae00356cc9fd9fb91b9b0
+    last_write_checksum: sha1:14bc5ae3a5bd04fbbbd45e875726fcf5e781b097
+    pristine_git_object: 291bb58e64bafd07379052d4cb87396b8414fa6d
   src/paygentic_sdk/models/contractvalidationerror.py:
     id: 885f9ee5c35e
     last_write_checksum: sha1:358665a4673c8c16172393f6865a8f41cc9ea298
@@ -4732,8 +4744,8 @@ trackedFiles:
     pristine_git_object: 1fa0e66939d09d5adfaaead666b92afe32c0e824
   src/paygentic_sdk/models/permission.py:
     id: 9763cb507253
-    last_write_checksum: sha1:801ac82d8442afdd466c61522b06718aeb0a183b
-    pristine_git_object: c38b6d10e121b9be05654266bbe2c15cf5f21d4d
+    last_write_checksum: sha1:46da024d7c0f51795a0fd1eddcb1e3192dd21880
+    pristine_git_object: cc37a3c9c1fcb3ffebf1710b31cd782976284117
   src/paygentic_sdk/models/plan.py:
     id: 4a77c5167fa3
     last_write_checksum: sha1:55d046ab8c43976c0dc71b46f8a8cebbe59de3a4
@@ -8177,7 +8189,7 @@ examples:
         application/json: {"customerId": "<id>", "currency": "Baht", "name": "<value>", "contractStart": "2024-08-09T00:47:00.696Z", "contractEnd": "2026-08-18T07:23:51.135Z", "autoCharge": false, "bankTransferOnly": false, "autoApprove": {"contract": false, "invoices": true}, "lines": []}
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Syrian Pound", "status": "rejected", "createdAt": "2025-07-22T11:18:40.029Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2025-04-25T06:04:49.085Z", "contractEnd": "2024-03-01T03:27:45.784Z", "billingAnchor": "2025-03-22T01:25:28.885Z", "billingStartsAt": "2024-09-25T17:57:01.038Z", "upliftPercent": "<value>", "note": "<value>", "autoCharge": false, "bankTransferOnly": false, "autoApprove": {"contract": false, "invoices": true}, "terminatedAt": "2026-02-19T20:51:34.719Z", "terminationReason": "<value>", "lines": [], "updatedAt": "2024-01-01T20:53:42.566Z", "createdByPrincipalId": "<id>", "pendingChange": {"name": "<value>", "contractStart": "2025-01-29T05:49:12.977Z", "contractEnd": "2025-10-09T13:29:58.297Z", "billingAnchor": "2025-04-30T01:12:32.654Z", "billingStartsAt": "2025-04-29T13:42:12.383Z", "upliftPercent": "<value>", "note": "<value>", "autoCharge": true, "bankTransferOnly": true, "autoApprove": {"contract": false, "invoices": true}, "terminatedAt": null, "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Silverado", "properties": {}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_advance", "billDate": "2024-09-14T06:36:07.918Z", "startDate": "2026-04-16T21:41:16.022Z", "endDate": "2025-12-24T18:10:46.440Z", "billingAnchor": "2025-10-29T06:20:02.224Z", "invoiceOffsetDays": 816118, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "lowball boo metabolise marketplace", "invoiceDisplayGroup": "<value>", "rateType": "proportion", "supplyScope": "OUTSIDE_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2026-02-28T03:02:05.750Z", "createdByPrincipalId": "<id>"}, "decidedAt": null, "decidedByPrincipalId": "<id>", "rejectReason": null, "rejectText": "<value>"}
+          application/json: {"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Syrian Pound", "status": "rejected", "createdAt": "2025-07-22T11:18:40.029Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2025-04-25T06:04:49.085Z", "contractEnd": "2024-03-01T03:27:45.784Z", "billingAnchor": "2025-03-22T01:25:28.885Z", "billingStartsAt": "2024-09-25T17:57:01.038Z", "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 201672}, "note": "<value>", "autoCharge": false, "bankTransferOnly": false, "autoApprove": {"contract": false, "invoices": true}, "terminatedAt": "2026-02-19T20:51:34.719Z", "terminationReason": "<value>", "lines": [], "updatedAt": "2024-01-01T20:53:42.566Z", "createdByPrincipalId": "<id>", "pendingChange": {"name": "<value>", "contractStart": "2025-01-29T05:49:12.977Z", "contractEnd": "2025-10-09T13:29:58.297Z", "billingAnchor": "2025-04-30T01:12:32.654Z", "billingStartsAt": "2025-04-29T13:42:12.383Z", "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 201672}, "note": "<value>", "autoCharge": true, "bankTransferOnly": true, "autoApprove": {"contract": false, "invoices": true}, "terminatedAt": null, "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Silverado", "properties": {}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_advance", "billDate": "2024-09-14T06:36:07.918Z", "startDate": "2026-04-16T21:41:16.022Z", "endDate": "2025-12-24T18:10:46.440Z", "billingAnchor": "2025-10-29T06:20:02.224Z", "invoiceOffsetDays": 816118, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "lowball boo metabolise marketplace", "invoiceDisplayGroup": "<value>", "rateType": "proportion", "supplyScope": "OUTSIDE_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2026-02-28T03:02:05.750Z", "createdByPrincipalId": "<id>"}, "decidedAt": null, "decidedByPrincipalId": "<id>", "rejectReason": null, "rejectText": "<value>"}
         "400":
           application/json: {"error": "not_found", "message": "The requested resource was not found"}
         "401":
@@ -8192,7 +8204,7 @@ examples:
           offset: 0
       responses:
         "200":
-          application/json: {"data": [{"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Danish Krone", "status": "draft", "createdAt": "2026-04-15T02:09:25.007Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2026-06-04T08:37:54.389Z", "contractEnd": "2025-02-13T01:09:00.936Z", "billingAnchor": "2026-04-05T13:59:34.257Z", "billingStartsAt": "2026-11-03T09:54:56.872Z", "upliftPercent": "<value>", "note": "<value>", "autoCharge": true, "bankTransferOnly": true, "autoApprove": {"contract": false, "invoices": true}, "terminatedAt": "2026-01-16T12:33:15.613Z", "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Impala", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_advance", "billDate": "2025-04-16T12:29:23.362Z", "startDate": "2025-10-20T17:40:09.792Z", "endDate": null, "billingAnchor": "2024-02-07T19:21:27.676Z", "invoiceOffsetDays": 261808, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "militate ah recovery", "invoiceDisplayGroup": "<value>", "rateType": "amount", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2026-01-03T20:15:53.212Z", "createdByPrincipalId": null, "pendingChange": {"name": "<value>", "contractStart": "2024-01-30T14:09:28.696Z", "contractEnd": "2024-01-05T04:53:01.447Z", "billingAnchor": "2026-09-07T11:21:22.677Z", "billingStartsAt": "2025-03-09T01:09:45.589Z", "upliftPercent": "<value>", "note": "<value>", "autoCharge": true, "bankTransferOnly": false, "autoApprove": {"contract": false, "invoices": true}, "terminatedAt": "2024-08-04T00:00:29.035Z", "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Impala", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_advance", "billDate": "2025-04-16T12:29:23.362Z", "startDate": "2025-10-20T17:40:09.792Z", "endDate": null, "billingAnchor": "2024-02-07T19:21:27.676Z", "invoiceOffsetDays": 261808, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "militate ah recovery", "invoiceDisplayGroup": "<value>", "rateType": "amount", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2025-08-21T05:50:01.477Z", "createdByPrincipalId": "<id>"}, "decidedAt": "2026-03-06T00:35:16.461Z", "decidedByPrincipalId": "<id>", "rejectReason": null, "rejectText": "<value>"}], "pagination": {"limit": 75857, "offset": 545078, "total": 130230}}
+          application/json: {"data": [{"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Danish Krone", "status": "draft", "createdAt": "2026-04-15T02:09:25.007Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2026-06-04T08:37:54.389Z", "contractEnd": "2025-02-13T01:09:00.936Z", "billingAnchor": "2026-04-05T13:59:34.257Z", "billingStartsAt": "2026-11-03T09:54:56.872Z", "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 233062}, "note": "<value>", "autoCharge": true, "bankTransferOnly": true, "autoApprove": {"contract": false, "invoices": true}, "terminatedAt": "2026-01-16T12:33:15.613Z", "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Impala", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_advance", "billDate": "2025-04-16T12:29:23.362Z", "startDate": "2025-10-20T17:40:09.792Z", "endDate": null, "billingAnchor": "2024-02-07T19:21:27.676Z", "invoiceOffsetDays": 261808, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "militate ah recovery", "invoiceDisplayGroup": "<value>", "rateType": "amount", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2026-01-03T20:15:53.212Z", "createdByPrincipalId": null, "pendingChange": {"name": "<value>", "contractStart": "2024-01-30T14:09:28.696Z", "contractEnd": "2024-01-05T04:53:01.447Z", "billingAnchor": "2026-09-07T11:21:22.677Z", "billingStartsAt": "2025-03-09T01:09:45.589Z", "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 233062}, "note": "<value>", "autoCharge": true, "bankTransferOnly": false, "autoApprove": {"contract": false, "invoices": true}, "terminatedAt": "2024-08-04T00:00:29.035Z", "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Impala", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_advance", "billDate": "2025-04-16T12:29:23.362Z", "startDate": "2025-10-20T17:40:09.792Z", "endDate": null, "billingAnchor": "2024-02-07T19:21:27.676Z", "invoiceOffsetDays": 261808, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "militate ah recovery", "invoiceDisplayGroup": "<value>", "rateType": "amount", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2025-08-21T05:50:01.477Z", "createdByPrincipalId": "<id>"}, "decidedAt": "2026-03-06T00:35:16.461Z", "decidedByPrincipalId": "<id>", "rejectReason": null, "rejectText": "<value>"}], "pagination": {"limit": 75857, "offset": 545078, "total": 130230}}
         "400":
           application/json: {"error": "not_found", "message": "The requested resource was not found"}
         "401":
@@ -8206,7 +8218,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Denar", "status": "draft", "createdAt": "2026-08-24T21:28:02.750Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2025-10-10T21:28:18.130Z", "contractEnd": "2024-12-10T04:29:21.787Z", "billingAnchor": "2025-05-18T11:02:35.342Z", "billingStartsAt": "2025-08-15T09:52:35.949Z", "upliftPercent": "<value>", "note": "<value>", "autoCharge": false, "bankTransferOnly": true, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2026-09-24T00:57:33.670Z", "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": null, "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Charger", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_arrears", "billDate": "2024-07-19T22:32:33.556Z", "startDate": "2024-12-07T17:05:20.336Z", "endDate": "2026-07-27T04:58:32.977Z", "billingAnchor": "2025-07-12T04:44:49.474Z", "invoiceOffsetDays": 53292, "featureId": "<id>", "entitlementTemplate": {"key": "<value>", "key1": "<value>"}, "invoiceDisplayName": "<value>", "description": "who geez sympathetically innocently save hold under fess", "invoiceDisplayGroup": "<value>", "rateType": "proportion", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2024-02-07T23:39:41.048Z", "createdByPrincipalId": "<id>", "pendingChange": {"name": "<value>", "contractStart": "2026-03-12T00:58:14.042Z", "contractEnd": "2025-02-11T00:41:14.644Z", "billingAnchor": "2025-04-16T01:05:00.476Z", "billingStartsAt": "2025-09-03T20:08:42.089Z", "upliftPercent": "<value>", "note": "<value>", "autoCharge": false, "bankTransferOnly": true, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2025-02-15T08:22:03.594Z", "terminationReason": "<value>", "lines": [], "updatedAt": "2026-01-13T08:54:48.101Z", "createdByPrincipalId": "<id>"}, "decidedAt": "2025-06-30T10:38:28.170Z", "decidedByPrincipalId": "<id>", "rejectReason": "<value>", "rejectText": "<value>"}
+          application/json: {"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Denar", "status": "draft", "createdAt": "2026-08-24T21:28:02.750Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2025-10-10T21:28:18.130Z", "contractEnd": "2024-12-10T04:29:21.787Z", "billingAnchor": "2025-05-18T11:02:35.342Z", "billingStartsAt": "2025-08-15T09:52:35.949Z", "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 183444}, "note": "<value>", "autoCharge": false, "bankTransferOnly": true, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2026-09-24T00:57:33.670Z", "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": null, "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Charger", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_arrears", "billDate": "2024-07-19T22:32:33.556Z", "startDate": "2024-12-07T17:05:20.336Z", "endDate": "2026-07-27T04:58:32.977Z", "billingAnchor": "2025-07-12T04:44:49.474Z", "invoiceOffsetDays": 53292, "featureId": "<id>", "entitlementTemplate": {"key": "<value>", "key1": "<value>"}, "invoiceDisplayName": "<value>", "description": "who geez sympathetically innocently save hold under fess", "invoiceDisplayGroup": "<value>", "rateType": "proportion", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2024-02-07T23:39:41.048Z", "createdByPrincipalId": "<id>", "pendingChange": {"name": "<value>", "contractStart": "2026-03-12T00:58:14.042Z", "contractEnd": "2025-02-11T00:41:14.644Z", "billingAnchor": "2025-04-16T01:05:00.476Z", "billingStartsAt": "2025-09-03T20:08:42.089Z", "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 183444}, "note": "<value>", "autoCharge": false, "bankTransferOnly": true, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2025-02-15T08:22:03.594Z", "terminationReason": "<value>", "lines": [], "updatedAt": "2026-01-13T08:54:48.101Z", "createdByPrincipalId": "<id>"}, "decidedAt": "2025-06-30T10:38:28.170Z", "decidedByPrincipalId": "<id>", "rejectReason": "<value>", "rejectText": "<value>"}
         "400":
           application/json: {"error": "not_found", "message": "The requested resource was not found"}
         "401":
@@ -8222,7 +8234,7 @@ examples:
         application/json: {"lines": [{"id": "<id>", "quantity": "3"}]}
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Rwanda Franc", "status": "ended", "createdAt": "2024-05-24T22:25:31.473Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2026-02-04T19:19:52.066Z", "contractEnd": "2026-09-02T09:26:16.590Z", "billingAnchor": "2024-08-28T23:50:39.617Z", "billingStartsAt": "2025-04-03T19:44:32.748Z", "upliftPercent": "<value>", "note": "<value>", "autoCharge": false, "bankTransferOnly": false, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2024-11-11T06:31:11.756Z", "terminationReason": "<value>", "lines": [], "updatedAt": "2025-10-13T21:03:34.086Z", "createdByPrincipalId": "<id>", "pendingChange": {"name": "<value>", "contractStart": "2024-03-03T01:30:56.727Z", "contractEnd": "2024-10-04T06:11:42.097Z", "billingAnchor": "2024-09-09T03:43:30.150Z", "billingStartsAt": null, "upliftPercent": "<value>", "note": "<value>", "autoCharge": false, "bankTransferOnly": false, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2025-06-21T09:26:02.055Z", "terminationReason": null, "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Ranchero", "properties": {"key": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_arrears", "billDate": "2026-08-01T21:09:47.677Z", "startDate": "2025-10-17T19:26:40.012Z", "endDate": "2025-07-13T11:26:18.525Z", "billingAnchor": "2025-11-19T02:57:23.583Z", "invoiceOffsetDays": 881546, "featureId": null, "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "assist tomography whether rusty where humiliating", "invoiceDisplayGroup": "<value>", "rateType": "amount", "supplyScope": "OUTSIDE_SCOPE", "outsideScopeLabel": null}], "updatedAt": "2025-05-15T14:34:17.526Z", "createdByPrincipalId": "<id>"}, "decidedAt": "2026-12-01T17:17:46.310Z", "decidedByPrincipalId": "<id>", "rejectReason": "<value>", "rejectText": "<value>"}
+          application/json: {"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Rwanda Franc", "status": "ended", "createdAt": "2024-05-24T22:25:31.473Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2026-02-04T19:19:52.066Z", "contractEnd": "2026-09-02T09:26:16.590Z", "billingAnchor": "2024-08-28T23:50:39.617Z", "billingStartsAt": "2025-04-03T19:44:32.748Z", "upliftPercent": "<value>", "promptPaymentDiscount": null, "note": "<value>", "autoCharge": false, "bankTransferOnly": false, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2024-11-11T06:31:11.756Z", "terminationReason": "<value>", "lines": [], "updatedAt": "2025-10-13T21:03:34.086Z", "createdByPrincipalId": "<id>", "pendingChange": {"name": "<value>", "contractStart": "2024-03-03T01:30:56.727Z", "contractEnd": "2024-10-04T06:11:42.097Z", "billingAnchor": "2024-09-09T03:43:30.150Z", "billingStartsAt": null, "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 913888}, "note": "<value>", "autoCharge": false, "bankTransferOnly": false, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2025-06-21T09:26:02.055Z", "terminationReason": null, "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Ranchero", "properties": {"key": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_arrears", "billDate": "2026-08-01T21:09:47.677Z", "startDate": "2025-10-17T19:26:40.012Z", "endDate": "2025-07-13T11:26:18.525Z", "billingAnchor": "2025-11-19T02:57:23.583Z", "invoiceOffsetDays": 881546, "featureId": null, "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "assist tomography whether rusty where humiliating", "invoiceDisplayGroup": "<value>", "rateType": "amount", "supplyScope": "OUTSIDE_SCOPE", "outsideScopeLabel": null}], "updatedAt": "2025-05-15T14:34:17.526Z", "createdByPrincipalId": "<id>"}, "decidedAt": "2026-12-01T17:17:46.310Z", "decidedByPrincipalId": "<id>", "rejectReason": "<value>", "rejectText": "<value>"}
         "400":
           application/json: {"error": "not_found", "message": "The requested resource was not found"}
         "401":
@@ -8238,7 +8250,7 @@ examples:
         application/json: {"decision": "reject", "basedOnUpdatedAt": "2025-04-08T08:14:55.793Z"}
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Saint Helena Pound", "status": "scheduled", "createdAt": "2024-08-06T01:23:15.068Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2026-02-05T12:45:29.482Z", "contractEnd": "2026-12-13T21:07:36.037Z", "billingAnchor": "2025-05-30T15:18:51.904Z", "billingStartsAt": null, "upliftPercent": "<value>", "note": "<value>", "autoCharge": false, "bankTransferOnly": true, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2025-10-08T00:12:58.906Z", "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Sentra", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_arrears", "billDate": "2025-06-24T18:41:28.452Z", "startDate": null, "endDate": "2024-02-16T03:56:57.784Z", "billingAnchor": "2024-06-18T05:00:50.775Z", "invoiceOffsetDays": 143638, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "throughout now quietly opposite live modulo aw", "invoiceDisplayGroup": "<value>", "rateType": "proportion", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2026-08-07T20:58:51.774Z", "createdByPrincipalId": "<id>", "pendingChange": {"name": "<value>", "contractStart": "2025-06-08T00:13:02.983Z", "contractEnd": "2024-09-22T14:12:00.966Z", "billingAnchor": "2024-02-29T00:06:57.730Z", "billingStartsAt": null, "upliftPercent": "<value>", "note": "<value>", "autoCharge": true, "bankTransferOnly": true, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2025-05-12T09:03:37.750Z", "terminationReason": null, "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Sentra", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_arrears", "billDate": "2025-06-24T18:41:28.452Z", "startDate": null, "endDate": "2024-02-16T03:56:57.784Z", "billingAnchor": "2024-06-18T05:00:50.775Z", "invoiceOffsetDays": 143638, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "throughout now quietly opposite live modulo aw", "invoiceDisplayGroup": "<value>", "rateType": "proportion", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2024-04-08T16:25:30.409Z", "createdByPrincipalId": "<id>"}, "decidedAt": "2025-11-05T21:42:58.106Z", "decidedByPrincipalId": "<id>", "rejectReason": null, "rejectText": "<value>"}
+          application/json: {"id": "<id>", "object": "contract", "merchantId": "<id>", "customerId": "<id>", "currency": "Saint Helena Pound", "status": "scheduled", "createdAt": "2024-08-06T01:23:15.068Z", "externalReference": {"provider": "<value>", "externalId": "<id>"}, "name": "<value>", "contractStart": "2026-02-05T12:45:29.482Z", "contractEnd": "2026-12-13T21:07:36.037Z", "billingAnchor": "2025-05-30T15:18:51.904Z", "billingStartsAt": null, "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 422759}, "note": "<value>", "autoCharge": false, "bankTransferOnly": true, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2025-10-08T00:12:58.906Z", "terminationReason": "<value>", "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Sentra", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_arrears", "billDate": "2025-06-24T18:41:28.452Z", "startDate": null, "endDate": "2024-02-16T03:56:57.784Z", "billingAnchor": "2024-06-18T05:00:50.775Z", "invoiceOffsetDays": 143638, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "throughout now quietly opposite live modulo aw", "invoiceDisplayGroup": "<value>", "rateType": "proportion", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2026-08-07T20:58:51.774Z", "createdByPrincipalId": "<id>", "pendingChange": {"name": "<value>", "contractStart": "2025-06-08T00:13:02.983Z", "contractEnd": "2024-09-22T14:12:00.966Z", "billingAnchor": "2024-02-29T00:06:57.730Z", "billingStartsAt": null, "upliftPercent": "<value>", "promptPaymentDiscount": {"type": "percentage", "percent": "<value>", "windowDays": 422759}, "note": "<value>", "autoCharge": true, "bankTransferOnly": true, "autoApprove": {"contract": true, "invoices": true}, "terminatedAt": "2025-05-12T09:03:37.750Z", "terminationReason": null, "lines": [{"id": "<id>", "itemId": "<id>", "billableMetricId": "<id>", "copiedFromPriceId": "<id>", "price": {"model": "Sentra", "properties": {"key": "<value>", "key1": "<value>"}}, "quantity": "<value>", "billingCadence": "<value>", "paymentTerm": "in_arrears", "billDate": "2025-06-24T18:41:28.452Z", "startDate": null, "endDate": "2024-02-16T03:56:57.784Z", "billingAnchor": "2024-06-18T05:00:50.775Z", "invoiceOffsetDays": 143638, "featureId": "<id>", "entitlementTemplate": {"key": "<value>"}, "invoiceDisplayName": "<value>", "description": "throughout now quietly opposite live modulo aw", "invoiceDisplayGroup": "<value>", "rateType": "proportion", "supplyScope": "IN_SCOPE", "outsideScopeLabel": "<value>"}], "updatedAt": "2024-04-08T16:25:30.409Z", "createdByPrincipalId": "<id>"}, "decidedAt": "2025-11-05T21:42:58.106Z", "decidedByPrincipalId": "<id>", "rejectReason": null, "rejectText": "<value>"}
         "400":
           application/json: {"error": "not_found", "message": "The requested resource was not found"}
         "401":
@@ -8461,4 +8473,4 @@ generatedTests:
   updateContract: "2026-12-01T13:24:06Z"
   decideContract: "2026-12-01T13:24:06Z"
   getContractProjected: "2026-12-01T13:24:06Z"
-releaseNotes: "## Python SDK Changes:\n* `paygentic.customers.list()`:  `response.data[].invoice_payment_details` **Added**\n* `paygentic.customers.create()`:  `request.invoice_payment_details` **Added**\n* `paygentic.customers.get()`:  `response.invoice_payment_details` **Added**\n* `paygentic.customers.update()`: \n  *  `request.invoice_payment_details` **Added**\n  *  `response.invoice_payment_details` **Added**\n* `paygentic.invoices_v2.list()`:  `response.data[].invoice_payment_details` **Added**\n* `paygentic.invoices_v2.list_projected_invoices()`:  `response.data[].invoice_payment_details` **Added**\n* `paygentic.invoices_v2.get()`:  `response.invoice_payment_details` **Added**\n* `paygentic.invoices_v2.record_invoice_payment()`:  `response.union(out_of_band).invoice.invoice_payment_details` **Added**\n"
+releaseNotes: "## Python SDK Changes:\n* `paygentic.me.get_me()`:  `response.permissions[]` **Changed**\n* `paygentic.contracts.create_contract()`: \n  *  `request.prompt_payment_discount` **Added**\n  *  `response` **Changed**\n* `paygentic.contracts.list_contracts()`:  `response.data[]` **Changed**\n* `paygentic.contracts.get_contract()`:  `response` **Changed**\n* `paygentic.contracts.update_contract()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `paygentic.contracts.decide_contract()`:  `response` **Changed**\n"

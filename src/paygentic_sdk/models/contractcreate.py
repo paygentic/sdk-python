@@ -11,6 +11,10 @@ from .contractplanversionlineentry import (
     ContractPlanVersionLineEntry,
     ContractPlanVersionLineEntryTypedDict,
 )
+from .contractpromptpaymentdiscount import (
+    ContractPromptPaymentDiscount,
+    ContractPromptPaymentDiscountTypedDict,
+)
 from datetime import datetime
 from paygentic_sdk.types import (
     BaseModel,
@@ -60,6 +64,10 @@ class ContractCreateTypedDict(TypedDict):
     r"""The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts."""
     uplift_percent: NotRequired[Nullable[str]]
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
+    prompt_payment_discount: NotRequired[
+        Nullable[ContractPromptPaymentDiscountTypedDict]
+    ]
+    r"""The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. `percent` must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it."""
     auto_renewal: NotRequired[str]
     r"""The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`."""
     note: NotRequired[Nullable[str]]
@@ -110,6 +118,12 @@ class ContractCreate(BaseModel):
     ] = UNSET
     r"""The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved."""
 
+    prompt_payment_discount: Annotated[
+        OptionalNullable[ContractPromptPaymentDiscount],
+        pydantic.Field(alias="promptPaymentDiscount"),
+    ] = UNSET
+    r"""The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. `percent` must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it."""
+
     auto_renewal: Annotated[Optional[str], pydantic.Field(alias="autoRenewal")] = None
     r"""The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`."""
 
@@ -128,13 +142,20 @@ class ContractCreate(BaseModel):
                 "billingAnchor",
                 "billingStartsAt",
                 "upliftPercent",
+                "promptPaymentDiscount",
                 "autoRenewal",
                 "note",
                 "externalReference",
             ]
         )
         nullable_fields = set(
-            ["billingAnchor", "billingStartsAt", "upliftPercent", "note"]
+            [
+                "billingAnchor",
+                "billingStartsAt",
+                "upliftPercent",
+                "promptPaymentDiscount",
+                "note",
+            ]
         )
         serialized = handler(self)
         m = {}

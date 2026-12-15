@@ -141,6 +141,11 @@ if TYPE_CHECKING:
         ContractProjectedLineItemType,
         ContractProjectedLineItemTypedDict,
     )
+    from .contractpromptpaymentdiscount import (
+        ContractPromptPaymentDiscount,
+        ContractPromptPaymentDiscountType,
+        ContractPromptPaymentDiscountTypedDict,
+    )
     from .contractratetype import ContractRateType
     from .contractstatus import ContractStatus
     from .contractsupplyscope import ContractSupplyScope
@@ -1926,6 +1931,9 @@ __all__ = [
     "ContractProjectedLineItemPaymentTerm",
     "ContractProjectedLineItemType",
     "ContractProjectedLineItemTypedDict",
+    "ContractPromptPaymentDiscount",
+    "ContractPromptPaymentDiscountType",
+    "ContractPromptPaymentDiscountTypedDict",
     "ContractRateType",
     "ContractStatus",
     "ContractSupplyScope",
@@ -3274,6 +3282,9 @@ _dynamic_imports: dict[str, str] = {
     "ContractProjectedLineItemPaymentTerm": ".contractprojectedlineitem",
     "ContractProjectedLineItemType": ".contractprojectedlineitem",
     "ContractProjectedLineItemTypedDict": ".contractprojectedlineitem",
+    "ContractPromptPaymentDiscount": ".contractpromptpaymentdiscount",
+    "ContractPromptPaymentDiscountType": ".contractpromptpaymentdiscount",
+    "ContractPromptPaymentDiscountTypedDict": ".contractpromptpaymentdiscount",
     "ContractRateType": ".contractratetype",
     "ContractStatus": ".contractstatus",
     "ContractSupplyScope": ".contractsupplyscope",

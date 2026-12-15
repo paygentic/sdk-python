@@ -33,6 +33,12 @@ class Contracts(BaseSDK):
         billing_anchor: OptionalNullable[datetime] = UNSET,
         billing_starts_at: OptionalNullable[datetime] = UNSET,
         uplift_percent: OptionalNullable[str] = UNSET,
+        prompt_payment_discount: OptionalNullable[
+            Union[
+                models.ContractPromptPaymentDiscount,
+                models.ContractPromptPaymentDiscountTypedDict,
+            ]
+        ] = UNSET,
         auto_renewal: Optional[str] = None,
         note: OptionalNullable[str] = UNSET,
         external_reference: Optional[
@@ -69,6 +75,7 @@ class Contracts(BaseSDK):
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
         :param billing_starts_at: The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
         :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
+        :param prompt_payment_discount: The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. `percent` must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it.
         :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`.
         :param note:
         :param external_reference: The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing.
@@ -97,6 +104,10 @@ class Contracts(BaseSDK):
             billing_anchor=billing_anchor,
             billing_starts_at=billing_starts_at,
             uplift_percent=uplift_percent,
+            prompt_payment_discount=utils.get_pydantic_model(
+                prompt_payment_discount,
+                OptionalNullable[models.ContractPromptPaymentDiscount],
+            ),
             auto_renewal=auto_renewal,
             note=note,
             auto_charge=auto_charge,
@@ -200,6 +211,12 @@ class Contracts(BaseSDK):
         billing_anchor: OptionalNullable[datetime] = UNSET,
         billing_starts_at: OptionalNullable[datetime] = UNSET,
         uplift_percent: OptionalNullable[str] = UNSET,
+        prompt_payment_discount: OptionalNullable[
+            Union[
+                models.ContractPromptPaymentDiscount,
+                models.ContractPromptPaymentDiscountTypedDict,
+            ]
+        ] = UNSET,
         auto_renewal: Optional[str] = None,
         note: OptionalNullable[str] = UNSET,
         external_reference: Optional[
@@ -236,6 +253,7 @@ class Contracts(BaseSDK):
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
         :param billing_starts_at: The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
         :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
+        :param prompt_payment_discount: The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. `percent` must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it.
         :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`.
         :param note:
         :param external_reference: The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing.
@@ -264,6 +282,10 @@ class Contracts(BaseSDK):
             billing_anchor=billing_anchor,
             billing_starts_at=billing_starts_at,
             uplift_percent=uplift_percent,
+            prompt_payment_discount=utils.get_pydantic_model(
+                prompt_payment_discount,
+                OptionalNullable[models.ContractPromptPaymentDiscount],
+            ),
             auto_renewal=auto_renewal,
             note=note,
             auto_charge=auto_charge,
@@ -756,7 +778,14 @@ class Contracts(BaseSDK):
         billing_anchor: OptionalNullable[datetime] = UNSET,
         billing_starts_at: OptionalNullable[datetime] = UNSET,
         uplift_percent: OptionalNullable[str] = UNSET,
+        prompt_payment_discount: OptionalNullable[
+            Union[
+                models.ContractPromptPaymentDiscount,
+                models.ContractPromptPaymentDiscountTypedDict,
+            ]
+        ] = UNSET,
         auto_renewal: Optional[str] = None,
+        change_reason: Optional[models.ChangeReason] = None,
         note: OptionalNullable[str] = UNSET,
         auto_charge: Optional[bool] = None,
         bank_transfer_only: Optional[bool] = None,
@@ -797,7 +826,9 @@ class Contracts(BaseSDK):
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
         :param billing_starts_at: The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
         :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
+        :param prompt_payment_discount: The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. `percent` must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it.
         :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
+        :param change_reason: Why a change was made. `correction` repairs data that was entered wrong; `migration` moves a contract from another system; `commercial` is a real change to the deal; `contractual` applies a step the original contract scheduled, such as an annual uplift. Defaults to `unspecified`.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
         :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
@@ -833,7 +864,12 @@ class Contracts(BaseSDK):
                 billing_anchor=billing_anchor,
                 billing_starts_at=billing_starts_at,
                 uplift_percent=uplift_percent,
+                prompt_payment_discount=utils.get_pydantic_model(
+                    prompt_payment_discount,
+                    OptionalNullable[models.ContractPromptPaymentDiscount],
+                ),
                 auto_renewal=auto_renewal,
+                change_reason=change_reason,
                 note=note,
                 auto_charge=auto_charge,
                 bank_transfer_only=bank_transfer_only,
@@ -932,7 +968,14 @@ class Contracts(BaseSDK):
         billing_anchor: OptionalNullable[datetime] = UNSET,
         billing_starts_at: OptionalNullable[datetime] = UNSET,
         uplift_percent: OptionalNullable[str] = UNSET,
+        prompt_payment_discount: OptionalNullable[
+            Union[
+                models.ContractPromptPaymentDiscount,
+                models.ContractPromptPaymentDiscountTypedDict,
+            ]
+        ] = UNSET,
         auto_renewal: Optional[str] = None,
+        change_reason: Optional[models.ChangeReason] = None,
         note: OptionalNullable[str] = UNSET,
         auto_charge: Optional[bool] = None,
         bank_transfer_only: Optional[bool] = None,
@@ -973,7 +1016,9 @@ class Contracts(BaseSDK):
         :param billing_anchor: The date the contract's billing cycles are counted from. Null: the contract start.
         :param billing_starts_at: The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
         :param uplift_percent: The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
+        :param prompt_payment_discount: The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. `percent` must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it.
         :param auto_renewal: The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
+        :param change_reason: Why a change was made. `correction` repairs data that was entered wrong; `migration` moves a contract from another system; `commercial` is a real change to the deal; `contractual` applies a step the original contract scheduled, such as an annual uplift. Defaults to `unspecified`.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
         :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
@@ -1009,7 +1054,12 @@ class Contracts(BaseSDK):
                 billing_anchor=billing_anchor,
                 billing_starts_at=billing_starts_at,
                 uplift_percent=uplift_percent,
+                prompt_payment_discount=utils.get_pydantic_model(
+                    prompt_payment_discount,
+                    OptionalNullable[models.ContractPromptPaymentDiscount],
+                ),
                 auto_renewal=auto_renewal,
+                change_reason=change_reason,
                 note=note,
                 auto_charge=auto_charge,
                 bank_transfer_only=bank_transfer_only,

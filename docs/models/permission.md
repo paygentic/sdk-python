@@ -59,6 +59,7 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"externalReferences:read"`
 - `"merchantIntegrations:read"`
 - `"accountingConnections:read"`
+- `"arrImports:read"`
 - `"webhooks:read"`
 - `"testClocks:read"`
 - `"approvals:read"`
@@ -107,6 +108,7 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"externalReferences:write"`
 - `"merchantIntegrations:write"`
 - `"accountingConnections:write"`
+- `"arrImports:write"`
 - `"webhooks:write"`
 - `"testClocks:write"`
 - `"approvals:write"`
