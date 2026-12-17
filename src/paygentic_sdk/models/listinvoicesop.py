@@ -21,6 +21,7 @@ ListInvoicesStatus = Literal[
     "CLOSED",
     "CALCULATING",
     "DRAFT",
+    "APPROVED",
     "ISSUED",
     "PAYMENT_FAILED",
     "PAID",

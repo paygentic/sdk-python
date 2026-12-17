@@ -68,7 +68,7 @@ class Contracts(BaseSDK):
         :param contract_start:
         :param contract_end:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
-        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`.
+        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: a create with `autoCharge` or `bankTransferOnly` true for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is created.
         :param auto_approve: Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected.
         :param lines: The contract's lines. Every entry is a new line.
         :param renewal_of: Unique identifier for a contract.
@@ -246,7 +246,7 @@ class Contracts(BaseSDK):
         :param contract_start:
         :param contract_end:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
-        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`.
+        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: a create with `autoCharge` or `bankTransferOnly` true for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is created.
         :param auto_approve: Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected.
         :param lines: The contract's lines. Every entry is a new line.
         :param renewal_of: Unique identifier for a contract.
@@ -831,7 +831,7 @@ class Contracts(BaseSDK):
         :param change_reason: Why a change was made. `correction` repairs data that was entered wrong; `migration` moves a contract from another system; `commercial` is a real change to the deal; `contractual` applies a step the original contract scheduled, such as an annual uplift. Defaults to `unspecified`.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
-        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
+        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: turning `autoCharge` or `bankTransferOnly` on for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is written.
         :param terminated_at: End the contract early on this date.
         :param termination_reason:
         :param auto_approve:
@@ -1021,7 +1021,7 @@ class Contracts(BaseSDK):
         :param change_reason: Why a change was made. `correction` repairs data that was entered wrong; `migration` moves a contract from another system; `commercial` is a real change to the deal; `contractual` applies a step the original contract scheduled, such as an annual uplift. Defaults to `unspecified`.
         :param note:
         :param auto_charge: Charge the invoices with the customer's stored payment method.
-        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
+        :param bank_transfer_only: Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: turning `autoCharge` or `bankTransferOnly` on for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is written.
         :param terminated_at: End the contract early on this date.
         :param termination_reason:
         :param auto_approve:

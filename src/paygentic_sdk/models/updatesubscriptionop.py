@@ -30,9 +30,9 @@ class UpdateSubscriptionRequestBodyTypedDict(TypedDict):
     termination_reason: NotRequired[str]
     r"""Explanation for subscription cancellation. Sample values: 'Customer requested cancellation', 'Payment failure', 'Service migration', 'Contract expiration'"""
     auto_charge: NotRequired[bool]
-    r"""Enable or disable automatic charging of invoices using stored payment methods."""
+    r"""Enable or disable automatic charging of invoices using stored payment methods. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: turning it on for a subscription that is not tax-exempt, for a customer without one, answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing changes."""
     tax_exempt: NotRequired[bool]
-    r"""When true, forces tax rate to 0%."""
+    r"""When true, forces tax rate to 0%. Setting it to false on an auto-charge or bank-transfer-only subscription at a merchant with a tax account needs the customer's two-letter country: without one it answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing changes."""
     minimum_account_balance: NotRequired[str]
     r"""Deprecated. This field is ignored and has no effect."""
     renewal_reminder_enabled: NotRequired[Nullable[bool]]
@@ -64,10 +64,10 @@ class UpdateSubscriptionRequestBody(BaseModel):
     r"""Explanation for subscription cancellation. Sample values: 'Customer requested cancellation', 'Payment failure', 'Service migration', 'Contract expiration'"""
 
     auto_charge: Annotated[Optional[bool], pydantic.Field(alias="autoCharge")] = None
-    r"""Enable or disable automatic charging of invoices using stored payment methods."""
+    r"""Enable or disable automatic charging of invoices using stored payment methods. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: turning it on for a subscription that is not tax-exempt, for a customer without one, answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing changes."""
 
     tax_exempt: Annotated[Optional[bool], pydantic.Field(alias="taxExempt")] = None
-    r"""When true, forces tax rate to 0%."""
+    r"""When true, forces tax rate to 0%. Setting it to false on an auto-charge or bank-transfer-only subscription at a merchant with a tax account needs the customer's two-letter country: without one it answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing changes."""
 
     minimum_account_balance: Annotated[
         Optional[str],

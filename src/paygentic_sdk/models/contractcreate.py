@@ -51,7 +51,7 @@ class ContractCreateTypedDict(TypedDict):
     auto_charge: bool
     r"""Charge the invoices with the customer's stored payment method."""
     bank_transfer_only: bool
-    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`."""
+    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: a create with `autoCharge` or `bankTransferOnly` true for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is created."""
     auto_approve: ContractAutoApproveTypedDict
     r"""Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected."""
     lines: List[ContractCreateLineTypedDict]
@@ -92,7 +92,7 @@ class ContractCreate(BaseModel):
     r"""Charge the invoices with the customer's stored payment method."""
 
     bank_transfer_only: Annotated[bool, pydantic.Field(alias="bankTransferOnly")]
-    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`."""
+    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: a create with `autoCharge` or `bankTransferOnly` true for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is created."""
 
     auto_approve: Annotated[ContractAutoApprove, pydantic.Field(alias="autoApprove")]
     r"""Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected."""

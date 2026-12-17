@@ -132,6 +132,94 @@ class InvoiceLineItems(BaseModel):
         return m
 
 
+Filing = Union[
+    Literal[
+        "pending",
+        "filed",
+        "needs_manual_filing",
+    ],
+    UnrecognizedStr,
+]
+r"""Whether the tax records of the discount are filed with Quaderno: `pending` until filed, `filed` when done, `needs_manual_filing` when Quaderno refused and you file it by hand."""
+
+
+class TakenTypedDict(TypedDict):
+    r"""The outcome once the discount is taken by marking a bank payment paid with the discounted `amount`; null until then. The invoice's totals and document do not change: this holds what was received."""
+
+    amount_received: str
+    r"""The amount received, in the invoice's currency."""
+    received_at: datetime
+    r"""When the payment was received. The same instant as the invoice's `paidAt`."""
+    filing: Filing
+    r"""Whether the tax records of the discount are filed with Quaderno: `pending` until filed, `filed` when done, `needs_manual_filing` when Quaderno refused and you file it by hand."""
+
+
+class Taken(BaseModel):
+    r"""The outcome once the discount is taken by marking a bank payment paid with the discounted `amount`; null until then. The invoice's totals and document do not change: this holds what was received."""
+
+    amount_received: Annotated[str, pydantic.Field(alias="amountReceived")]
+    r"""The amount received, in the invoice's currency."""
+
+    received_at: Annotated[datetime, pydantic.Field(alias="receivedAt")]
+    r"""When the payment was received. The same instant as the invoice's `paidAt`."""
+
+    filing: Filing
+    r"""Whether the tax records of the discount are filed with Quaderno: `pending` until filed, `filed` when done, `needs_manual_filing` when Quaderno refused and you file it by hand."""
+
+
+class PromptPaymentDiscountTypedDict(TypedDict):
+    r"""The prompt payment discount this invoice offers, copied from its contract's terms as the invoice issues and never changed after. Null on an invoice that offers none: a subscription invoice, a customer-only invoice, and an invoice issued before it, or one whose contracts did not carry the same terms. The discount applies to a payment received on or before `discountDeadline`."""
+
+    percent: str
+    r"""Percent off, as a decimal string (e.g. \"2.5\")."""
+    discount_deadline: datetime
+    r"""Midnight UTC of the last date a payment can be received to take the discount: the issue date plus the contract's window, and never later than `dueAt`."""
+    discount_amount: str
+    r"""The discount before tax, in the invoice's currency. Worked out per taxed line, each rounded half-up to the minor unit, then summed."""
+    tax_reduction: str
+    r"""How much less tax is due if the discount is taken, in the invoice's currency. Worked out once per tax the lines were filed under, on the sum of their rounded discounts, rounded half-up, then summed."""
+    discounted_amount: str
+    r"""The amount that settles the invoice if the discount is taken: the amount due less `discountAmount` and `taxReduction`."""
+    taken: Nullable[TakenTypedDict]
+    r"""The outcome once the discount is taken by marking a bank payment paid with the discounted `amount`; null until then. The invoice's totals and document do not change: this holds what was received."""
+
+
+class PromptPaymentDiscount(BaseModel):
+    r"""The prompt payment discount this invoice offers, copied from its contract's terms as the invoice issues and never changed after. Null on an invoice that offers none: a subscription invoice, a customer-only invoice, and an invoice issued before it, or one whose contracts did not carry the same terms. The discount applies to a payment received on or before `discountDeadline`."""
+
+    percent: str
+    r"""Percent off, as a decimal string (e.g. \"2.5\")."""
+
+    discount_deadline: Annotated[datetime, pydantic.Field(alias="discountDeadline")]
+    r"""Midnight UTC of the last date a payment can be received to take the discount: the issue date plus the contract's window, and never later than `dueAt`."""
+
+    discount_amount: Annotated[str, pydantic.Field(alias="discountAmount")]
+    r"""The discount before tax, in the invoice's currency. Worked out per taxed line, each rounded half-up to the minor unit, then summed."""
+
+    tax_reduction: Annotated[str, pydantic.Field(alias="taxReduction")]
+    r"""How much less tax is due if the discount is taken, in the invoice's currency. Worked out once per tax the lines were filed under, on the sum of their rounded discounts, rounded half-up, then summed."""
+
+    discounted_amount: Annotated[str, pydantic.Field(alias="discountedAmount")]
+    r"""The amount that settles the invoice if the discount is taken: the amount due less `discountAmount` and `taxReduction`."""
+
+    taken: Nullable[Taken]
+    r"""The outcome once the discount is taken by marking a bank payment paid with the discounted `amount`; null until then. The invoice's totals and document do not change: this holds what was received."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m
+
+
 PdfSource = Union[
     Literal[
         "paygentic",
@@ -163,6 +251,7 @@ InvoiceStatus = Union[
         "CLOSED",
         "CALCULATING",
         "DRAFT",
+        "APPROVED",
         "ISSUED",
         "PAYMENT_FAILED",
         "PAID",
@@ -173,7 +262,7 @@ InvoiceStatus = Union[
     ],
     UnrecognizedStr,
 ]
-r"""The current status of the invoice. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice."""
+r"""The current status of the invoice. APPROVED: the invoice was approved and Paygentic is issuing it; it moves to ISSUED on its own, usually within seconds, unless it is cancelled first. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice."""
 
 
 class TaxTypedDict(TypedDict):
@@ -286,7 +375,7 @@ class InvoiceTypedDict(TypedDict):
     sequence_number: int
     r"""The sequence number of this invoice period"""
     status: InvoiceStatus
-    r"""The current status of the invoice. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice."""
+    r"""The current status of the invoice. APPROVED: the invoice was approved and Paygentic is issuing it; it moves to ISSUED on its own, usually within seconds, unless it is cancelled first. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice."""
     customer_id: str
     r"""The customer ID that owns this invoice"""
     subtotal: str
@@ -319,6 +408,8 @@ class InvoiceTypedDict(TypedDict):
     r"""When the invoice was issued, in its owner's effective time (test-clock time on the subscription's test clock, or for an invoice without one its customer's). Revenue and profitability windows count the invoice by this instant. Null until the invoice is issued."""
     due_at: NotRequired[Nullable[datetime]]
     r"""Payment due date: the issue date plus the invoice's payment term, at midnight UTC. Until the invoice is issued it is provisional and can still move; from issue it is fixed. Null only for invoices created before this field existed (no backfill)."""
+    prompt_payment_discount: NotRequired[Nullable[PromptPaymentDiscountTypedDict]]
+    r"""The prompt payment discount this invoice offers, copied from its contract's terms as the invoice issues and never changed after. Null on an invoice that offers none: a subscription invoice, a customer-only invoice, and an invoice issued before it, or one whose contracts did not carry the same terms. The discount applies to a payment received on or before `discountDeadline`."""
     invoice_payment_details: NotRequired[Nullable[str]]
     r"""How to pay this invoice, as the invoice prints it in its \"How to pay\" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (no active Stripe or Airwallex account), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt."""
     payment_url: NotRequired[Nullable[str]]
@@ -387,7 +478,7 @@ class Invoice(BaseModel):
     r"""The sequence number of this invoice period"""
 
     status: InvoiceStatus
-    r"""The current status of the invoice. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice."""
+    r"""The current status of the invoice. APPROVED: the invoice was approved and Paygentic is issuing it; it moves to ISSUED on its own, usually within seconds, unless it is cancelled first. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice."""
 
     customer_id: Annotated[str, pydantic.Field(alias="customerId")]
     r"""The customer ID that owns this invoice"""
@@ -455,6 +546,12 @@ class Invoice(BaseModel):
     due_at: Annotated[OptionalNullable[datetime], pydantic.Field(alias="dueAt")] = UNSET
     r"""Payment due date: the issue date plus the invoice's payment term, at midnight UTC. Until the invoice is issued it is provisional and can still move; from issue it is fixed. Null only for invoices created before this field existed (no backfill)."""
 
+    prompt_payment_discount: Annotated[
+        OptionalNullable[PromptPaymentDiscount],
+        pydantic.Field(alias="promptPaymentDiscount"),
+    ] = UNSET
+    r"""The prompt payment discount this invoice offers, copied from its contract's terms as the invoice issues and never changed after. Null on an invoice that offers none: a subscription invoice, a customer-only invoice, and an invoice issued before it, or one whose contracts did not carry the same terms. The discount applies to a payment received on or before `discountDeadline`."""
+
     invoice_payment_details: Annotated[
         OptionalNullable[str], pydantic.Field(alias="invoicePaymentDetails")
     ] = UNSET
@@ -505,6 +602,7 @@ class Invoice(BaseModel):
                 "paidAt",
                 "issuedAt",
                 "dueAt",
+                "promptPaymentDiscount",
                 "invoicePaymentDetails",
                 "paymentUrl",
                 "pdfUrl",
@@ -524,6 +622,7 @@ class Invoice(BaseModel):
                 "issuedAt",
                 "dueAt",
                 "paymentTermDays",
+                "promptPaymentDiscount",
                 "invoicePaymentDetails",
                 "paymentUrl",
                 "pdfUrl",
@@ -561,6 +660,14 @@ except NameError:
     pass
 try:
     InvoiceLineItems.model_rebuild()
+except NameError:
+    pass
+try:
+    Taken.model_rebuild()
+except NameError:
+    pass
+try:
+    PromptPaymentDiscount.model_rebuild()
 except NameError:
     pass
 try:

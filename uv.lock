@@ -221,7 +221,7 @@ wheels = [
 
 [[package]]
 name = "paygentic-sdk"
-version = "0.6.21"
+version = "0.6.22"
 source = { editable = "." }
 dependencies = [
     { name = "httpcore" },

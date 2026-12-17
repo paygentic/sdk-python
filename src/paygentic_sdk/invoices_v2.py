@@ -1610,6 +1610,8 @@ class InvoicesV2(BaseSDK):
         id: str,
         method: models.InvoicePaymentMethod,
         reason: Optional[str] = None,
+        amount: Optional[str] = None,
+        received_at: Optional[datetime] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1620,7 +1622,7 @@ class InvoicesV2(BaseSDK):
         Settle an unpaid invoice in status `ISSUED` or `PAYMENT_FAILED`. The `method` field selects how.
 
         - `hosted_link`: create a new hosted payment link and email it to the customer. The invoice stays unpaid until the customer pays on the link. Each call replaces the previous link. A payment link expires after 30 days; to collect an invoice whose link has expired, call this method again.
-        - `out_of_band`: record a payment that you collected outside Paygentic. The invoice changes to `PAID` immediately. A second call returns 409.
+        - `out_of_band`: record a payment that you collected outside Paygentic. The invoice changes to `PAID` immediately. A second call returns 409. Pass `amount` and `receivedAt` to take a prompt payment discount: the discounted amount received on or before the discount deadline takes it, and the amount due always settles the invoice. Any other amount, a `receivedAt` before `issuedAt` or in the future, returns 400 and leaves the invoice unchanged; the message names the amount due, the discounted amount and the deadline.
 
         For `hosted_link`, an invoice that does not exist returns 404, the same as an invoice of another merchant.
 
@@ -1631,6 +1633,8 @@ class InvoicesV2(BaseSDK):
         :param id: The invoice ID
         :param method: How an invoice payment is settled.
         :param reason: Optional note for `out_of_band` that describes how you received the payment (for example, 'Wire transfer received 2026-03-25'). Ignored for `hosted_link`.
+        :param amount: For `out_of_band`: the amount you received, as a decimal string in the invoice currency (for example `1560.00`). It must be the amount due, which settles the invoice, or the invoice's `promptPaymentDiscount.discountedAmount`, which settles it only when `receivedAt` is on or before `promptPaymentDiscount.discountDeadline` (UTC date) and takes the discount. Any other amount returns 400 naming the amount due, the discounted amount and the deadline; part-payments are not supported. When omitted, the amount due is assumed and no discount is taken. Ignored for `hosted_link`.
+        :param received_at: For `out_of_band`: when you received the payment. It becomes the invoice's `paidAt`. It cannot be before the invoice's `issuedAt` or after the current time (the test clock's time for a test-clock customer or subscription), or the request returns 400. A payment recorded days later keeps the discount if it was received by the deadline. Defaults to the time of the request. Ignored for `hosted_link`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1651,6 +1655,8 @@ class InvoicesV2(BaseSDK):
             request_body=models.RecordInvoicePaymentRequestBody(
                 method=method,
                 reason=reason,
+                amount=amount,
+                received_at=received_at,
             ),
         )
 
@@ -1739,6 +1745,8 @@ class InvoicesV2(BaseSDK):
         id: str,
         method: models.InvoicePaymentMethod,
         reason: Optional[str] = None,
+        amount: Optional[str] = None,
+        received_at: Optional[datetime] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1749,7 +1757,7 @@ class InvoicesV2(BaseSDK):
         Settle an unpaid invoice in status `ISSUED` or `PAYMENT_FAILED`. The `method` field selects how.
 
         - `hosted_link`: create a new hosted payment link and email it to the customer. The invoice stays unpaid until the customer pays on the link. Each call replaces the previous link. A payment link expires after 30 days; to collect an invoice whose link has expired, call this method again.
-        - `out_of_band`: record a payment that you collected outside Paygentic. The invoice changes to `PAID` immediately. A second call returns 409.
+        - `out_of_band`: record a payment that you collected outside Paygentic. The invoice changes to `PAID` immediately. A second call returns 409. Pass `amount` and `receivedAt` to take a prompt payment discount: the discounted amount received on or before the discount deadline takes it, and the amount due always settles the invoice. Any other amount, a `receivedAt` before `issuedAt` or in the future, returns 400 and leaves the invoice unchanged; the message names the amount due, the discounted amount and the deadline.
 
         For `hosted_link`, an invoice that does not exist returns 404, the same as an invoice of another merchant.
 
@@ -1760,6 +1768,8 @@ class InvoicesV2(BaseSDK):
         :param id: The invoice ID
         :param method: How an invoice payment is settled.
         :param reason: Optional note for `out_of_band` that describes how you received the payment (for example, 'Wire transfer received 2026-03-25'). Ignored for `hosted_link`.
+        :param amount: For `out_of_band`: the amount you received, as a decimal string in the invoice currency (for example `1560.00`). It must be the amount due, which settles the invoice, or the invoice's `promptPaymentDiscount.discountedAmount`, which settles it only when `receivedAt` is on or before `promptPaymentDiscount.discountDeadline` (UTC date) and takes the discount. Any other amount returns 400 naming the amount due, the discounted amount and the deadline; part-payments are not supported. When omitted, the amount due is assumed and no discount is taken. Ignored for `hosted_link`.
+        :param received_at: For `out_of_band`: when you received the payment. It becomes the invoice's `paidAt`. It cannot be before the invoice's `issuedAt` or after the current time (the test clock's time for a test-clock customer or subscription), or the request returns 400. A payment recorded days later keeps the discount if it was received by the deadline. Defaults to the time of the request. Ignored for `hosted_link`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1780,6 +1790,8 @@ class InvoicesV2(BaseSDK):
             request_body=models.RecordInvoicePaymentRequestBody(
                 method=method,
                 reason=reason,
+                amount=amount,
+                received_at=received_at,
             ),
         )
 
@@ -1943,7 +1955,7 @@ class InvoicesV2(BaseSDK):
                 ),
             ),
             request=req,
-            error_status_codes=["400", "403", "404", "4XX", "500", "5XX"],
+            error_status_codes=["400", "403", "404", "409", "4XX", "500", "5XX"],
             retry_config=retry_config,
         )
 
@@ -1953,7 +1965,7 @@ class InvoicesV2(BaseSDK):
         if utils.match_response(http_res, "400", "application/json"):
             response_data = unmarshal_json_response(errors.BadRequestUnion, http_res)
             raise errors.BadRequest(response_data, http_res)
-        if utils.match_response(http_res, ["403", "404"], "application/json"):
+        if utils.match_response(http_res, ["403", "404", "409"], "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
@@ -2053,7 +2065,7 @@ class InvoicesV2(BaseSDK):
                 ),
             ),
             request=req,
-            error_status_codes=["400", "403", "404", "4XX", "500", "5XX"],
+            error_status_codes=["400", "403", "404", "409", "4XX", "500", "5XX"],
             retry_config=retry_config,
         )
 
@@ -2063,7 +2075,7 @@ class InvoicesV2(BaseSDK):
         if utils.match_response(http_res, "400", "application/json"):
             response_data = unmarshal_json_response(errors.BadRequestUnion, http_res)
             raise errors.BadRequest(response_data, http_res)
-        if utils.match_response(http_res, ["403", "404"], "application/json"):
+        if utils.match_response(http_res, ["403", "404", "409"], "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):

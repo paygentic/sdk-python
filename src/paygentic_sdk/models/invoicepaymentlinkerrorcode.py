@@ -10,6 +10,7 @@ InvoicePaymentLinkErrorCode = Union[
         "INVOICE_NOT_LINKABLE_STATUS",
         "INVOICE_NO_BALANCE",
         "MERCHANT_NO_PAYMENT_ACCOUNT",
+        "INVOICE_BANK_TRANSFER_ONLY",
     ],
     UnrecognizedStr,
 ]

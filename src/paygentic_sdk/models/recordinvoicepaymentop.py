@@ -10,10 +10,12 @@ from .outofbandpaymentresult import (
     OutOfBandPaymentResult,
     OutOfBandPaymentResultTypedDict,
 )
+from datetime import datetime
 from functools import partial
 from paygentic_sdk.types import BaseModel, UNSET_SENTINEL
 from paygentic_sdk.utils import FieldMetadata, PathParamMetadata, RequestMetadata
 from paygentic_sdk.utils.unions import parse_open_union
+import pydantic
 from pydantic import ConfigDict, model_serializer
 from pydantic.functional_validators import BeforeValidator
 from typing import Any, Literal, Optional, Union
@@ -25,6 +27,10 @@ class RecordInvoicePaymentRequestBodyTypedDict(TypedDict):
     r"""How an invoice payment is settled."""
     reason: NotRequired[str]
     r"""Optional note for `out_of_band` that describes how you received the payment (for example, 'Wire transfer received 2026-03-25'). Ignored for `hosted_link`."""
+    amount: NotRequired[str]
+    r"""For `out_of_band`: the amount you received, as a decimal string in the invoice currency (for example `1560.00`). It must be the amount due, which settles the invoice, or the invoice's `promptPaymentDiscount.discountedAmount`, which settles it only when `receivedAt` is on or before `promptPaymentDiscount.discountDeadline` (UTC date) and takes the discount. Any other amount returns 400 naming the amount due, the discounted amount and the deadline; part-payments are not supported. When omitted, the amount due is assumed and no discount is taken. Ignored for `hosted_link`."""
+    received_at: NotRequired[datetime]
+    r"""For `out_of_band`: when you received the payment. It becomes the invoice's `paidAt`. It cannot be before the invoice's `issuedAt` or after the current time (the test clock's time for a test-clock customer or subscription), or the request returns 400. A payment recorded days later keeps the discount if it was received by the deadline. Defaults to the time of the request. Ignored for `hosted_link`."""
 
 
 class RecordInvoicePaymentRequestBody(BaseModel):
@@ -34,9 +40,17 @@ class RecordInvoicePaymentRequestBody(BaseModel):
     reason: Optional[str] = None
     r"""Optional note for `out_of_band` that describes how you received the payment (for example, 'Wire transfer received 2026-03-25'). Ignored for `hosted_link`."""
 
+    amount: Optional[str] = None
+    r"""For `out_of_band`: the amount you received, as a decimal string in the invoice currency (for example `1560.00`). It must be the amount due, which settles the invoice, or the invoice's `promptPaymentDiscount.discountedAmount`, which settles it only when `receivedAt` is on or before `promptPaymentDiscount.discountDeadline` (UTC date) and takes the discount. Any other amount returns 400 naming the amount due, the discounted amount and the deadline; part-payments are not supported. When omitted, the amount due is assumed and no discount is taken. Ignored for `hosted_link`."""
+
+    received_at: Annotated[Optional[datetime], pydantic.Field(alias="receivedAt")] = (
+        None
+    )
+    r"""For `out_of_band`: when you received the payment. It becomes the invoice's `paidAt`. It cannot be before the invoice's `issuedAt` or after the current time (the test clock's time for a test-clock customer or subscription), or the request returns 400. A payment recorded days later keeps the discount if it was received by the deadline. Defaults to the time of the request. Ignored for `hosted_link`."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["reason"])
+        optional_fields = set(["reason", "amount", "receivedAt"])
         serialized = handler(self)
         m = {}
 
@@ -109,3 +123,9 @@ RecordInvoicePaymentResponse = Annotated[
     ),
 ]
 r"""The invoice is settled, or a new payment link exists. The `method` field identifies the shape: `out_of_band` returns the `PAID` invoice; `hosted_link` returns the provider and the new payment link."""
+
+
+try:
+    RecordInvoicePaymentRequestBody.model_rebuild()
+except NameError:
+    pass

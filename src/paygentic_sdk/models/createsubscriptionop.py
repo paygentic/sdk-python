@@ -167,7 +167,7 @@ class CreateSubscriptionRequestTypedDict(TypedDict):
     started_at: datetime
     r"""Subscription activation timestamp in ISO 8601 format. Sample values: '2024-01-15T10:30:00Z', '2024-02-01T00:00:00Z'"""
     auto_charge: NotRequired[bool]
-    r"""Enable automatic charging of invoices using stored payment methods. When true, invoices will be automatically paid using off-session payment. Defaults to false."""
+    r"""Enable automatic charging of invoices using stored payment methods. When true, invoices will be automatically paid using off-session payment. Defaults to false. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: unless `taxExempt` is true, starting the subscription (on create, or when a proposal is approved) with `autoCharge: true` or `metadata.bankTransferOnly: true` for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is started."""
     tax_exempt: NotRequired[bool]
     r"""When true, forces tax rate to 0%. Use for customers with verified tax-exempt status."""
     customer: NotRequired[CreateSubscriptionCustomerTypedDict]
@@ -225,7 +225,7 @@ class CreateSubscriptionRequest(BaseModel):
     r"""Subscription activation timestamp in ISO 8601 format. Sample values: '2024-01-15T10:30:00Z', '2024-02-01T00:00:00Z'"""
 
     auto_charge: Annotated[Optional[bool], pydantic.Field(alias="autoCharge")] = False
-    r"""Enable automatic charging of invoices using stored payment methods. When true, invoices will be automatically paid using off-session payment. Defaults to false."""
+    r"""Enable automatic charging of invoices using stored payment methods. When true, invoices will be automatically paid using off-session payment. Defaults to false. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: unless `taxExempt` is true, starting the subscription (on create, or when a proposal is approved) with `autoCharge: true` or `metadata.bankTransferOnly: true` for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is started."""
 
     tax_exempt: Annotated[Optional[bool], pydantic.Field(alias="taxExempt")] = False
     r"""When true, forces tax rate to 0%. Use for customers with verified tax-exempt status."""

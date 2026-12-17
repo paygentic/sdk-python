@@ -101,7 +101,7 @@ class ContractUpdateTypedDict(TypedDict):
     auto_charge: NotRequired[bool]
     r"""Charge the invoices with the customer's stored payment method."""
     bank_transfer_only: NotRequired[bool]
-    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared."""
+    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: turning `autoCharge` or `bankTransferOnly` on for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is written."""
     terminated_at: NotRequired[Nullable[datetime]]
     r"""End the contract early on this date."""
     termination_reason: NotRequired[Nullable[str]]
@@ -170,7 +170,7 @@ class ContractUpdate(BaseModel):
     bank_transfer_only: Annotated[
         Optional[bool], pydantic.Field(alias="bankTransferOnly")
     ] = None
-    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared."""
+    r"""Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: turning `autoCharge` or `bankTransferOnly` on for a customer without one answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing is written."""
 
     terminated_at: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="terminatedAt")

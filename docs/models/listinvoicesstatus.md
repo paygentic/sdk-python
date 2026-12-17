@@ -17,6 +17,7 @@ value: ListInvoicesStatus = "ACTIVE"
 - `"CLOSED"`
 - `"CALCULATING"`
 - `"DRAFT"`
+- `"APPROVED"`
 - `"ISSUED"`
 - `"PAYMENT_FAILED"`
 - `"PAID"`

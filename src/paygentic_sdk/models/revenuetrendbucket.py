@@ -14,7 +14,7 @@ class RevenueTrendBucketTypedDict(TypedDict):
     timestamp: datetime
     r"""Start time of this bucket"""
     revenue: str
-    r"""Revenue for this bucket, computed exactly as netRevenue: invoices issued in the bucket (on periodBasis=billingPeriod, lines billing it), excluding tax, less refunds issued in it, excluding tax. The buckets sum to netRevenue."""
+    r"""Revenue for this bucket, computed exactly as netRevenue: invoices issued in the bucket (on periodBasis=billingPeriod, lines billing it), excluding tax, less refunds issued in it and prompt payment discounts received in it, excluding tax. The buckets sum to netRevenue."""
     issued_invoices: str
     r"""Total amount of all invoices issued in this bucket (all statuses, by issuedAt), excluding tax, before refunds. Revenue is the revenue field."""
     written_off_invoices: str
@@ -32,7 +32,7 @@ class RevenueTrendBucket(BaseModel):
     r"""Start time of this bucket"""
 
     revenue: str
-    r"""Revenue for this bucket, computed exactly as netRevenue: invoices issued in the bucket (on periodBasis=billingPeriod, lines billing it), excluding tax, less refunds issued in it, excluding tax. The buckets sum to netRevenue."""
+    r"""Revenue for this bucket, computed exactly as netRevenue: invoices issued in the bucket (on periodBasis=billingPeriod, lines billing it), excluding tax, less refunds issued in it and prompt payment discounts received in it, excluding tax. The buckets sum to netRevenue."""
 
     issued_invoices: Annotated[str, pydantic.Field(alias="issuedInvoices")]
     r"""Total amount of all invoices issued in this bucket (all statuses, by issuedAt), excluding tax, before refunds. Revenue is the revenue field."""
