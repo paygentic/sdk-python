@@ -411,7 +411,7 @@ class InvoiceTypedDict(TypedDict):
     prompt_payment_discount: NotRequired[Nullable[PromptPaymentDiscountTypedDict]]
     r"""The prompt payment discount this invoice offers, copied from its contract's terms as the invoice issues and never changed after. Null on an invoice that offers none: a subscription invoice, a customer-only invoice, and an invoice issued before it, or one whose contracts did not carry the same terms. The discount applies to a payment received on or before `discountDeadline`."""
     invoice_payment_details: NotRequired[Nullable[str]]
-    r"""How to pay this invoice, as the invoice prints it in its \"How to pay\" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (no active Stripe or Airwallex account), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt."""
+    r"""How to pay this invoice, as the invoice prints it in its \"How to pay\" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (Paygentic does not collect the merchant's invoices), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt."""
     payment_url: NotRequired[Nullable[str]]
     r"""Payment URL for completing payment (only present when status is ISSUED and unpaidAmount > 0)"""
     pdf_url: NotRequired[Nullable[str]]
@@ -555,7 +555,7 @@ class Invoice(BaseModel):
     invoice_payment_details: Annotated[
         OptionalNullable[str], pydantic.Field(alias="invoicePaymentDetails")
     ] = UNSET
-    r"""How to pay this invoice, as the invoice prints it in its \"How to pay\" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (no active Stripe or Airwallex account), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt."""
+    r"""How to pay this invoice, as the invoice prints it in its \"How to pay\" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (Paygentic does not collect the merchant's invoices), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt."""
 
     payment_url: Annotated[
         OptionalNullable[str], pydantic.Field(alias="paymentUrl")

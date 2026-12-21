@@ -20,7 +20,7 @@ PoolGrantPurchaseResponseObject = Literal["grant_purchase",]
 
 class PoolGrantPurchaseResponsePaymentSessionTypedDict(TypedDict):
     url: str
-    r"""The Stripe checkout URL for the customer to complete payment."""
+    r"""The hosted payment page URL for the customer to complete payment."""
     expires_at: NotRequired[Nullable[datetime]]
     r"""When the payment session expires."""
     amount: NotRequired[float]
@@ -29,7 +29,7 @@ class PoolGrantPurchaseResponsePaymentSessionTypedDict(TypedDict):
 
 class PoolGrantPurchaseResponsePaymentSession(BaseModel):
     url: str
-    r"""The Stripe checkout URL for the customer to complete payment."""
+    r"""The hosted payment page URL for the customer to complete payment."""
 
     expires_at: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="expiresAt")

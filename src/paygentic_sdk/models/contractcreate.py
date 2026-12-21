@@ -73,6 +73,8 @@ class ContractCreateTypedDict(TypedDict):
     note: NotRequired[Nullable[str]]
     external_reference: NotRequired[ContractExternalReferenceTypedDict]
     r"""The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing."""
+    idempotency_key: NotRequired[str]
+    r"""Your key for this request, for safe retries: at least one character that is not a space. A create with a key your merchant already created a contract under answers 200 with that contract, whatever its status and whatever this body says, and creates nothing, once the body passes the checks every create runs first (the schema, a supported currency, and `contracts:approve` for `autoApprove.contract`). The key is checked before the `externalReference`."""
 
 
 class ContractCreate(BaseModel):
@@ -134,6 +136,11 @@ class ContractCreate(BaseModel):
     ] = None
     r"""The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing."""
 
+    idempotency_key: Annotated[
+        Optional[str], pydantic.Field(alias="idempotencyKey")
+    ] = None
+    r"""Your key for this request, for safe retries: at least one character that is not a space. A create with a key your merchant already created a contract under answers 200 with that contract, whatever its status and whatever this body says, and creates nothing, once the body passes the checks every create runs first (the schema, a supported currency, and `contracts:approve` for `autoApprove.contract`). The key is checked before the `externalReference`."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
@@ -146,6 +153,7 @@ class ContractCreate(BaseModel):
                 "autoRenewal",
                 "note",
                 "externalReference",
+                "idempotencyKey",
             ]
         )
         nullable_fields = set(

@@ -52,7 +52,7 @@ class PaymentSessionTypedDict(TypedDict):
     entity_label: NotRequired[Nullable[str]]
     r"""Display label for the entity — invoice number, payment-link reference, or subscription name. Null when no label is available."""
     merchant_payment_account_id: NotRequired[Nullable[str]]
-    r"""Stripe Connect account ID (acct_*) when the session is routed to a connected account."""
+    r"""Provider-side ID of the merchant's payment account, which Paygentic creates and operates. For Stripe this is a Connect account ID (acct_*)."""
     provider_payment_ref: NotRequired[Nullable[str]]
     r"""Provider payment intent reference — Stripe PaymentIntent ID (pi_*) or Airwallex intent ID (int_*). Null until the intent is created on first checkout load."""
     completed_at: NotRequired[Nullable[datetime]]
@@ -92,7 +92,7 @@ class PaymentSession(BaseModel):
     merchant_payment_account_id: Annotated[
         OptionalNullable[str], pydantic.Field(alias="merchantPaymentAccountId")
     ] = UNSET
-    r"""Stripe Connect account ID (acct_*) when the session is routed to a connected account."""
+    r"""Provider-side ID of the merchant's payment account, which Paygentic creates and operates. For Stripe this is a Connect account ID (acct_*)."""
 
     provider_payment_ref: Annotated[
         OptionalNullable[str], pydantic.Field(alias="providerPaymentRef")
