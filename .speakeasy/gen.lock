@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: d05de326-b60d-4921-81eb-a16eab66dffd
 management:
-  docChecksum: 96590f932a128e04c99ef006c06b07cd
+  docChecksum: 81009a41a461ec0397f52b6bab352648
   docVersion: 0.1.0
   speakeasyVersion: 1.761.4
   generationVersion: 2.879.13
-  releaseVersion: 0.6.23
-  configChecksum: 38926ab87c4acb57bb55da2b9e633643
+  releaseVersion: 0.6.24
+  configChecksum: 55b3594bd5dc0b8005c6138ba762c620
   repoURL: https://github.com/paygentic/sdk-python.git
   installationURL: https://github.com/paygentic/sdk-python.git
   published: true
 persistentEdits:
-  generation_id: 9b5ab52a-10ee-43e9-a934-f47aefd07757
-  pristine_commit_hash: 3bd65dc5e1580a8fb71362be0f955b23301ca146
-  pristine_tree_hash: e61644309e437011dfcde98cd7c3c6bce219daee
+  generation_id: ce82717c-8b21-4278-8956-fc8e7ec8c871
+  pristine_commit_hash: d5989354c8abf651501b2383a46e351cc630525e
+  pristine_tree_hash: aaf9b2895267ed75c96b2b8cf671b2b6d86dd1a7
 features:
   python:
     additionalDependencies: 1.0.0
@@ -296,20 +296,20 @@ trackedFiles:
     pristine_git_object: 3fb4a17876ed9d939a80c3ce60b28014158b740c
   docs/models/contractexistinglineentry.md:
     id: 0d641097258a
-    last_write_checksum: sha1:f863ec2e053e07088faf2a6443cb9206539cd86c
-    pristine_git_object: 54cf193e974a8771665df4df69b14b983923c32c
+    last_write_checksum: sha1:78dc239eba14232c5879636ea85adeb275b01dc2
+    pristine_git_object: fac0498b06070f5c1d578bd38cc992085818ea4c
   docs/models/contractexternalreference.md:
     id: ecdd151073c9
     last_write_checksum: sha1:5ebd8a31959825f3e857972be78b8bd74c7ac278
     pristine_git_object: 064de99a145b8df0d8176b2fafeda0eb8b9966f4
   docs/models/contractitemlineentry.md:
     id: 56c6a7fff120
-    last_write_checksum: sha1:a62fd685e25981e394f419ca65d620bc4bc32b61
-    pristine_git_object: 19f37b8423929899d9b2536d6b823815a95dc923
+    last_write_checksum: sha1:9ff3b1cb14a4fb1588a03be5e52404696ca4fc13
+    pristine_git_object: b3d042362c3be0355306f71b7afd6e57e190d78d
   docs/models/contractline.md:
     id: 4e093f810d22
-    last_write_checksum: sha1:0587bfa9db1efa17749fa4b3d1e201df37372e48
-    pristine_git_object: 674b4d5fbb996d68c2bdfea67ffd609f8b1f39af
+    last_write_checksum: sha1:39e009ff60ea54c00de8c900ef8f6f65a0e67c5b
+    pristine_git_object: fac4a282b0bf23b79614e6bb2794b23163a57c77
   docs/models/contractlineentitlementblocker.md:
     id: 2b2ee06233c2
     last_write_checksum: sha1:78591adb036c1592e5b204d5a982e006dd05624a
@@ -3320,8 +3320,8 @@ trackedFiles:
     pristine_git_object: a50b5045e2e2b8ffabdd7e057b84347ad918c3ad
   docs/sdks/contracts/README.md:
     id: da897d096992
-    last_write_checksum: sha1:8178c58dd884e2264f42ef774878893a44cb7dd0
-    pristine_git_object: 88a0b8a7fa83210204e941e3252b07cd4237ef07
+    last_write_checksum: sha1:5bd055e3d224e23ac7b800ed341dc7bf10c924b9
+    pristine_git_object: 0a9967690fa464ae41845a5904d1dc35f410028f
   docs/sdks/costs/README.md:
     id: 8d96b80b9dde
     last_write_checksum: sha1:3feeb6172e7e3feade3dc02e0c77c9e2e3853e5a
@@ -3456,8 +3456,8 @@ trackedFiles:
     pristine_git_object: 27c175bd16f0c914e6832755477fb34260ba903f
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:27aaae37760736a9bf1852345daf51b5507be071
-    pristine_git_object: 4189e9a6d21b09512c86f06bbaa64f455131efe2
+    last_write_checksum: sha1:3a0f45c46ea1e1eda4b3b98068e350d3127fdc16
+    pristine_git_object: 94c5b1fadf209117da9ae2ab415a3e2a691cec9c
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:e2ebd355f72567204499ca62ee72728d9c3dfd95
@@ -3484,8 +3484,8 @@ trackedFiles:
     pristine_git_object: 6dbd4dcba3a5bac1c92beb0f5db31ef3d2944dea
   src/paygentic_sdk/_version.py:
     id: 52c8c5a320dc
-    last_write_checksum: sha1:3ea6767c52c92807d9a3e83be7c94dc7b754d230
-    pristine_git_object: 6f4ff416eabb7d728a30bd8a1da5d96848513072
+    last_write_checksum: sha1:47b516a5becdd890e4db9faa973f942628b67581
+    pristine_git_object: 30779f6b3728b47e3cf85d601928e1200073819a
   src/paygentic_sdk/approvals.py:
     id: a140b8f5837f
     last_write_checksum: sha1:2f385c2582fd3c86077ee3a8a4a2bbeeca16b489
@@ -3504,8 +3504,8 @@ trackedFiles:
     pristine_git_object: 2cc2e30acb18114633341652bb387a6d6f397035
   src/paygentic_sdk/contracts.py:
     id: 23e7b050eab2
-    last_write_checksum: sha1:507321c80c032d565b56e6b19e903b0a21aac243
-    pristine_git_object: f9c00547944654b3682d6b6c2094b08a5432cfd0
+    last_write_checksum: sha1:63be4ca9bcdab61aa28e626642503a3055343c71
+    pristine_git_object: f4f313434128ed673a4c4e8841336e046bd9f0a6
   src/paygentic_sdk/costs.py:
     id: c1b286bad440
     last_write_checksum: sha1:965b63a1b880f8596c24c724f3aeafc2f4c64674
@@ -3712,20 +3712,20 @@ trackedFiles:
     pristine_git_object: 7157ad8ffec52d4c5985fa8d4f0fc120a1abb4cd
   src/paygentic_sdk/models/contractexistinglineentry.py:
     id: 7cd299e8240c
-    last_write_checksum: sha1:8a267469bdbdcae247991f3c3399e52253758ebb
-    pristine_git_object: 50004ac747ec3786d82b2042dc1c21fdc4ba683a
+    last_write_checksum: sha1:7587d902e695bf1437da46169a11821f8700664c
+    pristine_git_object: 071276ce5d9d581db4d8a2e7eef736e932ae3cd9
   src/paygentic_sdk/models/contractexternalreference.py:
     id: 23b11ecf5a88
     last_write_checksum: sha1:5c65644611cead4e244469982af412f946d200e3
     pristine_git_object: a7df7e142d3d3ac119c3450f3f08408750913105
   src/paygentic_sdk/models/contractitemlineentry.py:
     id: a09de9b59a3d
-    last_write_checksum: sha1:6dddc5a11d8c2175f72c38c4b29861d8405ac026
-    pristine_git_object: aeb10b24e7e89a995365cad886cd4c8d09e200ec
+    last_write_checksum: sha1:54435bb50501ea3076e511bf3d86fefe50b3d692
+    pristine_git_object: fbff778b6a5b5651a926ff621a883cb47b736b53
   src/paygentic_sdk/models/contractline.py:
     id: 1763cf181b12
-    last_write_checksum: sha1:4f6e24b39b16e1e00200e95d07ec93b7e9f1c3fd
-    pristine_git_object: 59928b08690e3232dbde97904ae3c0c4edc2afe8
+    last_write_checksum: sha1:213182dfdd2f09c01e6b0bf46f3ee01ca2bc918a
+    pristine_git_object: e7be1291ce302621ae0f2895dcc1128d80665a2f
   src/paygentic_sdk/models/contractlineentitlementblocker.py:
     id: fc43a241c89b
     last_write_checksum: sha1:1bb3819f78e14df8e598457f6e116016ca08d493
@@ -8485,6 +8485,4 @@ generatedTests:
   updateContract: "2026-12-01T13:24:06Z"
   decideContract: "2026-12-01T13:24:06Z"
   getContractProjected: "2026-12-01T13:24:06Z"
-releaseNotes: |
-  ## Python SDK Changes:
-  * `paygentic.contracts.create_contract()`:  `request.idempotency_key` **Added**
+releaseNotes: "## Python SDK Changes:\n* `paygentic.contracts.create_contract()`: \n  *  `request.lines[].union(ContractItemLineEntry).replaces_line_id` **Added**\n  *  `response.lines[].replaces_line_id` **Added**\n* `paygentic.contracts.list_contracts()`:  `response.data[].lines[].replaces_line_id` **Added**\n* `paygentic.contracts.get_contract()`:  `response.lines[].replaces_line_id` **Added**\n* `paygentic.contracts.update_contract()`: \n  *  `request.lines[]` **Changed**\n  *  `response.lines[].replaces_line_id` **Added**\n* `paygentic.contracts.decide_contract()`:  `response.lines[].replaces_line_id` **Added**\n"

@@ -7,7 +7,13 @@ from .contractpaymentterm import ContractPaymentTerm
 from .contractratetype import ContractRateType
 from .contractsupplyscope import ContractSupplyScope
 from datetime import datetime
-from paygentic_sdk.types import BaseModel, Nullable, UNSET_SENTINEL
+from paygentic_sdk.types import (
+    BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
+    UNSET_SENTINEL,
+)
 import pydantic
 from pydantic import model_serializer
 from typing import Any, Dict, Optional
@@ -52,6 +58,8 @@ class ContractLineTypedDict(TypedDict):
     outside_scope_label: Nullable[str]
     renewal: NotRequired[ContractLineRenewal]
     r"""Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract."""
+    replaces_line_id: NotRequired[Nullable[str]]
+    r"""The line whose billing this one continues, if any: the line it replaced, or, when that line was itself new in the same change and never billed, the line that one replaced. It billed from that line's next billing moment."""
 
 
 class ContractLine(BaseModel):
@@ -126,9 +134,14 @@ class ContractLine(BaseModel):
     renewal: Optional[ContractLineRenewal] = None
     r"""Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract."""
 
+    replaces_line_id: Annotated[
+        OptionalNullable[str], pydantic.Field(alias="replacesLineId")
+    ] = UNSET
+    r"""The line whose billing this one continues, if any: the line it replaced, or, when that line was itself new in the same change and never billed, the line that one replaced. It billed from that line's next billing moment."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["renewal"])
+        optional_fields = set(["renewal", "replacesLineId"])
         nullable_fields = set(
             [
                 "itemId",
@@ -144,6 +157,7 @@ class ContractLine(BaseModel):
                 "description",
                 "invoiceDisplayGroup",
                 "outsideScopeLabel",
+                "replacesLineId",
             ]
         )
         serialized = handler(self)

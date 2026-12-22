@@ -63,6 +63,8 @@ class ContractItemLineEntryTypedDict(TypedDict):
     r"""The label of an outside-scope supply on the invoice."""
     renewal: NotRequired[ContractLineRenewal]
     r"""Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract."""
+    replaces_line_id: NotRequired[str]
+    r"""Unique identifier for a contract line. It stays the same in every version of the contract."""
 
 
 class ContractItemLineEntry(BaseModel):
@@ -154,6 +156,11 @@ class ContractItemLineEntry(BaseModel):
     renewal: Optional[ContractLineRenewal] = None
     r"""Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract."""
 
+    replaces_line_id: Annotated[
+        Optional[str], pydantic.Field(alias="replacesLineId")
+    ] = None
+    r"""Unique identifier for a contract line. It stays the same in every version of the contract."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
@@ -174,6 +181,7 @@ class ContractItemLineEntry(BaseModel):
                 "supplyScope",
                 "outsideScopeLabel",
                 "renewal",
+                "replacesLineId",
             ]
         )
         nullable_fields = set(
